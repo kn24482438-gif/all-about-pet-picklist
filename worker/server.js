@@ -102,54 +102,75 @@ async function eventRows(env,id) {
   const {results} = await env.DB.prepare('SELECT phase,actor,happened_at AS time FROM round_events WHERE round_id=? ORDER BY happened_at,id').bind(id).all();
   return results;
 }
+// Round manifests are immutable. Reuse the small validation data within a warm Worker.
+const manifestCache = new Map();
+async function progressManifest(env,id) {
+  const cached = manifestCache.get(id);
+  if (cached && cached.expires > Date.now()) return cached.manifest;
+  manifestCache.delete(id);
+  const {manifest} = await getRoundData(env,id);
+  if (JSON.stringify(manifest).length <= 256_000) {
+    while (manifestCache.size >= 8) manifestCache.delete(manifestCache.keys().next().value);
+    manifestCache.set(id,{manifest,expires:Date.now()+120_000});
+  }
+  return manifest;
+}
 async function mutateRound(env,id,user,body) {
-  const data = await getRoundData(env,id);
   if (!body || typeof body !== 'object') problem(400,'ข้อมูลอัปเดตไม่ถูกต้อง');
-  const picking = targetMap(data.manifest.pick);
-  const orders = new Map(data.manifest.orders.map(order => [order.key,order]));
+  const actions = body.type === 'batch' ? body.actions : [body];
+  if (!Array.isArray(actions) || !actions.length || actions.length > 64 ||
+      actions.some(action => !action || typeof action !== 'object' || Array.isArray(action) || action.type === 'batch') ||
+      (actions.length > 1 && actions.some(action => action.type === 'advance'))) {
+    problem(400,'ชุดข้อมูลอัปเดตไม่ถูกต้อง');
+  }
+  const manifest = await progressManifest(env,id);
+  const picking = targetMap(manifest.pick);
+  const orders = new Map(manifest.orders.map(order => [order.key,order]));
   const pendingReview = new Set([...orders.values()].filter(order => order.review).map(order => order.key));
-  if (data.manifest.unallocated) pendingReview.add('!unallocated');
+  if (manifest.unallocated) pendingReview.add('!unallocated');
   for (let attempt=0;attempt<5;attempt++) {
     const row = await getRow(env,id);
     if (!canManageRound(user.role,row.phase)) problem(403,'ตำแหน่งของคุณไม่สามารถแก้ไขงานขั้นนี้ได้');
     const state = JSON.parse(row.state);
     let phase = row.phase;
-    if (body.type === 'pick' && phase === 'picking') {
-      adjustCount(state.pick,picking,body.key,body.delta);
-    } else if (body.type === 'pack' && phase === 'packing') {
-      const order = orders.get(body.order);
-      if (!order || order.review) problem(409,'ออเดอร์นี้ต้องตรวจเทียบ PDF');
-      if (!has(state.pack,body.order)) state.pack[body.order] = {};
-      const targets = targetMap(order.items);
-      adjustCount(state.pack[body.order],targets,body.key,body.delta);
-      if (state.pack[body.order][body.key] !== targets[body.key]) {
+    for (const body of actions) {
+      if (body.type === 'pick' && phase === 'picking') {
+        adjustCount(state.pick,picking,body.key,body.delta);
+      } else if (body.type === 'pack' && phase === 'packing') {
+        const order = orders.get(body.order);
+        if (!order || order.review) problem(409,'ออเดอร์นี้ต้องตรวจเทียบ PDF');
+        if (!has(state.pack,body.order)) state.pack[body.order] = {};
+        const targets = targetMap(order.items);
+        adjustCount(state.pack[body.order],targets,body.key,body.delta);
+        if (state.pack[body.order][body.key] !== targets[body.key]) {
+          const key = JSON.stringify([body.order,body.key]);
+          state.packConfirmed = (state.packConfirmed || []).filter(value => value !== key);
+        }
+      } else if (body.type === 'confirmPack' && phase === 'packing') {
+        const order = orders.get(body.order);
+        if (!order || order.review || typeof body.key !== 'string' || typeof body.checked !== 'boolean') problem(400,'รายการยืนยันไม่ถูกต้อง');
+        const targets = targetMap(order.items);
+        if (!has(targets,body.key)) problem(400,'ไม่พบสินค้านี้ในออเดอร์');
+        if (body.checked && state.pack[body.order]?.[body.key] !== targets[body.key]) problem(409,'กรุณาตรวจสินค้าให้ครบจำนวนก่อนบันทึก');
         const key = JSON.stringify([body.order,body.key]);
-        state.packConfirmed = (state.packConfirmed || []).filter(value => value !== key);
+        const confirmed = new Set(state.packConfirmed || []);
+        if (body.checked) confirmed.add(key);
+        else confirmed.delete(key);
+        state.packConfirmed = [...confirmed];
+      } else if (body.type === 'review' && phase === 'packing') {
+        if (!pendingReview.has(body.order) || typeof body.checked !== 'boolean') problem(400,'ไม่พบรายการที่ต้องตรวจ');
+        const keys = new Set(state.review);
+        if (body.checked) keys.add(body.order);
+        else keys.delete(body.order);
+        state.review = [...keys];
+      } else if (body.type === 'advance' && phases[phase] && body.phase === phase) {
+        if (phase === 'picking' && !ready(picking,state.pick)) problem(409,'ยังหยิบสินค้าไม่ครบ');
+        if (phase === 'packing' && ([...orders.values()].some(order => !order.review && !ready(targetMap(order.items),state.pack[order.key]))
+          || [...pendingReview].some(key => !state.review.includes(key)))) problem(409,'ยังตรวจแพ็กไม่ครบ');
+        phase = phases[phase];
+      } else {
+        problem(409,'สถานะรอบเปลี่ยนแล้ว กรุณาเปิดคิวล่าสุด');
       }
-    } else if (body.type === 'confirmPack' && phase === 'packing') {
-      const order = orders.get(body.order);
-      if (!order || order.review || typeof body.key !== 'string' || typeof body.checked !== 'boolean') problem(400,'รายการยืนยันไม่ถูกต้อง');
-      const targets = targetMap(order.items);
-      if (!has(targets,body.key)) problem(400,'ไม่พบสินค้านี้ในออเดอร์');
-      if (body.checked && state.pack[body.order]?.[body.key] !== targets[body.key]) problem(409,'กรุณาตรวจสินค้าให้ครบจำนวนก่อนบันทึก');
-      const key = JSON.stringify([body.order,body.key]);
-      const confirmed = new Set(state.packConfirmed || []);
-      if (body.checked) confirmed.add(key);
-      else confirmed.delete(key);
-      state.packConfirmed = [...confirmed];
-    } else if (body.type === 'review' && phase === 'packing') {
-      if (!pendingReview.has(body.order) || typeof body.checked !== 'boolean') problem(400,'ไม่พบรายการที่ต้องตรวจ');
-      const keys = new Set(state.review);
-      if (body.checked) keys.add(body.order);
-      else keys.delete(body.order);
-      state.review = [...keys];
-    } else if (body.type === 'advance' && phases[phase] && body.phase === phase) {
-      if (phase === 'picking' && !ready(picking,state.pick)) problem(409,'ยังหยิบสินค้าไม่ครบ');
-      if (phase === 'packing' && ([...orders.values()].some(order => !order.review && !ready(targetMap(order.items),state.pack[order.key]))
-        || [...pendingReview].some(key => !state.review.includes(key)))) problem(409,'ยังตรวจแพ็กไม่ครบ');
-      phase = phases[phase];
-    } else {
-      problem(409,'สถานะรอบเปลี่ยนแล้ว กรุณาเปิดคิวล่าสุด');
     }
     const now = Date.now();
     const update = env.DB.prepare('UPDATE rounds SET phase=?,state=?,revision=revision+1,updated_at=? WHERE id=? AND revision=?')
