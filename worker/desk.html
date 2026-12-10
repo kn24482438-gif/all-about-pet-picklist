@@ -1198,8 +1198,8 @@ function renderRow(product) {
   if (barcodes.has(key)) code.append(element('small', 'บาร์โค้ด ' + barcodes.get(key)));
   const actions = element('td', undefined, 'number liveOnly pickActions');
   const buttons = element('div', undefined, 'row-actions');
-  const minus = rowButton('−1', 'ลดยอดหยิบ ' + name, () => updatePicked(product, -1, 'minus'));
-  const plus = rowButton('+1', 'เพิ่มยอดหยิบ ' + name, () => updatePicked(product, 1, 'plus'));
+  const minus = rowButton('−1', 'ลดยอดหยิบ ' + name, () => updatePicked(product, -1));
+  const plus = rowButton('+1', 'เพิ่มยอดหยิบ ' + name, () => updatePicked(product, 1));
   minus.classList.add('qty-minus');
   plus.classList.add('qty-plus');
   minus.disabled = count === 0;
@@ -1438,7 +1438,7 @@ function feedback(text, kind) {
   byId('scanStatus').textContent = text;
   byId('scanStatus').dataset.kind = kind;
 }
-function updatePicked(product, delta, focusButton) {
+function updatePicked(product, delta) {
   const count = (picked.get(product.key) || 0) + delta;
   if (count > product.qty || count < 0) {
     feedback('หยิบครบแล้ว · ' + product.name, 'error');
@@ -1448,7 +1448,6 @@ function updatePicked(product, delta, focusButton) {
   feedback(product.name + (product.variation ? ' · ' + product.variation : '') + ' · หยิบแล้ว '
     + fmt.format(count) + '/' + fmt.format(product.qty), 'ok');
   render();
-  if (focusButton) byId('scan').focus();
 }
 
 byId('scanForm').addEventListener('submit', event => {
