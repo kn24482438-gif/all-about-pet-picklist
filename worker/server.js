@@ -57,6 +57,8 @@ async function createRound(request,env,user) {
   const id = crypto.randomUUID();
   const refs = files.map((file,index) => ({id:String(index),name:safeName(file.name),kind:types[index]}));
   const data = {desk,files:refs,manifest};
+  const encodedPayload=JSON.stringify(data);
+  if(env.BUCKET.reserve) await env.BUCKET.reserve(id,files.reduce((sum,file)=>sum+file.size,0)+new TextEncoder().encode(encodedPayload).byteLength);
   const written = [];
   const put = async (key,value) => {
     await env.BUCKET.put(key,value);
@@ -65,7 +67,7 @@ async function createRound(request,env,user) {
   const now = Date.now();
   try {
     for (const [index,file] of files.entries()) await put(id+'/files/'+index,await file.arrayBuffer());
-    await put(id+'/round.json',JSON.stringify(data));
+    await put(id+'/round.json',encodedPayload);
     await env.DB.batch([
       env.DB.prepare('INSERT INTO rounds (id,name,phase,revision,state,products,orders,pieces,created_by,created_at,updated_at,trial) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
         .bind(id,name,'picking',0,JSON.stringify(initialState()),manifest.pick.length,manifest.orders.length,total(manifest.pick),user.name,now,now,Number(Boolean(user.trial))),
@@ -75,7 +77,8 @@ async function createRound(request,env,user) {
     // Only remove uploads when the database confirms there is no committed round.
     try {
       const row = await env.DB.prepare('SELECT id FROM rounds WHERE id=?').bind(id).first();
-      if (!row && written.length) await env.BUCKET.delete(written);
+      if (!row && env.BUCKET.purgeGroup) await env.BUCKET.purgeGroup(id);
+      else if (!row && written.length) await env.BUCKET.delete(written);
     } catch {}
     throw error;
   }

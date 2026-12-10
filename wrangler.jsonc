@@ -1,11 +1,27 @@
 {
   "name": "all-about-pet-picklist",
   "main": "dist/cloudflare/index.js",
-  "compatibility_date": "2026-12-09",
-  "workers_dev": true,
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
   "keep_vars": true,
-  "assets": {"directory": "./dist/public", "binding":"ASSETS", "run_worker_first": ["/api/*", "/healthz"]},
-  "d1_databases": [{"binding":"DB", "database_name":"all-about-pet-picklist-cf-db", "migrations_dir":"migrations"}],
-  "r2_buckets": [{"binding":"BUCKET", "bucket_name":"all-about-pet-picklist-cf-files"}],
-  "triggers":{"crons":["0 * * * *"]}
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "all-about-pet-picklist-cf-db",
+      "migrations_dir": "migrations",
+      "database_id": "8defdbd6-0753-472c-a658-1256b2d6cf9c"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    },
+    "head_sampling_rate": 0.1
+  }
 }
