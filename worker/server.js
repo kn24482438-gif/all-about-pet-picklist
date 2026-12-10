@@ -2,7 +2,7 @@ const headers = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','
 const reply = (data,status=200) => Response.json(data,{status,headers});
 const idPattern = /^[a-f\d-]{36}$/i;
 const phases = {picking:'packing',packing:'done'};
-const initialState = () => ({pick:{},pack:{},review:[]});
+const initialState = () => ({pick:{},pack:{},packConfirmed:[],review:[]});
 const targetMap = entries => Object.fromEntries(entries);
 const has = (map,key) => Object.hasOwn(map,key);
 const total = entries => entries.reduce((sum,[,qty]) => sum+qty,0);
@@ -120,7 +120,23 @@ async function mutateRound(env,id,user,body) {
       const order = orders.get(body.order);
       if (!order || order.review) problem(409,'ออเดอร์นี้ต้องตรวจเทียบ PDF');
       if (!has(state.pack,body.order)) state.pack[body.order] = {};
-      adjustCount(state.pack[body.order],targetMap(order.items),body.key,body.delta);
+      const targets = targetMap(order.items);
+      adjustCount(state.pack[body.order],targets,body.key,body.delta);
+      if (state.pack[body.order][body.key] !== targets[body.key]) {
+        const key = JSON.stringify([body.order,body.key]);
+        state.packConfirmed = (state.packConfirmed || []).filter(value => value !== key);
+      }
+    } else if (body.type === 'confirmPack' && phase === 'packing') {
+      const order = orders.get(body.order);
+      if (!order || order.review || typeof body.key !== 'string' || typeof body.checked !== 'boolean') problem(400,'รายการยืนยันไม่ถูกต้อง');
+      const targets = targetMap(order.items);
+      if (!has(targets,body.key)) problem(400,'ไม่พบสินค้านี้ในออเดอร์');
+      if (body.checked && state.pack[body.order]?.[body.key] !== targets[body.key]) problem(409,'กรุณาตรวจสินค้าให้ครบจำนวนก่อนบันทึก');
+      const key = JSON.stringify([body.order,body.key]);
+      const confirmed = new Set(state.packConfirmed || []);
+      if (body.checked) confirmed.add(key);
+      else confirmed.delete(key);
+      state.packConfirmed = [...confirmed];
     } else if (body.type === 'review' && phase === 'packing') {
       if (!pendingReview.has(body.order) || typeof body.checked !== 'boolean') problem(400,'ไม่พบรายการที่ต้องตรวจ');
       const keys = new Set(state.review);
