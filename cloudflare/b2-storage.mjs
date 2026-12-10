@@ -9,6 +9,17 @@ const storageError=(status=503,message='พื้นที่เก็บเอ�
 const hex=buffer=>Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('');
 const bytes=value=>typeof value==='string'?new TextEncoder().encode(value):value instanceof ArrayBuffer?new Uint8Array(value):value;
 const validHost=url=>{try{const p=new URL(url);return p.protocol==='https:'&&p.hostname.endsWith('.backblazeb2.com')&&!p.username&&!p.password;}catch{return false;}};
+function validUploadUrl(value) {
+  if (validHost(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+      /^pod-[a-z0-9-]+\.backblaze\.com$/.test(url.hostname) &&
+      /^\/b2api\/v[0-9]+\/b2_upload_file\//.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
 const encodedName=name=>name.split('/').map(encodeURIComponent).join('/');
 async function checkedJson(response){
   if(!response.ok)throw storageError(response.status===429?429:503);
@@ -34,7 +45,7 @@ export function createB2(env,fetcher=fetch){
   async function uploadUrl(){
     const a=await account();
     const p=await api('b2_get_upload_url',{bucketId:a.bucketId});
-    if(!validHost(p.uploadUrl))throw storageError();return p;
+    if(!validUploadUrl(p.uploadUrl))throw storageError();return p;
   }
   async function listVersions(prefix,limit=16){
     const a=await account();
