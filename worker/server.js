@@ -82,7 +82,9 @@ async function createRound(request,env,user) {
     } catch {}
     throw error;
   }
-  return reply({id},201);
+  const round = summary({id,name,phase:'picking',revision:0,products:manifest.pick.length,
+    orders:manifest.orders.length,pieces:total(manifest.pick),trial:user.trial,created_at:now,updated_at:now});
+  return reply({id,round,state:initialState(),files:refs,events:[{phase:'picking',actor:user.name,time:now}]},201);
 }
 
 async function getRow(env,id) {
