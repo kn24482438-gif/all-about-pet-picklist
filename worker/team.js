@@ -294,11 +294,10 @@ function reviewCheckbox(key,label) {
 }
 
 const originalUpdatePicked = updatePicked;
-updatePicked = function(product,delta,focus) {
-  if (!teamRound) { if (staffUser?.role==='admin') return originalUpdatePicked(product,delta,focus); return; }
+updatePicked = function(product,delta) {
+  if (!teamRound) { if (staffUser?.role==='admin') return originalUpdatePicked(product,delta); return; }
   if (teamRound.round.phase !== 'picking' || !canWork('picking')) return;
   enqueueProgress({type:'pick',key:product.key,delta},'บันทึกยอดหยิบ '+product.name+' แล้ว');
-  if (focus) byId('scan').focus();
 };
 const originalMarkPacked = markPacked;
 markPacked = function(order,item,delta) {
