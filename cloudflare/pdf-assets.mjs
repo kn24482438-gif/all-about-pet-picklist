@@ -14,7 +14,7 @@ export async function pdfAsset(request,ctx){
   try{
     const stored=cache?await cache.match(key):null;
     if(stored) return stored;
-    const response=await fetch(url,{redirect:'error'});
+    const response=await fetch(url,{redirect:'manual'});
     if(!response.ok)throw Error('PDF library unavailable');
     const data=await response.arrayBuffer();
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
