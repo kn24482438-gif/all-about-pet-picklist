@@ -40,6 +40,8 @@ function applyProgress(result) {
   if (!teamRound || result.round.id !== teamRound.round.id || result.round.revision < teamRound.round.revision) return;
   const oldPhase = teamRound.round.phase;
   Object.assign(teamRound,result);
+  packConfirmed.clear();
+  for (const key of result.state.packConfirmed || []) packConfirmed.add(key);
   mapCopy(picked,Object.entries(result.state.pick));
   mapCopy(packed,Object.entries(result.state.pack).map(([key,values])=>[key,new Map(Object.entries(values))]));
   if (result.round.phase !== oldPhase) {
@@ -106,7 +108,7 @@ async function sendToPicking() {
 }
 function saveCurrentDraft() {
   return {lines:[...orderLines],merchants:[...merchants],shelves:[...shelves],barcodes:[...barcodes],
-    picked:[...picked],packed:[...packed],excludedOrders,includeUnreferenced,activeMode,activeOrderKey};
+    picked:[...picked],packed:[...packed],packConfirmed:[...packConfirmed],excludedOrders,includeUnreferenced,activeMode,activeOrderKey};
 }
 function loadDesk(desk) {
   mapCopy(orderLines,desk.lines);
@@ -137,6 +139,7 @@ async function openTeamRound(id,committed) {
       draft.lines = [];
       draft.picked = [];
       draft.packed = [];
+      draft.packConfirmed = [];
       draft.excludedOrders = new Set();
       draft.activeMode = 'pick';
       draft.activeOrderKey = '';
@@ -166,6 +169,8 @@ function leaveRound() {
     loadDesk(draft);
     mapCopy(picked,draft.picked);
     mapCopy(packed,draft.packed);
+    packConfirmed.clear();
+    for (const key of draft.packConfirmed) packConfirmed.add(key);
     ({excludedOrders,includeUnreferenced,activeMode,activeOrderKey} = draft);
   }
   draft = null;
@@ -311,7 +316,12 @@ markPacked = function(order,item,delta) {
   if (!teamRound) { if (staffUser?.role==='admin') return originalMarkPacked(order,item,delta); return; }
   if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size) return;
   enqueueProgress({type:'pack',order:order.key,key:item.key,delta},'บันทึกยอดตรวจ '+item.name+' แล้ว');
-  byId('scan').focus();
+};
+const originalConfirmPacked = confirmPacked;
+confirmPacked = function(order,item,checked) {
+  if (!teamRound) { if (staffUser?.role==='admin') return originalConfirmPacked(order,item,checked); return; }
+  if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size) return;
+  enqueueProgress({type:'confirmPack',order:order.key,key:item.key,checked},checked?'บันทึกตรวจครบ '+item.name+' แล้ว':'ยกเลิกยืนยัน '+item.name);
 };
 const originalRender = render;
 render = function() {
@@ -324,7 +334,7 @@ render = function() {
     const phase = teamRound.round.phase;
     const canScan = canWork(phase) && ((phase==='picking' && activeMode==='pick') || (phase==='packing' && activeMode==='pack'));
     if (!canScan) for (const id of ['scan','scanButton']) byId(id).disabled = true;
-    if (!canScan) for (const button of document.querySelectorAll('.qty-plus,.qty-minus')) button.disabled = true;
+    if (!canScan) for (const button of document.querySelectorAll('.qty-plus,.qty-minus,.pack-confirm-button')) button.disabled = true;
     for (const button of document.querySelectorAll('[aria-label^="ตั้งบาร์โค้ด"]')) button.classList.add('team-hide-settings');
     if (phase === 'packing' && canWork('packing') && activeMode==='pack' && teamRound.data.manifest.orders.some(o=>o.key===activeOrderKey && o.review)) {
       byId('packDetail').append(reviewCheckbox(activeOrderKey,'เทียบต้นฉบับและตรวจแพ็กออเดอร์นี้ครบแล้ว'));
