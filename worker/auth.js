@@ -116,11 +116,11 @@ async function staffAdmin(request,env,user) {
     const {results} = await env.DB.prepare('SELECT id,login,name,role,status,created_at,trial FROM staff_accounts WHERE role != \'admin\' ORDER BY CASE WHEN status=\'pending\' THEN 0 ELSE 1 END, created_at DESC').all();
     return reply({staff:results});
   }
-  const {id,status,role} = await readSmallJson(request);
+  const {id,status,role,trial} = await readSmallJson(request);
   if(typeof id!=='string' || !idPattern.test(id) || !['active','disabled'].includes(status) || !staffRoles.has(role)) problem(400,'ข้อมูลบัญชีไม่ถูกต้อง');
-  const result = await env.DB.prepare('UPDATE staff_accounts SET status=?,role=? WHERE id=? AND role != \'admin\'').bind(status,role,id).run();
+  const result = await env.DB.prepare("UPDATE staff_accounts SET status=?,role=?,trial=COALESCE(?,trial) WHERE id=? AND role != 'admin'").bind(status,role,typeof trial==='boolean'?Number(trial):null,id).run();
   if(!result.meta.changes) problem(404,'ไม่พบบัญชี');
-  if(status==='disabled') await env.DB.prepare('DELETE FROM staff_sessions WHERE staff_id=?').bind(id).run();
+  if(status==='disabled'||typeof trial==='boolean') await env.DB.prepare('DELETE FROM staff_sessions WHERE staff_id=?').bind(id).run();
   return reply({ok:true});
 }
 function canManageRound(role,action) {

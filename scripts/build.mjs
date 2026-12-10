@@ -4,7 +4,7 @@ const read = path => readFile(new URL('../'+path,import.meta.url),'utf8');
 const thirdParty=await Promise.all([
   readFile(new URL('../node_modules/pdfjs-dist/legacy/build/pdf.min.mjs',import.meta.url)),
   readFile(new URL('../node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs',import.meta.url)),
-  read('../node_modules/pdf-lib/dist/pdf-lib.min.js'.replace('../',''))
+  read('node_modules/pdf-lib/dist/pdf-lib.min.js')
 ]);
 const [desk,ui,logic,server,auth,staffHtml,staffLogic] = await Promise.all(['worker/desk.html','worker/team.html','worker/team.js','worker/server.js','worker/auth.js','worker/staff.html','worker/staff.js'].map(read));
 const toolbar = `<section id="staffToolbar" class="card staff-toolbar" hidden><span id="staffIdentity" class="staff-identity"></span><div class="notify-bell"><span aria-hidden="true">🔔</span> งานในคิว <span id="queueBadge" hidden>0</span></div><button id="toggleSound" class="btn" hidden>เปิดเสียงแจ้งเตือน</button><button id="manageStaff" class="btn" hidden>บัญชีพนักงาน</button><button id="staffLogout" class="btn">ออกจากระบบ</button><p id="trialNotice" class="trial-notice" hidden>โหมดทดลองร่วมกัน · ผู้สมัครทดลองทุกคนสามารถดูคิวนี้ได้ตามตำแหน่ง กรุณาใช้ PDF ตัวอย่างที่ไม่มีข้อมูลลูกค้าจริง</p><p id="notifyMessage" role="status" aria-live="polite"></p></section>`;

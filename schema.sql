@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS rounds (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, phase TEXT NOT NULL CHECK(phase IN ('picking','packing','done')), revision INTEGER NOT NULL DEFAULT 0,
  state TEXT NOT NULL, products INTEGER NOT NULL, orders INTEGER NOT NULL, pieces INTEGER NOT NULL,
  created_by TEXT NOT NULL, created_at BIGINT NOT NULL, updated_at BIGINT NOT NULL,
+ files_expired_at BIGINT,
+ files_purged_at BIGINT,
  trial INTEGER NOT NULL DEFAULT 0 CHECK(trial IN (0,1))
 );
 CREATE INDEX IF NOT EXISTS rounds_updated ON rounds(updated_at DESC);

@@ -112,14 +112,18 @@ async function listStaff() {
         option.value=role;select.append(option);
       }
       select.value=user.role;
+      const workspace=element('select');workspace.setAttribute('aria-label','พื้นที่ทำงาน '+user.name);
+      for(const [value,label] of [['1','โหมดทดลอง'],['0','พนักงานงานจริง']]) {const option=element('option',label);option.value=value;workspace.append(option);}
+      workspace.value=user.trial?'1':'0';
       const save=async statusValue=>{
+        if(user.trial && workspace.value==='0' && !confirm('ยืนยันว่าบัญชีนี้เป็นพนักงานร้านและอนุญาตให้เข้าถึงเอกสารงานจริง?'))return;
         try {
-          await teamApi('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:user.id,status:statusValue,role:select.value})});
+          await teamApi('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:user.id,status:statusValue,role:select.value,trial:workspace.value==='1'})});
           info.textContent='บันทึกแล้ว';
           await listStaff();
         } catch(error) {info.textContent=error.message;}
       };
-      row.append(select,teamButton(user.status==='active'?'อัปเดตตำแหน่ง':'เปิดใช้งาน',()=>save('active'),'primary'));
+      row.append(select,workspace,teamButton(user.status==='active'?'อัปเดตตำแหน่ง':'เปิดใช้งาน',()=>save('active'),'primary'));
       if(user.status!=='disabled') row.append(teamButton('ปิดบัญชี',()=>save('disabled')));
       card.append(row);
       host.append(card);

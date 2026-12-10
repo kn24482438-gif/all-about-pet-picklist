@@ -1,0 +1,12 @@
+import './build.mjs';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const source=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const end=source.indexOf(';\n');
+if(!source.startsWith('const PAGE = ')||end<0)throw Error('Compiled page not found');
+const page=JSON.parse(source.slice('const PAGE = '.length,end));
+await mkdir(new URL('../dist/public/',import.meta.url),{recursive:true});
+await mkdir(new URL('../dist/cloudflare/',import.meta.url),{recursive:true});
+await writeFile(new URL('../dist/public/index.html',import.meta.url),page);
+const worker=source.slice(end+2).replace("if (url.pathname === '/') return new Response(PAGE,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});","if (url.pathname === '/') return env.ASSETS.fetch(request);");
+await writeFile(new URL('../dist/cloudflare/app.js',import.meta.url),worker);
+await writeFile(new URL('../dist/cloudflare/index.js',import.meta.url),await readFile(new URL('../cloudflare/entry.mjs',import.meta.url),'utf8'));

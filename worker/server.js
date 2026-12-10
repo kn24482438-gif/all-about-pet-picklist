@@ -11,7 +11,7 @@ const safeName = name => [...String(name ?? '').trim()].slice(0,180).join('');
 const problem = (status,message) => { throw Object.assign(new Error(message),{status}); };
 const limited = (value,min,max) => Number.isSafeInteger(value) && value >= min && value <= max;
 const summary = row => ({id:row.id,name:row.name,phase:row.phase,revision:row.revision,products:row.products,orders:row.orders,
-  pieces:row.pieces,trial:Boolean(row.trial),createdAt:row.created_at,updatedAt:row.updated_at});
+  pieces:row.pieces,trial:Boolean(row.trial),createdAt:row.created_at,updatedAt:row.updated_at,filesExpiredAt:row.files_expired_at||null});
 const verifyEntries = (entries,max) => {
   if (!Array.isArray(entries) || entries.length > max) problem(400,'รายการสินค้าไม่ถูกต้อง');
   const seen = new Set();
@@ -177,7 +177,7 @@ export default {
         if (user.role!=='admin') {conditions.push('trial=?');params.push(Number(Boolean(user.trial)));}
         if (user.role==='packer') conditions.push("phase != 'picking'");
         const filter = conditions.length ? ' WHERE '+conditions.join(' AND ') : '';
-        const query = env.DB.prepare("SELECT id,name,phase,revision,products,orders,pieces,created_at,updated_at,trial FROM rounds"+filter+" ORDER BY CASE WHEN phase = 'done' THEN 1 ELSE 0 END,updated_at DESC LIMIT 150");
+        const query = env.DB.prepare("SELECT id,name,phase,revision,products,orders,pieces,created_at,updated_at,trial,files_expired_at FROM rounds"+filter+" ORDER BY CASE WHEN phase = 'done' THEN 1 ELSE 0 END,updated_at DESC LIMIT 150");
         const {results} = await (params.length?query.bind(...params):query).all();
         return reply({rounds:results.map(summary)});
       }
@@ -191,6 +191,10 @@ export default {
       if (request.method !== 'GET') return reply({error:'วิธีเรียกใช้ไม่ถูกต้อง'},405);
       const state = JSON.parse(row.state);
       if (action === 'progress') return reply({round:summary(row),state,events:await eventRows(env,id)});
+      if (row.files_expired_at) {
+        if(action?.startsWith('files/')) problem(410,'ไฟล์นี้หมดอายุการจัดเก็บแล้ว');
+        return reply({round:summary(row),state,data:{desk:{lines:[],merchants:[],shelves:[],barcodes:[]},files:[],manifest:{pick:[],orders:[],unallocated:false}},events:await eventRows(env,id)});
+      }
       const data = await getRoundData(env,id);
       if (action?.startsWith('files/')) {
         const file = data.files.find(entry => entry.id === action.slice(6));

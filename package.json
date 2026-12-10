@@ -8,7 +8,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node server.mjs",
-    "test": "npm run build && node scripts/check.mjs"
+    "test": "npm run build && node scripts/check.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && npx --yes wrangler@4.172.1 deploy && npx --yes wrangler@4.172.1 d1 migrations apply DB --remote",
+    "test:cloudflare": "npm run build:cloudflare && node scripts/check-cloudflare.mjs"
   },
   "dependencies": {
     "pg": "8.16.3",

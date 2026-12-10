@@ -210,6 +210,7 @@ async function pollRound() {
   try {
     const result = await teamApi(roundUrl(id)+'/progress');
     if (teamRound?.round.id !== id || result.round.revision < teamRound.round.revision) return;
+    if (result.round.filesExpiredAt && !teamRound.round.filesExpiredAt) {await openTeamRound(id);return;}
     if (result.round.revision !== teamRound.round.revision) applyProgress(result);
     else if (result.events?.length !== teamRound.events?.length) {
       teamRound.events = result.events;
@@ -244,7 +245,7 @@ function renderTeam() {
         button.append(element('span','งานใหม่','new-label'));
       }
       button.append(element('strong',(row.trial?'[ทดลอง] ':'')+row.name),element('span',fmt.format(row.orders)+' ออเดอร์ · '+fmt.format(row.pieces)+' ชิ้น'),
-        element('span',workTime.format(row.updatedAt)));
+        element('span',workTime.format(row.updatedAt)+(row.filesExpiredAt?' · ไฟล์หมดอายุ':'')));
       rows.append(button);
     }
     if (!rows.childElementCount) rows.append(element('p','ยังไม่มีรอบในคิวนี้','team-muted'));
@@ -266,6 +267,7 @@ function renderTeam() {
   }
   actions.append(teamButton('กลับไปที่คิว',leaveRound));
   const files = element('div',undefined,'team-files');
+  if(round.filesExpiredAt) files.append(element('p','ไฟล์ต้นฉบับและรูปหมดอายุการจัดเก็บแล้ว ยังตรวจสอบประวัติการส่งงานได้','team-muted'));
   for (const file of data.files) {
     const link = element('a',(file.kind==='awb'?'ใบปะหน้า · ':'ต้นฉบับ · ')+file.name,'btn team-file');
     link.href = roundUrl(round.id)+'/files/'+file.id;
