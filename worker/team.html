@@ -1,0 +1,32 @@
+<style>
+#team{padding:17px 20px;margin-bottom:14px}.team-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.team-head h2{margin:0;font-size:23px}.team-tabs,.team-actions,.team-files{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.team-queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;margin-top:10px}.team-job{background:#f8fbf8;display:block;text-align:left;padding:10px 12px;white-space:normal;min-height:78px;overflow-wrap:anywhere}.team-job strong,.team-job span{display:block}.team-job span{font-size:13px;color:#405d50}.stage{display:inline-block;background:#e0efe5;color:#164c35;border-radius:14px;padding:3px 9px;font-weight:750;font-size:13px}.team-file{white-space:normal;overflow-wrap:anywhere;text-decoration:none}.online-round .controls>div:first-child,.online-round #openSelection,.online-round #reset,.online-round #resetPackRound,.online-round #openAwb,.online-round #saveRound,.online-round #openHistory,.online-round .merchantButton,.online-round #messages{display:none!important}.online-round .controls{grid-template-columns:minmax(0,1fr)}.online-round .team-hide-settings{display:none!important}.team-muted{font-size:14px;color:#405d50;margin:7px 0}.team-review{color:#8b411a}.team-events{margin-top:8px;color:#405d50;font-size:14px}.team-events p{margin:5px 0}.team-job:focus-visible{outline-offset:1px}
+@media(max-width:700px){#team{padding:13px}.team-actions .btn,.team-tabs .btn,.team-file{min-height:44px}.team-tabs .btn{flex:1}.team-head h2{font-size:20px}}
+@media print{#team{display:none!important}}
+</style>
+<style>
+.staff-locked main,.staff-locked .hero{display:none!important}
+.staff-auth{min-height:75vh;display:grid;place-items:center;padding:25px 0}
+.auth-card{width:min(100%,460px);padding:28px;border-radius:19px}
+.auth-chip{color:#286747;font-size:12px;letter-spacing:.09em;font-weight:800}
+.auth-card h1{font-size:29px;line-height:1.2;margin:9px 0;color:#153b28}
+.auth-card p{margin:7px 0;color:#486354}.auth-card form{display:grid;gap:12px;margin:20px 0 10px}
+.auth-card label{display:grid;gap:5px;font-weight:700;font-size:14px;color:#244735}
+.auth-card input,.auth-card select,.staff-member select{width:100%;padding:10px 11px;min-height:44px;border:1px solid #adc7b6;border-radius:8px;font:inherit;color:#183324;background:white}
+.auth-card .primary{min-height:45px}.auth-card #authMessage:not(:empty){padding:12px;background:#fff0e9;color:#8b2b16;border:1px solid #f0c5b6;border-radius:8px;font-weight:650}.auth-card #switchAuth{width:100%;margin:8px 0}
+.ownerLink{display:block;text-align:center;color:#315b41;margin-top:12px;font-size:14px}
+.staff-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:12px 15px;margin-bottom:12px}
+.trial-notice{width:100%;color:#754711;background:#fff7dd;margin:0;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:650}
+.staff-identity{margin-right:auto;color:#1b4c32;font-weight:750}
+.notify-bell{display:flex;align-items:center;gap:4px;padding:5px 8px;color:#235b3b;font-size:14px}
+.notify-bell span:last-child{background:#ad4228;color:white;border-radius:15px;padding:1px 7px;font-weight:800}
+#notifyMessage{min-width:100%;font-size:14px;color:#19623b;margin:0}
+#staffAdmin{width:min(680px,calc(100% - 26px));max-height:85vh;overflow:auto;padding:20px}.staff-member{padding:10px 0;border-bottom:1px solid var(--line)}.staff-member strong,.staff-member small{display:block}.staff-member select{width:auto;max-width:100%}
+.staff-queue-only .controls,.staff-queue-only .metrics,.staff-queue-only .roundTools,.staff-queue-only #pickPanel,.staff-queue-only #packPanel,.staff-queue-only #messages{display:none!important}
+body[data-role=importer] .controls>div:nth-child(2),body[data-role=importer] #packMode,body[data-role=importer] .qty-plus,body[data-role=importer] .qty-minus,body[data-role=importer] #pending{display:none!important}
+body[data-role=importer] .controls{grid-template-columns:1fr}
+body[data-role=picker] #packMode,body[data-role=packer] #pickMode{display:none!important}
+body[data-role=picker] .productPhoto{width:170px;min-height:166px;flex-basis:170px}body[data-role=picker] .productPhoto img{height:155px}
+.job-new{border-color:#ad522c!important;box-shadow:0 0 0 1px #ad522c33}.job-new .new-label{display:inline-block;background:#f6e3cf;color:#8d3c1d;border-radius:15px;padding:2px 8px;font-weight:750;margin-bottom:4px}
+@media(max-width:700px){body[data-role=picker] .productPhoto{width:min(240px,100%);min-height:178px}body[data-role=picker] .productPhoto img{height:175px}.auth-card{padding:18px}.staff-toolbar .btn{min-height:44px}}
+@media print{#staffToolbar,#staffAuth{display:none!important}}
+</style>

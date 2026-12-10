@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: all-about-pet-picklist
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --omit=dev --omit=optional && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: all-about-pet-picklist-db
+          property: connectionString
+      - key: PICKLIST_PASSWORD_PEPPER
+        generateValue: true
+      - key: PICKLIST_ADMIN_LOGIN
+        sync: false
+      - key: PICKLIST_ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: all-about-pet-picklist-db
+    region: singapore
+    plan: free

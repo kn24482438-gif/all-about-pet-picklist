@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใบหยิบสินค้า | All About Pet</title>
+<style>
+:root{font-family:"Leelawadee UI","Noto Sans Thai",Tahoma,system-ui,sans-serif;color:#152922;background:#f1f5f2;line-height:1.55;--green:#12583f;--dark:#0e362a;--muted:#4f665b;--line:#d8e3db}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #52a47d;outline-offset:3px}[hidden]{display:none!important}
+header{background:var(--dark);color:white;border-bottom:1px solid #2c5849}.frame{width:min(1240px,calc(100% - 60px));margin:auto}.top{height:67px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:850;letter-spacing:.12em}.logo,.icon-tile{display:grid;place-items:center;background:#c7f1da;color:var(--dark);width:38px;height:38px;border-radius:12px}.logo{font-size:20px}.top-note{font-size:14px;color:#d3e7dd}
+.hero{background:#123f31;color:white;padding:35px 0 68px}.pill{display:inline-flex;align-items:center;background:#ffdfd4;color:#8a2d17;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:750}.hero h1{font-size:clamp(33px,5vw,50px);line-height:1.15;margin:13px 0 8px;letter-spacing:-.035em}.hero p{color:#d2e6db;margin:0;font-size:17px}
+main.frame{position:relative;margin-top:-33px;margin-bottom:36px}.controls{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 11px #0e362a09}.control{padding:17px 19px}.drop{border:1px dashed #76a98e;border-radius:10px;background:#f1faf4;padding:12px;display:flex;align-items:center;gap:12px;min-height:85px}.drop.active{background:#d1f1dd;border-color:#146941}.intro{flex:1;min-width:0}.intro strong,.scanlabel{display:block;font-weight:800;font-size:16px}.hint,.intro small{display:block;font-size:13px;color:var(--muted)}.source{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--muted);font-size:13px}.source select{font:inherit;color:#183c2d;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 6px}.scan-form,.dialog-actions{display:flex;gap:8px;margin-top:7px}.scan-form input,.search,dialog input{border:1px solid #aaC0b2;border-radius:8px;padding:8px 10px;min-width:0;width:100%;background:#fff;color:#152922}
+.btn{border:1px solid var(--line);border-radius:8px;background:#fff;color:#183c2d;padding:8px 12px;font-weight:750;white-space:nowrap;font-size:14px}.primary{background:var(--green);border-color:var(--green);color:white}.btn:hover:not(:disabled){filter:brightness(.94)}.status{display:block;font-size:13px;color:var(--muted);padding-top:6px;overflow-wrap:anywhere}.status[data-kind=error]{color:#9d381b}.status[data-kind=ok]{color:#176342}.messages{margin:13px 0;background:#fff7e8;border:1px solid #e7ca94;border-radius:10px;padding:9px 13px;color:#6d4719;font-size:14px}.messages summary{cursor:pointer;font-weight:750}.messages ul{margin:7px 0;padding-left:23px;overflow-wrap:anywhere}
+.metrics{margin:15px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:12px 16px;display:flex;flex-direction:column;gap:2px}.metric strong{font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:14px}
+.listhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 17px}.listhead h2{margin:0;font-size:22px}.tools,.filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.filters{padding:0 17px 12px}.search{max-width:285px;font-size:14px}.selected{background:#dcefe4;border-color:#8ebba5}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{background:#edf4ef;color:#344d40;font-size:14px;font-weight:750}th,td{padding:11px 12px;border-top:1px solid #e5ede7;vertical-align:middle}th:first-child,td:first-child{padding-left:17px}th:last-child,td:last-child{padding-right:17px}td strong{display:block}td small{color:var(--muted);display:block}.sku{font-family:ui-monospace,Consolas,monospace;font-size:14px;min-width:15ch;overflow-wrap:anywhere}.number{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.needed{font-weight:850;font-size:20px;color:#11563e}.done td{background:#f1faf4}.row-actions{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}.row-actions .btn{padding:5px 8px}.details{font-size:13px;color:#2a5d47;margin-top:3px}.details summary{cursor:pointer}.details div{white-space:pre-line}.empty{padding:40px 16px;text-align:center;border-top:1px solid var(--line);color:var(--muted)}.empty .icon-tile{margin:0 auto 10px}.empty strong{display:block;color:#203c30}footer{color:var(--muted);font-size:13px;margin-top:13px}
+dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-radius:15px;color:#152922;padding:20px}dialog::backdrop{background:#09291eb3}dialog h2{margin:0 0 7px}dialog p{overflow-wrap:anywhere;color:var(--muted);margin:0 0 10px}.dialog-actions{justify-content:flex-end}
+@media(max-width:840px){.frame{width:calc(100% - 30px)}.controls{grid-template-columns:1fr}.scroll table{min-width:760px}}
+@media(max-width:530px){.frame{width:calc(100% - 20px)}.hero{padding-top:23px}.top-note{font-size:12px}.metrics{grid-template-columns:1fr 1fr;gap:7px}.metric{padding:10px}.control{padding:12px}.drop{flex-wrap:wrap}.listhead{align-items:flex-start;flex-direction:column}}
+@media print{body{background:#fff;color:#000}.frame{width:100%!important}header,.controls,.listhead .tools,.filters,.row-actions,.top-note,footer,dialog{display:none!important}.hero{background:#fff;color:#000;padding:0}.hero p{color:#000}main.frame{margin:0}.card{box-shadow:none}.scroll{overflow:visible}.scroll table{min-width:0}.details{display:none}tr{break-inside:avoid}}
+.workflow{display:flex;gap:8px;align-items:center;padding:7px;margin-bottom:13px;width:max-content;max-width:100%;background:#e6eee8;border:1px solid var(--line);border-radius:11px}.workflow .btn{border-color:transparent;background:transparent}.workflow .selected{background:white;color:#12583f;box-shadow:0 1px 4px #183c2d15}.filterSelect{font:inherit;font-size:14px;color:#183c2d;background:#fff;border:1px solid #aac0b2;border-radius:8px;padding:7px 10px;max-width:100%}.location{font-weight:750;color:#1d4a36}.channels{margin-top:4px}.packGrid{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.55fr);border-top:1px solid var(--line);min-height:300px}.orderQueue{border-right:1px solid var(--line);max-height:650px;overflow:auto}.orderCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:white;color:#152922;padding:11px 14px}.orderCard:hover,.orderCard[aria-pressed=true]{background:#eaf4ed}.orderCard strong{grid-column:1/-1;overflow-wrap:anywhere}.orderCard small{font-size:13px;color:var(--muted)}.packDetail{min-width:0;padding:14px 16px}.packDetail h3{margin:0;overflow-wrap:anywhere}.packDetail p{margin:4px 0 12px;color:var(--muted);font-size:14px}.packDetail table{min-width:430px}.packDetail .status[data-kind=error],.packReview{color:#8b411a}.packDetail .packReview{background:#fff5e7;border:1px solid #eed8aa;border-radius:8px;padding:8px 10px}.packNoOrder{padding:22px 14px;color:var(--muted);margin:0}.printOnly{display:none}.sheetItem{margin:14px 0}.sheetItem h3{margin:4px 0}.sheetItem table{font-size:13px}.sheetItem td,.sheetItem th{padding:5px 8px}.printOrderId{overflow-wrap:anywhere}dialog [for=shelf]{display:block;margin-top:10px}
+@media(max-width:680px){.packGrid{grid-template-columns:1fr}.orderQueue{max-height:310px;border-right:0;border-bottom:1px solid var(--line)}.packDetail{padding:12px}.workflow{width:100%}.workflow button{flex:1}.packOrderCol{min-width:0}}
+@page{size:A4;margin:12mm}
+@media print{.workflow,.packGrid,.liveOnly,.hero .pill,.hero p{display:none!important}.printOnly:not([hidden]){display:block}.sheetItem{break-inside:avoid}.listhead{padding:5px 0}.scroll td,.scroll th{padding:5px 7px}.scroll th:last-child.liveOnly,.scroll td.liveOnly{display:none!important}.hero h1{font-size:22px;margin:0}.metrics{margin:6px 0}.metric{padding:5px 8px}.metric strong{font-size:18px}.printMeta{margin:5px 0 8px;font-size:12px}.card{border-radius:0}.sheetItem .scroll{overflow:visible}}
+.roundTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.roundTools .workflow{margin:0}.row-actions .merchantButton{color:#1b6450}.wideDialog{width:min(650px,calc(100% - 30px))}.dialogTools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0}.dialogTools input{flex:1;min-width:150px;width:auto}.choiceList{max-height:280px;overflow:auto;margin:10px 0}.checkLine,.fileLine{display:flex;align-items:center;gap:9px;padding:7px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.checkLine input[type=checkbox]{width:auto;flex:0 0 auto}.fileLine{justify-content:space-between}.dialogTools a{text-decoration:none}.metric small{font-size:12px;color:var(--muted)}@media print{.roundTools{display:none!important}}
+.qty-minus,.qty-plus{min-width:46px;min-height:46px;font-size:18px;line-height:1.2}
+.row-actions .qty-plus{background:var(--green);color:#fff;border-color:var(--green);font-weight:850}
+.row-actions .qty-minus{background:#edf4ef;border-color:#bfd5c8}
+.row-actions .qty-plus:disabled{color:#21523c;background:#e7f0ea;border-color:var(--line);opacity:1}
+.pdf-product-name{display:block;width:auto;max-width:100%;height:auto;object-fit:contain;margin:2px 0 5px}
+.sr-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media screen and (max-width:700px){
+  .top{height:54px}.hero{padding-top:20px;padding-bottom:49px}.hero h1{font-size:32px}.hero p{font-size:15px}
+  .controls{gap:9px}.drop{align-items:center}.control{padding:11px}.drop .primary{min-height:44px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.metric{padding:8px}.metric span{font-size:12px}.metric small{font-size:10px}
+  .roundTools{gap:8px}.roundTools .tools{width:100%}.roundTools .tools .btn{flex:1;white-space:normal;min-height:44px}
+  .workflow{width:100%;box-sizing:border-box}.workflow .btn{flex:1;min-width:0;min-height:44px;padding:6px;white-space:normal}
+  .listhead,.filters{padding-left:12px;padding-right:12px}.filters .search{max-width:none;flex:1 1 100%}
+  .scan-form input,.search,dialog input,.filterSelect{font-size:16px}.scan-form button{min-height:44px}
+  .packGrid{grid-template-columns:minmax(0,1fr)}.packDetail{padding:10px}
+  #resultTable table,#packDetail table{display:block;min-width:0;width:100%}
+  #resultTable thead,#packDetail thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #resultTable tbody,#packDetail tbody{display:grid;gap:8px;background:#f1f5f2;padding:8px}
+  #resultTable tr,#packDetail tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;gap:8px}
+  #resultTable td,#packDetail td{min-width:0;border:0;padding:0;text-align:left;background:transparent;white-space:normal;overflow-wrap:anywhere}
+  #resultTable td:first-child,#resultTable td:last-child,#packDetail td:first-child,#packDetail td.packActions{grid-column:1/-1}
+  #packDetail td:nth-child(2){grid-column:1/-1}
+  #resultTable .done,#packDetail .done{background:#eaf7ed}
+  td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-family:inherit;font-size:12px;font-weight:650;line-height:1.4}
+  #resultTable .row-actions,#packDetail .row-actions{display:grid;grid-template-columns:minmax(44px,.7fr) minmax(75px,1.3fr) minmax(60px,1fr) minmax(60px,1fr);gap:5px;border-top:1px solid var(--line);padding-top:7px}
+  #packDetail .row-actions{grid-template-columns:1fr 2fr}
+  .row-actions .btn{min-width:0;min-height:44px;padding:4px;font-size:13px;white-space:normal}
+  .row-actions .qty-minus,.row-actions .qty-plus{font-size:19px}
+  .packDetail .pdf-product-name,#resultTable .pdf-product-name{max-width:min(100%,380px)}
+}
+.historyDialog{width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+.historyHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.historyHeading h2,.historyHeading h3{margin:0;overflow-wrap:anywhere}
+.historyList{display:grid;gap:8px;margin-top:8px}
+.historyEntry{width:100%;padding:12px;background:#f4faf6;border:1px solid var(--line);border-radius:9px;text-align:left;color:#162c21;overflow-wrap:anywhere}
+.historyEntry strong,.historyEntry span{display:block}.historyEntry span{color:var(--muted);font-size:14px}
+.historySources{margin-top:12px}.historySources summary{cursor:pointer;color:var(--green);font-weight:700}
+.historyProduct{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:8px;padding:8px 4px;border-top:1px solid var(--line)}
+.historyProduct small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.historyProduct strong,.historyProduct .pdf-product-name{max-width:100%}
+.historyProductCount{color:var(--green);font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+#roundSavedNotice{margin:0 0 12px;color:#12583f}
+.productMedia{display:flex;gap:13px;align-items:flex-start;min-width:0}
+.productMedia>div{min-width:0}.productPhoto{display:grid;place-items:center;flex:0 0 144px;width:144px;min-height:136px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+.productPhoto:hover{border-color:#48916c}.productPhoto img{width:100%;height:128px;object-fit:contain}
+.roundSourceName{display:block;margin:5px 0 10px;overflow-wrap:anywhere;font-size:17px;color:var(--dark)}
+.photoDialog{width:min(650px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+#photoPreview{display:block;width:min(100%,490px);max-height:65vh;height:auto;object-fit:contain;margin:12px auto}
+@media screen and (max-width:700px){.productMedia{display:grid;gap:8px}.productPhoto{width:min(206px,100%);min-height:152px}.productPhoto img{height:150px}}
+@media print{.productMedia{gap:7px}.productPhoto{flex-basis:76px;width:76px;min-height:0;padding:0;border:0}.productPhoto img{height:72px}}
+</style>
+</head>
+<body>
+<header><div class="frame top"><div class="brand"><span class="logo" aria-hidden="true">✦</span>ALL ABOUT PET</div><div class="top-note">ทีมจัดสินค้า</div></div></header>
+<section class="hero"><div class="frame"><span class="pill">Shopee · Lazada · TikTok Shop</span><h1>ใบหยิบสินค้า</h1><p>รวมออเดอร์เป็นยอดหยิบต่อสินค้า แล้วสแกนเช็กทีละชิ้น</p></div></section>
+<main class="frame">
+<section class="controls" aria-label="นำเข้าและสแกน">
+ <div class="card control"><div id="drop" class="drop"><span class="icon-tile" aria-hidden="true">PDF</span><div class="intro"><strong>นำเข้าใบหยิบสินค้า</strong><small>ลาก PDF มาวาง หรือเลือกหลายไฟล์พร้อมกัน</small></div><button id="choose" class="btn primary">เลือก PDF</button><input id="files" type="file" accept=".pdf,application/pdf" multiple hidden></div><label class="source" for="sourcePlatform">ช่องทางเมื่อเอกสารไม่ระบุ <select id="sourcePlatform"><option value="">ตรวจจากเนื้อหา PDF</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="shopee">Shopee</option></select></label><div id="importStatus" class="status" role="status">เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop</div></div>
+ <div class="card control"><label id="scanLabel" class="scanlabel" for="scan">สแกนบาร์โค้ดสินค้า</label><form id="scanForm" class="scan-form"><input id="scan" type="text" placeholder="สแกนหรือพิมพ์รหัสแล้วกด Enter" autocomplete="off" spellcheck="false" disabled><button id="scanButton" class="btn primary" disabled>นับ +1</button></form><div id="scanStatus" class="status" role="status">ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด</div></div>
+</section>
+<details id="messages" class="messages" hidden open><summary id="messageTitle"></summary><ul id="messageItems"></ul></details>
+<section class="metrics" aria-label="ยอดรวม">
+ <div class="card metric"><strong id="orderCount">0</strong><span>ออเดอร์ในรอบ</span><small>นับจาก Order ID ใน PDF</small></div>
+ <div class="card metric"><strong id="productCount">0</strong><span>รายการสินค้า</span></div>
+ <div class="card metric"><strong id="pieceCount">0</strong><span>จำนวนตามใบหยิบ</span></div>
+</section>
+<div class="roundTools"><div class="workflow" role="group" aria-label="ขั้นตอนจัดสินค้า"><button id="pickMode" type="button" class="btn selected" aria-pressed="true">หยิบรวมตาม SKU</button><button id="packMode" type="button" class="btn" aria-pressed="false">ตรวจแพ็กตามออเดอร์</button></div><div class="tools"><button id="openSelection" class="btn" type="button" disabled>เลือกออเดอร์เข้ารอบ</button><button id="openAwb" class="btn" type="button">รวมใบปะหน้าพัสดุ</button><button id="saveRound" class="btn primary" type="button" disabled>บันทึกรอบ</button><button id="openHistory" class="btn" type="button">ประวัติรอบ</button></div></div>
+<p id="roundSavedNotice" class="status liveOnly" role="status" hidden></p>
+<section id="pickPanel" class="card" aria-labelledby="listHeading">
+ <div class="listhead"><h2 id="listHeading">รายการหยิบรวม</h2><div class="tools"><button id="export" class="btn" disabled>โหลด CSV</button><button id="print" class="btn" disabled>พิมพ์ใบสรุปรอบ</button><button id="reset" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
+ <div class="filters"><input id="search" class="search" type="search" placeholder="ค้นหาชื่อ, SKU หรือเลขออเดอร์" aria-label="ค้นหารายการ"><button id="all" class="btn selected" aria-pressed="true">ทั้งหมด</button><button id="pending" class="btn" aria-pressed="false">ยังหยิบไม่ครบ</button><select id="pickSort" class="filterSelect" aria-label="เรียงรายการหยิบ"><option value="shelf">เรียงตามตำแหน่งชั้น</option><option value="name">เรียงตามชื่อ</option><option value="sku">เรียงตาม SKU</option><option value="qty">เรียงตามจำนวนที่ต้องหยิบ</option></select></div>
+ <p id="pickPrintMeta" class="printOnly printMeta"></p>
+ <div class="scroll" id="resultTable" hidden><table><thead><tr><th scope="col">สินค้า</th><th scope="col">SKU / Merchant SKU</th><th scope="col">ตำแหน่งชั้น</th><th scope="col" class="number">ต้องหยิบ</th><th scope="col" class="number">หยิบแล้ว</th><th scope="col" class="number liveOnly">ปรับจำนวน</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div id="empty" class="empty"><span class="icon-tile" aria-hidden="true">☰</span><strong id="emptyTitle">ยังไม่มีรายการสินค้า</strong><span id="emptyHint">เมื่อเลือก PDF แล้ว รายการหยิบรวมจะแสดงตรงนี้</span></div>
+</section>
+<section id="packPanel" class="card" aria-labelledby="packHeading" hidden>
+ <div class="listhead"><h2 id="packHeading">ตรวจแพ็กตามออเดอร์</h2><div class="tools"><button id="printPack" class="btn" disabled>พิมพ์ใบแพ็ก</button><button id="resetPackRound" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
+ <div class="filters"><input id="orderSearch" class="search" type="search" placeholder="ค้นหาหรือสแกนเลขออเดอร์" aria-label="ค้นหาเลขออเดอร์"><select id="channelFilter" class="filterSelect" aria-label="กรองช่องทางออเดอร์"><option value="">ทุกช่องทาง</option><option value="shopee">Shopee</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="unknown">ไม่ระบุช่องทาง</option></select><select id="packFilter" class="filterSelect" aria-label="กรองสถานะแพ็ก"><option value="">ทุกสถานะ</option><option value="pending">ยังตรวจไม่ครบ</option><option value="done">ตรวจครบแล้ว</option><option value="review">ต้องเทียบ PDF</option></select></div>
+ <div class="packGrid"><div id="orderQueue" class="orderQueue" aria-label="รายการออเดอร์"></div><div id="packDetail" class="packDetail"></div></div>
+ <div id="packPrint" class="printOnly" hidden></div>
+</section>
+<footer>ระบบจำการตั้งค่าและรอบที่กดบันทึกในเบราว์เซอร์นี้</footer>
+</main>
+<dialog id="barcodeDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ตั้งค่าการหยิบสินค้า</h2><p id="barcodeName"></p><form id="barcodeForm"><label for="barcode">รหัสบนแพ็กสินค้า</label><input id="barcode" autocomplete="off" spellcheck="false" placeholder="สแกนบาร์โค้ดในช่องนี้"><label for="shelf">ตำแหน่งชั้น</label><input id="shelf" maxlength="60" placeholder="เช่น A-03"><p id="barcodeFeedback" class="status" role="status"></p><div class="dialog-actions"><button id="closeBarcode" type="button" class="btn">ยกเลิก</button><button class="btn primary">บันทึก</button></div></form></dialog>
+<dialog id="selectionDialog" aria-labelledby="selectionTitle" class="wideDialog">
+ <h2 id="selectionTitle">เลือกออเดอร์เข้ารอบหยิบ</h2>
+ <p>เลือกจาก PDF ที่นำเข้าแล้ว ออเดอร์ที่ PDF รวมจำนวนไว้จะถูกเลือกพร้อมกัน</p>
+ <div class="dialogTools"><input id="selectionSearch" type="search" placeholder="ค้นหาเลขออเดอร์" aria-label="ค้นหาออเดอร์เข้ารอบ"><select id="selectionChannel" class="filterSelect" aria-label="ช่องทางที่จะแสดง"><option value="">ทุกช่องทาง</option><option value="shopee">Shopee</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="unknown">ไม่ระบุช่องทาง</option></select><button id="selectionToggle" class="btn" type="button">เลือกทั้งหมดที่แสดง</button></div>
+ <div id="selectionList" class="choiceList"></div><label id="noOrderLabel" class="checkLine"><input id="includeUnreferenced" type="checkbox"> รวมรายการที่ PDF ไม่มีเลขออเดอร์</label>
+ <p id="selectionStatus" class="status" role="status"></p>
+ <div class="dialog-actions"><button id="cancelSelection" class="btn" type="button">ยกเลิก</button><button id="applySelection" class="btn primary" type="button">ใช้รอบนี้</button></div>
+</dialog>
+<dialog id="merchantDialog" aria-labelledby="merchantTitle">
+ <h2 id="merchantTitle">ผูก Merchant SKU</h2><p id="merchantName"></p>
+ <form id="merchantForm"><label for="merchantCode">รหัสกลางของร้าน</label><input id="merchantCode" maxlength="100" autocomplete="off" placeholder="ใส่รหัสกลางเดียวกันให้ SKU ของสินค้าตัวเดียวกัน"><div id="merchantSources" class="choiceList"></div><p id="merchantStatus" class="status" role="status">เลือก SKU ที่จะผูก เว้นรหัสกลางว่างเพื่อยกเลิกการผูก</p>
+ <div class="dialog-actions"><button id="cancelMerchant" class="btn" type="button">ยกเลิก</button><button class="btn primary">บันทึกการผูก</button></div></form>
+</dialog>
+<dialog id="awbDialog" aria-labelledby="awbTitle" class="wideDialog">
+ <h2 id="awbTitle">รวมใบปะหน้าพัสดุ</h2>
+ <p>เลือก PDF ใบปะหน้าจาก Shopee, Lazada และ TikTok Shop ระบบรวมทุกหน้าตามลำดับไฟล์ โปรดเลือกเฉพาะใบปะหน้าของรอบที่ต้องการพิมพ์</p>
+ <input id="awbInput" type="file" accept=".pdf,application/pdf" multiple hidden><button id="awbChoose" class="btn" type="button">เพิ่ม PDF ใบปะหน้า</button>
+ <div id="awbList" class="choiceList"></div><p id="awbStatus" class="status" role="status"></p>
+ <div id="awbResult" class="dialogTools" hidden><a id="awbOpen" class="btn primary" target="_blank" rel="noopener">เปิด PDF เพื่อพิมพ์</a><a id="awbDownload" class="btn" download="All-About-Pet-AWB.pdf">ดาวน์โหลด PDF รวม</a></div>
+ <div class="dialog-actions"><button id="closeAwb" class="btn" type="button">ปิด</button><button id="mergeAwb" class="btn primary" type="button">รวมเป็น PDF</button></div>
+</dialog>
+<dialog id="saveRoundDialog" aria-labelledby="saveRoundTitle">
+ <h2 id="saveRoundTitle">บันทึกรอบหยิบ</h2><p id="saveRoundSummary"></p>
+ <form id="saveRoundForm">
+  <strong id="roundSourceName" class="roundSourceName"></strong>
+  <p id="saveRoundStatus" class="status" role="status" aria-live="polite"></p>
+  <div class="dialog-actions"><button id="cancelSaveRound" class="btn" type="button">ยกเลิก</button><button id="commitRound" class="btn primary">บันทึกรอบ</button></div>
+ </form>
+</dialog>
+<dialog id="historyDialog" aria-labelledby="historyTitle" class="wideDialog historyDialog">
+ <div class="historyHeading"><h2 id="historyTitle">ประวัติรอบหยิบ</h2><button id="closeHistory" class="btn" type="button">ปิด</button></div>
+ <p id="historyScope">เก็บในเบราว์เซอร์นี้ เปิดย้อนดูได้แม้เริ่มรอบใหม่</p>
+ <p id="historyStatus" class="status" role="status" aria-live="polite"></p>
+ <div id="historyList" class="historyList"></div>
+ <section id="historyDetail" aria-label="รายละเอียดรอบที่บันทึก" hidden>
+  <div class="historyHeading"><h3 id="historyRoundName"></h3><button id="downloadRound" class="btn primary" type="button">ดาวน์โหลด PDF</button></div>
+  <p id="historyRoundInfo"></p><div id="historyProducts"></div>
+  <details class="historySources"><summary>ไฟล์ PDF ต้นทาง</summary><div id="historyFiles"></div></details>
+  <div class="dialog-actions"><button id="backHistory" class="btn" type="button">กลับไปที่ประวัติ</button></div>
+ </section>
+</dialog>
+
+<dialog id="photoDialog" class="photoDialog" aria-labelledby="photoCaption"><div class="historyHeading"><h2 id="photoCaption"></h2><button id="closePhoto" class="btn" type="button">ปิดรูป</button></div><img id="photoPreview" alt="รูปสินค้าจาก PDF"></dialog>
+<script id="pdfEngine" type="application/octet-stream">__PDF_ENGINE_B64__</script>
+<script id="pdfWorker" type="application/octet-stream">__PDF_WORKER_B64__</script>
+<template id="pdfjs-license">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+</template>
+<template id="pdf-lib-license">MIT License
+
+Copyright (c) 2019 Andrew Dillon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</template>
+<script>
+__PDF_LIB_SOURCE__</script>
+<script>
+const byId = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat('th-TH');
+const collator = new Intl.Collator('th', {numeric:true});
+const orderLines = new Map();
+const picked = new Map();
+const packed = new Map();
+const barcodes = new Map();
+const shelves = new Map();
+const merchants = new Map();
+let merchantEditing;
+let excludedOrders = new Set();
+let draftExcluded = new Set();
+let includeUnreferenced = true;
+const catalogKey = 'all-about-pet-picklist-catalog-v1';
+let activeMode = 'pick';
+let activeOrderKey = '';
+const importedFiles = new Set();
+const roundSourceFiles = new Map();
+const notices = [];
+let busy = false;
+let fileCount = 0;
+let pendingOnly = false;
+let editing = null;
+
+const engine = (() => {
+  let loader;
+  function moduleUrl(id) {
+    const encoded = byId(id).textContent.trim();
+    const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    return URL.createObjectURL(new Blob([bytes], {type: 'text/javascript'}));
+  }
+  return () => loader ??= import(moduleUrl('pdfEngine')).then(pdf => {
+    pdf.GlobalWorkerOptions.workerSrc = moduleUrl('pdfWorker');
+    return pdf;
+  });
+})();
+
+// Legacy Thai glyph variants for Windows and Mac fonts, as documented by HarfBuzz.
+const thaiLegacyGlyphs = new Map([
+  ['ฐ','\uf700\uf89e'], ['ญ','\uf70f\uf89a'], ['ั','\uf710\uf884'],
+  ['ิ','\uf701\uf885'], ['ี','\uf702\uf886'], ['ึ','\uf703\uf887'], ['ื','\uf704\uf888'],
+  ['ุ','\uf718\uf89b'], ['ู','\uf719\uf89c'], ['ฺ','\uf71a\uf89d'],
+  ['็','\uf712\uf889'], ['ํ','\uf711\uf899'],
+  ['่','\uf705\uf70a\uf713\uf88a\uf88b\uf88c'],
+  ['้','\uf706\uf70b\uf714\uf88d\uf88e\uf88f'],
+  ['๊','\uf707\uf70c\uf715\uf890\uf891\uf892'],
+  ['๋','\uf708\uf70d\uf716\uf893\uf894\uf895'],
+  ['์','\uf709\uf70e\uf717\uf896\uf897\uf898']
+].flatMap(([letter,variants]) => [...variants].map(glyph => [glyph,letter])));
+
+function clean(value) {
+  return value.replace(/[\uf700-\uf71a\uf884-\uf89e]/g,glyph => thaiLegacyGlyphs.get(glyph))
+    .replace(/([\u0e01-\u0e2e\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])\s+(?=[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e])/g,'$1')
+    .replace(/([\u0e48-\u0e4c])([\u0e31\u0e34-\u0e3a])/g,'$2$1')
+    .replace(/\u0e4d([\u0e48-\u0e4b]?)\u0e32/g,'$1\u0e33')
+    .normalize('NFC').replace(/\s+/g,' ').trim();
+}
+const normalized = value => clean(value).toLocaleLowerCase('th');
+const barcodeKey = value => value.trim().toUpperCase();
+const codeText = value => value.replace(/\s+/g, '');
+const wordGap = (a, b) => /[\u0e01-\u0e4e]$/.test(a) && /^[\u0e01-\u0e4e]/.test(b) ? '' : ' ';
+
+function pageLines(items) {
+  const sorted = items.filter(item => item.str?.trim())
+    .map(item => ({x:item.transform[4], y:item.transform[5], raw:item.str, width:item.width,
+      height:item.height || Math.hypot(item.transform[2],item.transform[3]) || 9}))
+    .sort((a,b) => b.y-a.y || a.x-b.x);
+  const lines = [];
+  for (const item of sorted) {
+    if (!lines.length || Math.abs(lines.at(-1).y - item.y) > 2) lines.push({y:item.y, items:[]});
+    lines.at(-1).items.push(item);
+  }
+  for (const line of lines) line.items.sort((a,b) => a.x-b.x);
+  return lines;
+}
+
+function detectHeader(lines) {
+  for (const [index, line] of lines.entries()) {
+    const find = re => line.items.find(item => re.test(normalized(item.raw)));
+    const number = find(/^#$/);
+    const parent = find(/^parent\s*sku$/);
+    const name = find(/^(?:ชื่อสินค้า|(?:product|item)\s*name)/);
+    const variation = find(/^(?:ตัวเลือก|variation)/);
+    const qty = find(/^(?:จำนวน|qty\b|quantity\b)/);
+    const order = find(/^(?:หมายเลขคำสั่งซื้อ|เลข(?:ที่)?คำสั่งซื้อ|order\s*(?:id|number|no\.?))/);
+    if (![number, parent, name, variation, qty, order].every(Boolean)) continue;
+    const sku = line.items.find(item => item.x > name.x && item.x < variation.x &&
+      /^(?:เลข\s*(?:sku)?$|(?:seller\s*)?sku\b)/i.test(clean(item.raw)));
+    const anchors = [number.x, parent.x, name.x, sku?.x, variation.x, qty.x, order.x];
+    if (sku && anchors.every((x,i) => i === 0 || x > anchors[i-1])) {
+      return {index, anchors, imageX:find(/^(?:รูปสินค้า|image|product\s*image)/)?.x};
+    }
+  }
+}
+
+function nameLineBounds(items, left, right) {
+  if (!items.length) return;
+  return [
+    Math.max(left-1,Math.min(...items.map(item => item.x))-2),
+    Math.min(...items.map(item => item.y-item.height*.42)),
+    Math.min(right,Math.max(...items.map(item => item.x+item.width))+3),
+    Math.max(...items.map(item => item.y+item.height*1.16))
+  ];
+}
+function combineBounds(a,b) {
+  if (!a || !b) return a || b;
+  return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+}
+function trimProductPhoto(clip) {
+  const w = clip.width;
+  const h = clip.height;
+  const pixels = clip.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const bands = [];
+  const allowedGap = Math.max(7,Math.ceil(w*.09));
+  for (let y=0;y<h;y++) {
+    let from = w;
+    let to = -1;
+    let ink = 0;
+    let light = 255;
+    let dark = 0;
+    for (let x=0;x<w;x++) {
+      const i = (y*w+x)*4;
+      const level = Math.min(pixels[i],pixels[i+1],pixels[i+2]);
+      light = Math.min(light,level);
+      dark = Math.max(dark,level);
+      if (level >= 229) continue;
+      from = Math.min(from,x);
+      to = x;
+      ink++;
+    }
+    if (ink < 3 || (ink>w*.84 && dark-light<23)) continue;
+    const previous = bands.at(-1);
+    if (previous && y-previous.bottom <= allowedGap) {
+      previous.left = Math.min(previous.left,from);
+      previous.right = Math.max(previous.right,to);
+      previous.bottom = y;
+      previous.content += ink;
+    } else {
+      bands.push({left:from,right:to,top:y,bottom:y,content:ink});
+    }
+  }
+  const best = bands.sort((a,b) => b.content-a.content)[0];
+  if (!best) return;
+  const {left,right,top,bottom,content} = best;
+  if (right-left < 9 || bottom-top < 9 || content < Math.max(90,w*h*.009)) return;
+  const pad = 4;
+  const cut = document.createElement('canvas');
+  cut.width = right-left+1+pad*2;
+  cut.height = bottom-top+1+pad*2;
+  const ctx = cut.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,cut.width,cut.height);
+  ctx.drawImage(clip,left,top,right-left+1,bottom-top+1,pad,pad,right-left+1,bottom-top+1);
+  const url = cut.toDataURL('image/jpeg',.93);
+  cut.width = cut.height = 0;
+  return url;
+}
+
+function imageColumn(table) {
+  const image = table?.fields.find(field => /^(?:image|picture|photo|productimage|itemimage|รูป(?:ภาพ)?(?:สินค้า)?)$/.test(field.heading));
+  if (!image) return;
+  const next = table.fields.find(field => field.x > image.x);
+  if (next) return [image.x-1,next.x-3];
+}
+
+function pictureAnchor(line,column) {
+  if (!column || column[1]-column[0] < 12) return;
+  const height = Math.max(7,...line.items.map(item => item.height));
+  return {left:column[0],right:column[1],top:line.y+height*1.55};
+}
+
+function assignPictureBounds(rows,anchors) {
+  const byColumn = new Map();
+  for (const anchor of anchors.filter(Boolean)) {
+    const key = JSON.stringify([anchor.left,anchor.right]);
+    if (!byColumn.has(key)) byColumn.set(key,[]);
+    byColumn.get(key).push(anchor);
+  }
+  for (const group of byColumn.values()) {
+    group.sort((a,b) => b.top-a.top);
+    for (const [i,anchor] of group.entries()) anchor.next = group[i+1]?.top;
+  }
+  for (const row of rows) {
+    const anchor = row.pictureAnchor;
+    if (!anchor) continue;
+    const width = anchor.right-anchor.left;
+    const lower = anchor.next ?? Math.min(anchor.top-width*1.55,row.nameBounds?.[1] ?? anchor.top);
+    row.pictureBounds = [anchor.left,lower+1,anchor.right,anchor.top-1];
+  }
+}
+
+async function capturePdfImages(page,rows) {
+  const hasThaiName = row => row.nameBounds && /[ก-๎]/.test(row.name);
+  const candidates = rows.filter(row => row.pictureBounds || hasThaiName(row));
+  if (!candidates.length) return;
+  const viewport = page.getViewport({scale:3.15});
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  const ctx = canvas.getContext('2d');
+  const clip = document.createElement('canvas');
+  const clipContext = clip.getContext('2d',{willReadFrequently:true});
+  const images = new Map();
+  function capture(bounds,isPhoto) {
+    const key = (isPhoto ? 'photo:' : 'name:') + bounds.join(',');
+    if (images.has(key)) return images.get(key);
+    const [x1,y1,x2,y2] = viewport.convertToViewportRectangle(bounds);
+    const x = Math.max(0,Math.floor(Math.min(x1,x2)));
+    const y = Math.max(0,Math.floor(Math.min(y1,y2)));
+    const w = Math.min(canvas.width-x,Math.ceil(Math.abs(x2-x1))+1);
+    const h = Math.min(canvas.height-y,Math.ceil(Math.abs(y2-y1))+1);
+    if (w < 4 || h < 4 || !Number.isFinite(w*h)) return;
+    clip.width = w;
+    clip.height = h;
+    clipContext.drawImage(canvas,x,y,w,h,0,0,w,h);
+    const image = isPhoto ? trimProductPhoto(clip) : {url:clip.toDataURL('image/png'),width:Math.round(w*.685)};
+    images.set(key,image);
+    return image;
+  }
+  try {
+    await page.render({canvas,canvasContext:ctx,viewport,background:'#ffffff'}).promise;
+    for (const row of candidates) {
+      if (hasThaiName(row)) row.pdfName = capture(row.nameBounds,false);
+      const bounds = row.pictureBounds;
+      if (bounds && bounds[1] < bounds[3]) row.photo = capture(bounds,true);
+    }
+  } finally {
+    canvas.width = canvas.height = clip.width = clip.height = 0;
+  }
+}
+function splitColumns(line, header) {
+  const columns = Array.from({length:7}, () => []);
+  for (const item of line.items) {
+    const col = header.anchors.findLastIndex(x => item.x >= x - 3);
+    if (col >= 0 && !(col === 1 && header.imageX != null && item.x >= header.imageX - 3)) {
+      columns[col].push(item);
+    }
+  }
+  const cells = columns.map(items => clean(items.reduce((value,item,i) => {
+    if (!i) return item.raw;
+    const previous = items[i-1];
+    const gap = item.x - (previous.x + previous.width);
+    const joiner = gap < 1.2 ? '' : ' ';
+    return value + joiner + item.raw;
+  }, '')));
+  cells.nameBounds = nameLineBounds(columns[2], header.anchors[2], header.anchors[3]);
+  if (/^\d+$/.test(cells[0]) && header.imageX != null) {
+    cells.pictureAnchor = pictureAnchor(line,[header.imageX-1,header.anchors[2]-3]);
+  }
+  return cells;
+}
+
+function combineText(lines, column) {
+  return clean(lines.map(line => line[column]).filter(Boolean)
+    .reduce((value, next) => value ? value + wordGap(value, next) + next : next, ''));
+}
+
+function parsePage(items, previousHeader) {
+  const lines = pageLines(items);
+  const found = detectHeader(lines);
+  const header = found ?? previousHeader;
+  if (!header) return {rows:[], issues:['ไม่พบหัวตาราง Shopee Picklist']};
+  const body = lines.slice(found ? found.index + 1 : 0).map(line => splitColumns(line, header));
+  const blocks = [];
+  const issues = [];
+  for (const cells of body) {
+    if (/^\d+$/.test(cells[0])) blocks.push([cells]);
+    else if (blocks.length && cells.slice(2).some(Boolean)) blocks.at(-1).push(cells);
+  }
+  const rows = [];
+  for (const block of blocks) {
+    const first = block[0];
+    const name = combineText(block, 2);
+    const sku = codeText(block.map(line => line[3]).join(''));
+    const variation = combineText(block, 4);
+    const quantityText = first[5].replaceAll(',', '');
+    const qty = /^\d+$/.test(quantityText) ? Number(quantityText) : 0;
+    const order = codeText(first[6].replace(/\s+package\s+\d+.*$/i, ''));
+    const packageLine = block.map(line => line[6]).join(' ');
+    const parcel = packageLine.match(/\bpackage\s*(\d+)\b/i)?.[1] || '1';
+    if (!name || !/^[a-z0-9-]{6,}$/i.test(order) || !Number.isSafeInteger(qty) || qty < 1) {
+      issues.push('แถว ' + first[0] + ' อ่านชื่อสินค้า จำนวน หรือเลขออเดอร์ได้ไม่ครบ');
+      continue;
+    }
+    const nameBounds = block.map(cells => cells.nameBounds).reduce(combineBounds,undefined);
+    rows.push({name, nameBounds, pictureAnchor:first.pictureAnchor, sku: /^[-–—]+$/.test(sku) ? '' : sku, variation, qty, order, parcel});
+  }
+  if (!blocks.length) issues.push('ไม่พบแถวสินค้าในหน้านี้');
+  assignPictureBounds(rows,blocks.map(block => block[0].pictureAnchor));
+  return {header, rows, issues};
+}
+
+const channelNames = {shopee:'Shopee', lazada:'Lazada', tiktok:'TikTok Shop', unknown:'ไม่ระบุช่องทาง'};
+const platformPatterns = {
+  shopee:/\bshopee\b|ช้อปปี้/i,
+  lazada:/\blazada\b|ลาซาด้า|\bstock\s+checklist\b/i,
+  tiktok:/\btik\s*tok\b|ติ๊กต็อก|ทิกท็อก/i
+};
+function identifyPlatform(text) {
+  const matches = Object.keys(platformPatterns).filter(key => platformPatterns[key].test(text));
+  return matches.length === 1 ? matches[0] : '';
+}
+
+const marketplaceHeaders = new Map(Object.entries({
+  name:/^(?:product(?:name|description|details|info(?:rmation)?)?|item(?:name|description|details|info(?:rmation)?)?|description|title|ชื่อสินค้า|รายการสินค้า|สินค้า|รายละเอียดสินค้า|ข้อมูลสินค้า)$/,
+  sellerSku:/^(?:seller(?:'s)?sku(?:code)?|merchantsku|shopsku|skuseller|skuร้านค้า|รหัส(?:สินค้า)?ของผู้ขาย|รหัสsku(?:ผู้ขาย|ร้านค้า)|รหัสสินค้าร้านค้า)$/,
+  sku:/^(?:sku|skucode|skunumber|เลขsku|รหัสsku|รหัสสินค้า)$/,
+  variant:/^(?:variant(?:name)?|variation(?:name|details)?|option(?:name)?|specification|skuname|ตัวเลือก(?:สินค้า)?|รุ่น(?:สินค้า)?|แบบสินค้า|คุณลักษณะสินค้า)$/,
+  qty:/^(?:qty|quantity|totalqty|totalquantity|purchasequantity|itemquantity|orderedqty|จำนวน|จำนวนสินค้า|จำนวนชิ้น|จำนวนรวม|จำนวนที่ต้องหยิบ|จำนวน\(ชิ้น\)|จำนวนสินค้า\(ชิ้น\)|ยอดหยิบ|จำนวนทั้งหมด)$/,
+  order:/^(?:order|orderid|order(?:number|no)|salesorderno|หมายเลข(?:คำ)?สั่งซื้อ|(?:หมาย)?เลข(?:ที่)?(?:คำสั่งซื้อ|ออเดอร์)|รหัสคำสั่งซื้อ)$/,
+  parcel:/^(?:package(?:id|no|number)|parcel(?:id|no|number)|เลขพัสดุ|หมายเลขพัสดุ)$/,
+  number:/^(?:#|no|srno|serialno|itemno|ลำดับ)$/,
+  ignored:/^(?:image|picture|photo|productimage|itemimage|barcode|platformsku|parentsku|lazadasku|tiktoksku|skuid|orderitemid|productid|buyer|customer|orderdate|price|totalprice|tracking(?:no|id|number)?|shipping(?:method|provider)?|รูป(?:ภาพ)?(?:สินค้า)?|ลำดับ|ราคา|เลขติดตามพัสดุ)$/
+}));
+
+const compactHeader = text => normalized(text).replace(/[\s:._/\-]+/g, '');
+const classifyHeading = text => [...marketplaceHeaders].find(([, pattern]) => pattern.test(compactHeader(text)))?.[0];
+
+function marketHeader(line) {
+  const fields = [];
+  for (let i = 0; i < line.items.length; i++) {
+    const start = line.items[i];
+    let text = start.raw;
+    let last = i;
+    let field = classifyHeading(text);
+    for (let j=i+1; j<=Math.min(i+4,line.items.length-1); j++) {
+      const previous = line.items[j-1];
+      if (line.items[j].x - (previous.x + previous.width) > 9) break;
+      text += ' ' + line.items[j].raw;
+      const match = classifyHeading(text);
+      if (match) {
+        last = j;
+        field = match;
+      }
+    }
+    const tail = line.items[last];
+    if (field || clean(start.raw).length > 2) {
+      fields.push({field, heading:compactHeader(line.items.slice(i,last+1).map(item => item.raw).join(' ')),
+        x:start.x, end:tail.x + tail.width});
+    }
+    i = last;
+  }
+  if (!['name','qty'].every(field => fields.some(f => f.field === field))) return;
+  if (!fields.some(col => ['sellerSku','sku','order','variant','ignored','number'].includes(col.field))) return;
+  return {fields};
+}
+
+function detectPagePlatform(lines, shopeeHeader, marketHeaderIndex) {
+  if (shopeeHeader) return 'shopee';
+  const captionEnd = marketHeaderIndex < 0 ? 2 : Math.min(marketHeaderIndex, 12);
+  const caption = lines.slice(0, captionEnd)
+    .map(line => line.items.map(item => item.raw).join(' ')).join('\n');
+  const branded = identifyPlatform(caption);
+  if (branded) return branded;
+  if (marketHeaderIndex < 0) return '';
+  const headings = marketHeader(lines[marketHeaderIndex]).fields.map(field => field.heading);
+  if (headings.includes('tiktoksku')) return 'tiktok';
+  if (headings.includes('lazadasku') ||
+      (/^checklist printed on\b/im.test(caption) &&
+       ['sku','image','product','ordernumber','quantity'].every(heading => headings.includes(heading)))) {
+    return 'lazada';
+  }
+  return '';
+}
+
+function marketCells(line, fields, tolerance = 15) {
+  const values = fields.map(() => []);
+  const leftEdges = fields.map((field,i) => i === 0 ? -Infinity :
+    Math.max(fields[i-1].x + 2, field.x - Math.min(tolerance, Math.max(3,(field.x-fields[i-1].end)/2))));
+  for (const item of line.items) values[leftEdges.findLastIndex(x => item.x >= x)].push(item);
+  const cells = {};
+  for (const [index, parts] of values.entries()) {
+    const label = fields[index].field;
+    if (!label || label === 'ignored' || !parts.length || cells[label]) continue;
+    if (label === 'name') cells.nameBounds = nameLineBounds(parts, fields[index].x, fields[index+1]?.x ?? Infinity);
+    cells[label] = clean(parts.map((item,i) => {
+      if (!i) return item.raw;
+      const previous = parts[i-1];
+      return (item.x - (previous.x + previous.width) < 1.2 ? '' : ' ') + item.raw;
+    }).join(''));
+  }
+  return cells;
+}
+
+const orderPattern = '[A-Za-z0-9][A-Za-z0-9-]{5,}';
+const orderLabel = /(?:\border\s*(?:id|number|no\.?|#)|หมายเลข(?:คำ)?สั่งซื้อ|เลข(?:ที่)?(?:คำสั่งซื้อ|ออเดอร์)|รหัสคำสั่งซื้อ)\s*[:：#]?\s*([A-Z0-9][A-Z0-9-]{5,})(?![A-Z0-9-])/i;
+const totalLabel = /^(?:grand\s+total|total(?:\s+(?:items?|quantity|qty|units?|pieces?))?|ยอดรวม|รวม(?:ทั้งหมด|จำนวน)?)(?:\s*[:：]?\s*\d+)?$/i;
+
+function parseMarketplace(lines, previousTable) {
+  let table = previousTable;
+  let order = '';
+  let row;
+  let startOrder = '';
+  let count = 0;
+  let quantityOnly = false;
+  const rows = [];
+  const photoAnchors = [];
+  const issues = [];
+  const append = (a,b) => a && b ? a + wordGap(a,b) + b : a || b || '';
+
+  function finish() {
+    if (!row) return;
+    count++;
+    const name = clean(row.name || '');
+    if (!name || !row.qty || (row.orderRequired && !row.order)) {
+      issues.push('แถวสินค้า ' + count + ' อ่านชื่อ จำนวน หรือเลขออเดอร์ได้ไม่ครบ');
+    } else {
+      const sku = clean(row.sellerSku || row.sku || '').replace(/^[-–—]+$/, '');
+      rows.push({name, nameBounds:row.nameBounds, pictureAnchor:row.pictureAnchor, sku, variation:clean(row.variant || ''), qty:row.qty,
+        order:row.order || '', parcel:row.parcel || '1'});
+      if (!row.order) quantityOnly = true;
+    }
+    row = undefined;
+  }
+
+  for (const line of lines) {
+    const text = clean(line.items.map(item => item.raw).join(' '));
+    const next = marketHeader(line);
+    if (next) {
+      finish();
+      table = next;
+      order = startOrder;
+      continue;
+    }
+    const matchedOrder = text.match(orderLabel)?.[1];
+    if (matchedOrder && /\d/.test(matchedOrder)) {
+      finish();
+      startOrder = order = matchedOrder;
+      continue;
+    }
+    if (!table || /^(?:page\s*\d+|หน้าที่?\s*\d+)\b/i.test(text)) continue;
+    const cells = marketCells(line, table.fields);
+    const orderRequired = table.fields.some(col => col.field === 'order') || Boolean(startOrder);
+    const orderCell = cells.order?.match(new RegExp('^#?(' + orderPattern + ')$'))?.[1];
+    const qty = Number((cells.qty || '').match(/^(?:[x×]\s*)?([0-9][0-9,]*)(?:\s*(?:ชิ้น|pcs?\.?|units?))?$/i)?.[1]?.replaceAll(',', '') || 0);
+    if (totalLabel.test(cells.name || '') || totalLabel.test(text)) {
+      finish();
+      continue;
+    }
+    if (Number.isSafeInteger(qty) && qty > 0) {
+      finish();
+      if (orderCell) order = orderCell;
+      const photo = pictureAnchor(line,imageColumn(table));
+      photoAnchors.push(photo);
+      row = {...cells, y:line.y, qty, order, orderRequired, pictureAnchor:photo};
+    } else {
+      const sku = cells.sellerSku || cells.sku || '';
+      const hasItemCode = /^[A-Z0-9]+(?:[._/-][A-Z0-9]+)*$/i.test(sku)
+        && (/\d/.test(sku) || Boolean(cells.sellerSku));
+      const hasQuantityMarker = /^(?:[x×]?\s*[-+]?\d[\d.,]*|[-–—]|n\/?a)$/i.test(cells.qty || '');
+      const continuesName = row && row.y - line.y <= 22 && !orderCell
+        && !hasItemCode && !hasQuantityMarker && cells.name;
+      if (continuesName) {
+        row.name = append(row.name, cells.name);
+        row.nameBounds = combineBounds(row.nameBounds,cells.nameBounds);
+        row.variant = append(row.variant, cells.variant);
+        row.y = line.y;
+      } else if (cells.name && (cells.qty || hasItemCode || orderCell)) {
+        finish();
+        if (orderCell) order = orderCell;
+        photoAnchors.push(pictureAnchor(line,imageColumn(table)));
+        issues.push('ข้ามรายการ “' + cells.name + '” เพราะอ่านจำนวนจาก PDF ไม่ได้');
+      } else if (orderCell) {
+        finish();
+        order = orderCell;
+      } else if (row && row.y - line.y <= 22) {
+        row.variant = append(row.variant, cells.variant);
+        row.sellerSku ||= cells.sellerSku;
+        row.sku ||= cells.sku;
+        row.y = line.y;
+      }
+    }
+  }
+  finish();
+  if (!table) issues.push('ไม่พบหัวตารางชื่อสินค้าและจำนวน');
+  else if (!count) issues.push('ไม่พบแถวสินค้าที่มีจำนวนในหน้านี้');
+  assignPictureBounds(rows,photoAnchors);
+  return {rows, issues, table, quantityOnly};
+}
+
+function tiktokPickingHeader(line) {
+  const table = marketHeader(line);
+  if (!table) return;
+  const expected = ['no','productname','sku','sellersku','qty','orderid'];
+  const headings = table.fields.map(field => field.heading);
+  if (expected.every((heading,i) => headings.includes(heading) &&
+      (i === 0 || headings.indexOf(heading) > headings.indexOf(expected[i-1])))) return table;
+}
+
+function parseTikTokPickingList(lines, table, headerIndex) {
+  const rows = [];
+  const issues = [];
+  const photoAnchors = [];
+  const numberColumn = table.fields.find(field => field.heading === 'no');
+  const nameColumn = table.fields.find(field => field.field === 'name');
+  const column = imageColumn(table) || [numberColumn.end+7,nameColumn.x-3];
+  let block;
+  let seen = 0;
+  const caption = lines.slice(0, headerIndex).flatMap(line => line.items.map(item => item.raw)).join(' ');
+  const expected = Object.fromEntries(
+    [...caption.matchAll(/\b(order|product|item)\s+quantity\s*[:：]\s*([\d,]+)/gi)]
+      .map(([,field,value]) => [field.toLowerCase(),Number(value.replaceAll(',',''))])
+  );
+
+  function finish() {
+    if (!block) return;
+    const name = combineText(block, 'name');
+    const nameBounds = block.map(cells => cells.nameBounds).reduce(combineBounds,undefined);
+    const sku = clean(block.map(cells => cells.sellerSku).filter(Boolean).join('')).replace(/^[-–—]+$/, '');
+    const variant = combineText(block, 'sku');
+    const variation = /^(?:ค่าเริ่มต้น|default(?: title)?)$/i.test(variant) ? '' : variant;
+    const quantities = block.map(cells => cells.qty).filter(Boolean);
+    const qty = quantities.length === 1 && /^\d[\d,]*$/.test(quantities[0]) ? Number(quantities[0].replaceAll(',','')) : 0;
+    const ids = block.flatMap(cells => (cells.order || '').split(/[\s,;]+/).filter(Boolean));
+    const orderIds = [...new Set(ids)];
+    if (!name || !Number.isSafeInteger(qty) || qty < 1 || !orderIds.length ||
+        orderIds.some(id => !/^\d{10,25}$/.test(id)) || qty < orderIds.length) {
+      issues.push('ข้ามแถว ' + block[0].number + ' เพราะอ่านชื่อ จำนวน หรือเลขออเดอร์ของ TikTok ได้ไม่ครบ');
+    } else if (orderIds.length === 1) {
+      rows.push({name, nameBounds, pictureAnchor:block[0].pictureAnchor, sku, variation, qty, order:orderIds[0], parcel:'1'});
+    } else if (qty === orderIds.length) {
+      rows.push(...orderIds.map(order => ({name, nameBounds, pictureAnchor:block[0].pictureAnchor, sku, variation, qty:1, order, parcel:'1'})));
+    } else {
+      rows.push({name, nameBounds, pictureAnchor:block[0].pictureAnchor, sku, variation, qty, orderIds:orderIds.sort(), parcel:'1'});
+    }
+    block = undefined;
+  }
+
+  for (const line of lines.slice(headerIndex + 1)) {
+    const text = clean(line.items.map(item => item.raw).join(' '));
+    if (/^(?:tik\s*tok(?:\s+shop)?|page\s+\d+(?:\s*\/\s*\d+)?)$/i.test(text)) {
+      finish();
+      continue;
+    }
+    const cells = marketCells(line, table.fields, 3);
+    if (/^\d+$/.test(cells.number || '')) {
+      finish();
+      cells.pictureAnchor = pictureAnchor(line,column);
+      photoAnchors.push(cells.pictureAnchor);
+      block = [cells];
+      seen++;
+    } else if (block && !cells.number) {
+      block.push(cells);
+    }
+  }
+  finish();
+  if (!seen) issues.push('ไม่พบแถวที่มีเลขลำดับสินค้าใน TikTok Picking List');
+  assignPictureBounds(rows,photoAnchors);
+  return {rows, issues, expected, seen};
+}
+
+const referencedOrders = row => row.orderIds || (row.order ? [row.order] : []);
+
+const productKey = row => JSON.stringify([row.sku ? barcodeKey(row.sku) : normalized(row.name), normalized(row.variation), Boolean(row.sku)]);
+
+const merchantSource = row => JSON.stringify([row.platform,productKey(row)]);
+const merchantProductKey = code => JSON.stringify([barcodeKey(code),'',true,'merchant']);
+const pickingKey = row => {
+  const merchant = merchants.get(merchantSource(row));
+  return merchant ? merchantProductKey(merchant) : productKey(row);
+};
+const productCodes = product => [product.merchant, ...[...product.sources.values()].map(row => row.sku),barcodes.get(product.key)];
+
+function loadCatalog() {
+  try {
+    const catalog = JSON.parse(localStorage.getItem(catalogKey) || '{}');
+    for (const [key,code] of Array.isArray(catalog.merchants) ? catalog.merchants : []) {
+      if (typeof key === 'string' && typeof code === 'string' && code) merchants.set(key,code);
+    }
+    for (const [entries,target] of [[catalog.barcodes,barcodes],[catalog.shelves,shelves]]) {
+      if (!Array.isArray(entries)) continue;
+      const migrations = [];
+      for (const entry of entries) {
+        if (!Array.isArray(entry) || typeof entry[0] !== 'string' || typeof entry[1] !== 'string') continue;
+        const [key,value] = entry;
+        const [id,variant,isSku,type] = JSON.parse(key);
+        const repaired = normalized(variant);
+        const newVariant = repaired === 'ค่าเริ่มต้น' && repaired !== variant ? '' : repaired;
+        const newKey = JSON.stringify([isSku ? id : normalized(id),newVariant,isSku,...(type ? [type] : [])]);
+        if (key === newKey) target.set(key,value);
+        else migrations.push([newKey,value]);
+      }
+      for (const [key,value] of migrations) if (!target.has(key)) target.set(key,value);
+    }
+  } catch {}
+}
+
+function aggregate(lines = batchRows()) {
+  const products = new Map();
+  for (const line of lines) {
+    const key = pickingKey(line);
+    const merchant = merchants.get(merchantSource(line));
+    if (!products.has(key)) products.set(key, {...line, key, merchant, sources:new Map(), qty:0, orders:new Map(), orderKeys:new Set()});
+    const product = products.get(key);
+    product.qty += line.qty;
+    product.photo ||= line.photo;
+    product.sources.set(merchantSource(line),line);
+    const refs = referencedOrders(line);
+    if (refs.length) {
+      const channel = line.platform === 'unknown' ? line.fileName : channelNames[line.platform];
+      const label = channel + ' ' + refs.join(' / ') + (line.orderIds ? ' (ยอดรวม)' : '');
+      product.orders.set(label, (product.orders.get(label) || 0) + line.qty);
+      for (const order of refs) product.orderKeys.add(JSON.stringify([line.orderScope,order]));
+    }
+    product.channels ??= new Set();
+    product.channels.add(line.platform);
+  }
+  return [...products.values()].sort((a,b) => collator.compare(a.name,b.name) || collator.compare(a.variation,b.variation));
+}
+
+function mergeRows(rows, fileName, hash) {
+  let inserted = 0;
+  let repeated = 0;
+  const occurrences = new Map();
+  const referenceGroups = new Map();
+  const refKey = (scope, row, order) => JSON.stringify([scope,productKey(row),order]);
+  for (const previous of orderLines.values()) {
+    for (const order of referencedOrders(previous)) {
+      const key = refKey(previous.orderScope,previous,order);
+      referenceGroups.set(key, Boolean(previous.orderIds) || referenceGroups.get(key) || false);
+    }
+  }
+  for (const row of rows) {
+    const orderScope = row.platform === 'unknown' ? hash : row.platform;
+    const refs = referencedOrders(row);
+    const base = JSON.stringify([orderScope, row.orderIds || row.order || hash, row.parcel, productKey(row)]);
+    const occurrence = (occurrences.get(base) || 0) + 1;
+    occurrences.set(base, occurrence);
+    const key = JSON.stringify([base, occurrence]);
+    const previous = orderLines.get(key);
+    if (previous) {
+      repeated++;
+      if (previous.qty !== row.qty) {
+        notices.push(fileName + ' · ออเดอร์ ' + refs.join(' / ') + ' สินค้า ' + row.name
+          + ' มีจำนวนต่างกันระหว่างไฟล์ (' + previous.qty + ' และ ' + row.qty + ') ระบบใช้ยอดจากไฟล์แรก');
+      }
+    } else {
+      const refKeys = refs.map(order => refKey(orderScope,row,order));
+      const overlaps = refKeys.some(ref => referenceGroups.has(ref) && (row.orderIds || referenceGroups.get(ref)));
+      if (overlaps) {
+        repeated++;
+        notices.push(fileName + ' · ข้าม ' + row.name + ' เพราะเลขออเดอร์ ' + refs.join(' / ')
+          + ' ซ้อนกับรายการที่มีจำนวนรวมในไฟล์ก่อนหน้า กรุณาตรวจยอดใน PDF');
+        continue;
+      }
+      for (const ref of refKeys) referenceGroups.set(ref, Boolean(row.orderIds));
+      orderLines.set(key, {...row, orderScope, fileName, sourceHash:hash});
+      inserted++;
+    }
+  }
+  return {inserted, repeated};
+}
+
+async function importFiles(files) {
+  if (!files.length || busy) return;
+  busy = true;
+  render();
+  const selectedPlatform = byId('sourcePlatform').value;
+  let skippedRows = 0;
+  let addedRows = 0;
+  try {
+    const pdf = await engine();
+    for (const [index, file] of files.entries()) {
+      byId('importStatus').textContent = 'กำลังอ่าน ' + (index+1) + '/' + files.length + ' · ' + file.name;
+      if (!/\.pdf$/i.test(file.name)) {
+        notices.push(file.name + ' · เลือกไฟล์ PDF ที่มีตารางสินค้า');
+        continue;
+      }
+      let task;
+      try {
+        const data = await file.arrayBuffer();
+        const hash = await fileHash(data);
+        if (importedFiles.has(hash)) {
+          notices.push(file.name + ' · ข้ามไฟล์ซ้ำกับไฟล์ที่อ่านไปแล้ว');
+          continue;
+        }
+        task = pdf.getDocument({data, isEvalSupported:false, useSystemFonts:false, useWasm:false});
+        const doc = await task.promise;
+        let header;
+        let marketTable;
+        let tiktokTable;
+        let quantityOnly = false;
+        const platforms = new Set();
+        const rows = [];
+        const pageIssues = [];
+        for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber++) {
+          const page = await doc.getPage(pageNumber);
+          const items = (await page.getTextContent({disableNormalization:true})).items;
+          const lines = pageLines(items);
+          const shopeeHeader = detectHeader(lines);
+          const marketHeaderIndex = shopeeHeader ? -1 : lines.findIndex(line => marketHeader(line));
+          const numberedHeader = marketHeaderIndex < 0 ? undefined : tiktokPickingHeader(lines[marketHeaderIndex]);
+          const isTikTok = Boolean(numberedHeader || (tiktokTable && marketHeaderIndex < 0 && !shopeeHeader));
+          const pagePlatform = isTikTok ? 'tiktok' : detectPagePlatform(lines, shopeeHeader, marketHeaderIndex);
+          const isShopee = pagePlatform === 'shopee' || (!pagePlatform && header && marketHeaderIndex < 0);
+          let result;
+          if (!lines.length) {
+            result = {rows:[], issues:['PDF หน้านี้ไม่มีข้อความให้ดึง อาจเป็นภาพสแกนหรือรูปถ่าย']};
+          } else if (isShopee) {
+            result = parsePage(items, header);
+            header = result.header ?? header;
+          } else if (isTikTok) {
+            tiktokTable = numberedHeader ?? tiktokTable;
+            result = parseTikTokPickingList(lines, tiktokTable, marketHeaderIndex);
+            if (doc.numPages === 1) {
+              const read = {order:new Set(result.rows.flatMap(referencedOrders)).size, product:result.seen,
+                item:result.rows.reduce((sum,row) => sum + row.qty,0)};
+              const labels = {order:'ออเดอร์', product:'แถวสินค้า', item:'ชิ้น'};
+              for (const [type,expected] of Object.entries(result.expected)) {
+                if (read[type] !== expected) result.issues.push('ยอด' + labels[type] + 'ที่อ่านได้ ' + read[type]
+                  + ' จาก ' + expected + ' ตามหัวเอกสาร กรุณาเทียบกับ PDF');
+              }
+            }
+          } else {
+            result = parseMarketplace(lines, marketTable);
+            marketTable = result.table ?? marketTable;
+          }
+          const platform = isShopee ? 'shopee' : pagePlatform;
+          if (platform) platforms.add(platform);
+          try {
+            await capturePdfImages(page,result.rows);
+          } catch (error) {
+            console.warn('อ่านภาพสินค้าจาก PDF ไม่สำเร็จ',error);
+            result.issues.push('แสดงภาพจากต้นฉบับไม่ได้ หน้านี้ใช้ข้อความที่อ่านได้จาก PDF');
+          }
+          rows.push(...result.rows.map(row => ({...row, platform})));
+          quantityOnly ||= Boolean(result.quantityOnly);
+          pageIssues.push(...result.issues.map(issue => 'หน้า ' + pageNumber + ' · ' + issue));
+          page.cleanup();
+        }
+        notices.push(...pageIssues.map(issue => file.name + ' · ' + issue));
+        if (rows.length) {
+          const fallback = (platforms.size === 1 ? [...platforms][0] : '') || selectedPlatform || 'unknown';
+          for (const row of rows) row.platform ||= fallback;
+          if (rows.some(row => row.platform === 'unknown')) {
+            notices.push(file.name + ' · อ่านตารางได้ แต่ในเอกสารไม่ระบุช่องทาง โปรแกรมตรวจซ้ำได้เฉพาะ PDF เดิมสำหรับรายการเหล่านี้');
+          }
+          if (quantityOnly) notices.push(file.name + ' · มีรายการไม่มีเลขออเดอร์ ระบบรวมตามจำนวนในไฟล์และตรวจซ้ำได้เฉพาะ PDF เดิม กรุณาตรวจว่ารอบนี้ไม่ซ้อนกับไฟล์อื่น');
+          const merged = mergeRows(rows, file.name, hash);
+          if (excludedOrders.size) {
+            const connected = connectedBatchOrders(excludedOrders);
+            if (connected.size > excludedOrders.size) {
+              excludedOrders = connected;
+              if ([...picked.values()].some(Boolean)) {
+                picked.clear();
+                notices.push(file.name + ' · พบออเดอร์ที่ต้องเลือกพร้อมกัน รอบหยิบเปลี่ยนและเริ่มนับยอดหยิบใหม่');
+              }
+            }
+          }
+          addedRows += merged.inserted;
+          skippedRows += merged.repeated;
+          importedFiles.add(hash);
+          roundSourceFiles.set(hash,{id:hash,file});
+          fileCount++;
+        }
+      } catch (error) {
+        const reason = error?.name === 'PasswordException' ? 'PDF มีรหัสผ่าน' : 'อ่าน PDF ไม่สำเร็จ';
+        notices.push(file.name + ' · ' + reason);
+        console.error(error);
+      } finally {
+        if (task) await task.destroy().catch(console.error);
+      }
+    }
+    byId('importStatus').textContent = 'อ่านแล้ว ' + fmt.format(fileCount) + ' ไฟล์ · เพิ่ม ' + fmt.format(addedRows)
+      + ' แถว' + (skippedRows ? ' · ข้าม ' + fmt.format(skippedRows) + ' แถวซ้ำ' : '');
+  } catch (error) {
+    console.error(error);
+    notices.push('เปิดตัวอ่าน PDF ไม่สำเร็จ กรุณาเปิดไฟล์โปรแกรมด้วย Chrome หรือ Edge รุ่นปัจจุบัน');
+    byId('importStatus').textContent = 'เปิดตัวอ่าน PDF ไม่สำเร็จ';
+  } finally {
+    busy = false;
+    render();
+    if (addedRows) byId('scan').focus();
+  }
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function rowButton(label, title, callback) {
+  const button = element('button', label, 'btn');
+  button.type = 'button';
+  button.setAttribute('aria-label', title);
+  button.addEventListener('click', callback);
+  return button;
+}
+function renderProductName(product) {
+  const title = element('strong',product.name);
+  if (!product.pdfName) return title;
+  const alternative = element('span',product.name,'sr-label');
+  const image = element('img',undefined,'pdf-product-name');
+  image.src = product.pdfName.url;
+  image.width = product.pdfName.width;
+  image.alt = '';
+  image.title = 'ชื่อสินค้าจาก PDF';
+  image.onerror = () => title.replaceChildren(document.createTextNode(product.name));
+  title.replaceChildren(alternative,image);
+  return title;
+}
+
+function productWithPhoto(product,title) {
+  if (!product.photo) return title;
+  const media = element('div',undefined,'productMedia');
+  const button = rowButton('', 'ขยายรูปสินค้า ' + product.name, () => {
+    byId('photoCaption').textContent = product.name;
+    byId('photoPreview').src = product.photo;
+    byId('photoDialog').showModal();
+  });
+  button.className = 'productPhoto';
+  const img = element('img');
+  img.src = product.photo;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  button.append(img);
+  media.append(button,title);
+  return media;
+}
+byId('closePhoto').onclick = () => byId('photoDialog').close();
+byId('photoDialog').addEventListener('close',() => byId('photoPreview').removeAttribute('src'));
+
+function renderRow(product) {
+  const {key, name, variation, sku, qty, orders} = product;
+  const count = picked.get(key) || 0;
+  const row = element('tr', undefined, count === qty ? 'done' : undefined);
+  const titleCell = element('td');
+  const title = element('div');
+  title.append(renderProductName(product));
+  if (variation) title.append(element('small', variation));
+  const details = element('details', undefined, 'details');
+  details.append(element('summary', fmt.format(product.orderKeys.size) + ' ออเดอร์'),
+    element('div', [...orders].map(([order, pieces]) => order + ' × ' + fmt.format(pieces)).join('\n')));
+  if (orders.size) title.append(details);
+  title.append(element('small', [...product.channels].map(channel => channelNames[channel]).join(' · '),'channels'));
+  const code = element('td', product.merchant || sku || '—', 'sku');
+  if (product.merchant) {
+    code.append(element('small',[...new Set([...product.sources.values()].map(row => row.sku).filter(Boolean))].join(' / ')));
+  }
+  if (barcodes.has(key)) code.append(element('small', 'บาร์โค้ด ' + barcodes.get(key)));
+  const actions = element('td', undefined, 'number liveOnly pickActions');
+  const buttons = element('div', undefined, 'row-actions');
+  const minus = rowButton('−1', 'ลดยอดหยิบ ' + name, () => updatePicked(product, -1, 'minus'));
+  const plus = rowButton('+1', 'เพิ่มยอดหยิบ ' + name, () => updatePicked(product, 1, 'plus'));
+  minus.classList.add('qty-minus');
+  plus.classList.add('qty-plus');
+  minus.disabled = count === 0;
+  plus.disabled = count >= qty;
+  buttons.append(minus, plus, rowButton('ตั้งค่า', 'ตั้งบาร์โค้ดและตำแหน่งชั้น ' + name, () => openBarcode(product)));
+  if ([...product.sources.values()].some(row => row.sku)) {
+    const link = rowButton('ผูก SKU','ผูก Merchant SKU ' + name,() => openMerchant(product));
+    link.classList.add('merchantButton');
+    buttons.append(link);
+  }
+  actions.append(buttons);
+  titleCell.append(productWithPhoto(product,title));
+  row.append(titleCell, code, element('td',shelves.get(key) || '—','location'), element('td', fmt.format(qty), 'number needed'),
+    element('td', fmt.format(count), 'number'), actions);
+  for (const [index,label] of ['SKU / Merchant SKU','ตำแหน่งชั้น','ต้องหยิบ','หยิบแล้ว'].entries()) {
+    row.children[index+1].dataset.label = label;
+  }
+  return row;
+}
+
+function packingOrders(products) {
+  const byProduct = new Map(products.map(product => [product.key,product]));
+  const orders = new Map();
+  for (const row of batchRows()) {
+    const key = pickingKey(row);
+    for (const id of referencedOrders(row)) {
+      const orderKey = JSON.stringify([row.orderScope,id]);
+      if (!orders.has(orderKey)) {
+        orders.set(orderKey,{key:orderKey,id,channel:row.platform,
+          source:row.platform === 'unknown' ? row.fileName : '', items:new Map(), review:new Map()});
+      }
+      const order = orders.get(orderKey);
+      if (row.orderIds) {
+        order.review.set(key,byProduct.get(key).name);
+        continue;
+      }
+      const qty = (order.items.get(key)?.qty || 0) + row.qty;
+      order.items.set(key,{...byProduct.get(key),qty});
+    }
+  }
+  for (const order of orders.values()) {
+    const counts = packed.get(order.key);
+    order.total = [...order.items.values()].reduce((sum,item) => sum + item.qty,0);
+    order.checked = [...order.items].reduce((sum,[key,item]) => sum + Math.min(item.qty,counts?.get(key) || 0),0);
+    order.status = order.review.size ? 'review' : order.checked === order.total ? 'done' : 'pending';
+  }
+  return [...orders.values()].sort((a,b) => collator.compare(channelNames[a.channel],channelNames[b.channel])
+    || collator.compare(a.id,b.id));
+}
+const packLabels = {pending:'ยังตรวจไม่ครบ',done:'ตรวจครบแล้ว',review:'ต้องเทียบ PDF'};
+
+function markPacked(order,item,delta) {
+  if (busy || order.review.size) return;
+  if (!packed.has(order.key)) packed.set(order.key,new Map());
+  const counts = packed.get(order.key);
+  const count = (counts.get(item.key) || 0) + delta;
+  if (count < 0 || count > item.qty) {
+    feedback('สินค้านี้ครบแล้วในออเดอร์ ' + order.id,'error');
+    return;
+  }
+  counts.set(item.key,count);
+  feedback(item.name + ' · ตรวจแล้ว ' + fmt.format(count) + '/' + fmt.format(item.qty),'ok');
+  render();
+  byId('scan').focus();
+}
+
+function orderTable(order, print = false) {
+  const table = element('table');
+  const header = element('tr');
+  for (const label of ['สินค้า / SKU','ตำแหน่งชั้น','ต้องแพ็ก','ตรวจแล้ว',...(print || order.review.size ? [] : ['ตรวจสินค้า'])]) {
+    const th = element('th',label);
+    th.scope = 'col';
+    header.append(th);
+  }
+  const thead = element('thead');
+  thead.append(header);
+  const tbody = element('tbody');
+  for (const item of order.items.values()) {
+    const done = packed.get(order.key)?.get(item.key) || 0;
+    const row = element('tr',undefined,done >= item.qty ? 'done' : undefined);
+    const name = element('td');
+    const itemName = element('div');
+    itemName.append(renderProductName(item),element('small',[item.variation,item.merchant || item.sku].filter(Boolean).join(' · ')));
+    name.append(productWithPhoto(item,itemName));
+    row.append(name,element('td',shelves.get(item.key) || '—'),element('td',fmt.format(item.qty),'number needed'),
+      element('td',fmt.format(done),'number'));
+    if (!print && !order.review.size) {
+      const controls = element('td',undefined,'packActions');
+      const buttons = element('div',undefined,'row-actions');
+      const minus = rowButton('−1','ลดจำนวนที่ตรวจ ' + item.name,() => markPacked(order,item,-1));
+      const plus = rowButton('+1','ตรวจสินค้า ' + item.name,() => markPacked(order,item,1));
+      minus.classList.add('qty-minus');
+      plus.classList.add('qty-plus');
+      minus.disabled = !done;
+      plus.disabled = done >= item.qty;
+      buttons.append(minus,plus);
+      controls.append(buttons);
+      row.append(controls);
+    }
+    for (const [index,label] of ['ตำแหน่งชั้น','ต้องแพ็ก','ตรวจแล้ว'].entries()) {
+      row.children[index+1].dataset.label = label;
+    }
+    tbody.append(row);
+  }
+  table.append(thead,tbody);
+  return table;
+}
+
+function selectOrder(order) {
+  activeOrderKey = order.key;
+  feedback(order.review.size ? 'ออเดอร์นี้ต้องเทียบจำนวนต่อออเดอร์กับ PDF' : 'พร้อมสแกนสำหรับออเดอร์ ' + order.id,
+    order.review.size ? 'error' : '');
+  render();
+  if (!order.review.size) byId('scan').focus();
+}
+
+function visiblePackingOrders(orders) {
+  const term = normalized(byId('orderSearch').value);
+  const channel = byId('channelFilter').value;
+  const status = byId('packFilter').value;
+  return orders.filter(order => order.id.includes(term) && (!channel || order.channel === channel)
+    && (!status || order.status === status));
+}
+
+function renderPacking(orders, active) {
+  const visible = visiblePackingOrders(orders);
+  const queue = byId('orderQueue');
+  queue.replaceChildren(...visible.map(order => {
+    const button = element('button',undefined,'orderCard');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(order === active));
+    button.append(element('strong',order.id),element('small',channelNames[order.channel]),
+      element('small',packLabels[order.status]));
+    button.onclick = () => selectOrder(order);
+    return button;
+  }));
+  if (!visible.length) queue.append(element('p',orders.length ? 'ไม่มีออเดอร์ที่ตรงกับตัวกรอง' : 'ยังไม่มี PDF ที่มีเลขออเดอร์','packNoOrder'));
+  const detail = byId('packDetail');
+  detail.replaceChildren();
+  if (!active) {
+    detail.append(element('p','เลือกออเดอร์ด้านข้าง หรือใส่เลขออเดอร์แล้วกด Enter','packNoOrder'));
+  } else {
+    detail.append(element('h3',active.id),element('p',channelNames[active.channel] + (active.source ? ' · ' + active.source : '')
+      + ' · ' + packLabels[active.status] + ' · ตรวจแล้ว ' + fmt.format(active.checked) + '/' + fmt.format(active.total) + ' ชิ้น'));
+    if (active.review.size) {
+      detail.append(element('p','PDF ระบุจำนวนรวมหลายออเดอร์ กรุณาเทียบจำนวนของ ' + [...active.review.values()].join(', ') + ' ก่อนแพ็ก','packReview'));
+    }
+    if (active.items.size) {
+      const scroll = element('div',undefined,'scroll');
+      scroll.append(orderTable(active));
+      detail.append(scroll);
+    }
+  }
+  byId('printPack').disabled = busy || (!active && !visible.length);
+}
+
+function printPacking() {
+  const orders = packingOrders(aggregate());
+  const active = orders.find(order => order.key === activeOrderKey);
+  const selection = active ? [active] : visiblePackingOrders(orders);
+  if (!selection.length || busy) return;
+  const print = byId('packPrint');
+  print.replaceChildren(element('p','All About Pet · ' + fmt.format(selection.length) + ' ออเดอร์','printMeta'),
+    ...selection.map(order => {
+    const section = element('section',undefined,'sheetItem');
+    section.append(element('h3',channelNames[order.channel] + ' · ' + order.id,'printOrderId'),
+      element('p',packLabels[order.status] + ' · ตรวจแล้ว ' + fmt.format(order.checked) + '/' + fmt.format(order.total) + ' ชิ้น'));
+    if (order.review.size) section.append(element('p','ต้องเทียบ PDF สำหรับ ' + [...order.review.values()].join(', ')));
+    if (order.items.size) section.append(orderTable(order,true));
+    return section;
+  }));
+  print.hidden = false;
+  window.print();
+  print.hidden = true;
+}
+
+function render() {
+  const products = aggregate();
+  const total = products.reduce((sum,p) => sum + p.qty, 0);
+  byId('orderCount').textContent = fmt.format(new Set(products.flatMap(product => [...product.orderKeys])).size);
+  byId('productCount').textContent = fmt.format(products.length);
+  byId('pieceCount').textContent = fmt.format(total);
+  byId('openSelection').disabled = busy || !orderLines.size;
+  byId('saveRound').disabled = busy || !products.length;
+  byId('choose').disabled = busy;
+  byId('sourcePlatform').disabled = busy;
+  const picking = activeMode === 'pick';
+  const orders = picking ? [] : packingOrders(products);
+  const active = orders.find(order => order.key === activeOrderKey);
+  byId('pickPanel').hidden = !picking;
+  byId('packPanel').hidden = picking;
+  byId('scanLabel').textContent = picking ? 'สแกนบาร์โค้ดสินค้า' : 'สแกนตรวจสินค้าในออเดอร์';
+  byId('scan').placeholder = picking || (active && !active.review.size)
+    ? 'สแกนหรือพิมพ์รหัสแล้วกด Enter' : 'เลือกออเดอร์ก่อนสแกน';
+  for (const [id,on] of [['pickMode',picking],['packMode',!picking]]) {
+    byId(id).classList.toggle('selected',on);
+    byId(id).setAttribute('aria-pressed',String(on));
+  }
+  for (const id of ['scan','scanButton']) byId(id).disabled = busy || (picking ? !products.length : !active || Boolean(active.review.size));
+  byId('export').disabled = busy || !products.length;
+  byId('reset').disabled = busy || (!orderLines.size && !notices.length);
+  byId('resetPackRound').disabled = byId('reset').disabled;
+  byId('messages').hidden = !notices.length;
+  byId('messageTitle').textContent = 'ตรวจสอบไฟล์นำเข้า (' + fmt.format(notices.length) + ')';
+  byId('messageItems').replaceChildren(...notices.map(item => element('li', item)));
+  for (const [id, active] of [['all',!pendingOnly],['pending',pendingOnly]]) {
+    byId(id).setAttribute('aria-pressed', String(active));
+    byId(id).classList.toggle('selected', active);
+  }
+  if (!picking) {
+    renderPacking(orders,active);
+    return;
+  }
+  const query = normalized(byId('search').value);
+  const visible = products.filter(p => (!pendingOnly || (picked.get(p.key)||0) < p.qty)
+    && normalized([p.name,p.variation,...productCodes(p),shelves.get(p.key),...p.orders.keys()].join(' ')).includes(query));
+  const sort = byId('pickSort').value;
+  if (sort === 'sku') visible.sort((a,b) => collator.compare(a.merchant || a.sku,b.merchant || b.sku));
+  if (sort === 'qty') visible.sort((a,b) => b.qty-a.qty);
+  if (sort === 'shelf') visible.sort((a,b) => {
+    const sa = shelves.get(a.key);
+    const sb = shelves.get(b.key);
+    return Number(!sa)-Number(!sb) || collator.compare(sa || '',sb || '');
+  });
+  byId('print').disabled = busy || !products.length;
+  byId('pickPrintMeta').textContent = 'All About Pet · ' + fmt.format(visible.length) + ' รายการ · ต้องหยิบ '
+    + fmt.format(visible.reduce((sum,p) => sum + p.qty,0)) + ' ชิ้น · '
+    + new Intl.DateTimeFormat('th-TH',{dateStyle:'medium'}).format(new Date());
+  byId('resultTable').hidden = !visible.length;
+  byId('empty').hidden = Boolean(visible.length);
+  byId('emptyTitle').textContent = products.length ? 'ไม่พบรายการตามตัวกรอง' : 'ยังไม่มีรายการสินค้า';
+  byId('emptyHint').textContent = products.length ? 'ลองเปลี่ยนคำค้นหาหรือกดดูทั้งหมด' : 'เมื่อเลือก PDF แล้ว รายการหยิบรวมจะแสดงตรงนี้';
+  byId('rows').replaceChildren(...visible.map(renderRow));
+}
+function feedback(text, kind) {
+  byId('scanStatus').textContent = text;
+  byId('scanStatus').dataset.kind = kind;
+}
+function updatePicked(product, delta, focusButton) {
+  const count = (picked.get(product.key) || 0) + delta;
+  if (count > product.qty || count < 0) {
+    feedback('หยิบครบแล้ว · ' + product.name, 'error');
+    return;
+  }
+  picked.set(product.key, count);
+  feedback(product.name + (product.variation ? ' · ' + product.variation : '') + ' · หยิบแล้ว '
+    + fmt.format(count) + '/' + fmt.format(product.qty), 'ok');
+  render();
+  if (focusButton) byId('scan').focus();
+}
+
+byId('scanForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (busy) return;
+  const scan = byId('scan');
+  const key = barcodeKey(scan.value);
+  if (!key) return;
+  scan.value = '';
+  scan.focus();
+  const products = aggregate();
+  const active = activeMode === 'pack' ? packingOrders(products).find(order => order.key === activeOrderKey) : null;
+  if (activeMode === 'pack' && (!active || active.review.size)) return;
+  const candidates = active ? [...active.items.values()] : products;
+  const matches = candidates.filter(p => productCodes(p)
+    .some(code => code && barcodeKey(code) === key));
+  if (matches.length === 1) {
+    if (active) markPacked(active,matches[0],1);
+    else updatePicked(matches[0],1);
+  }
+  else if (matches.length) feedback('รหัส ' + key + ' ตรงกับหลายรายการ กรุณาตั้งรหัสเฉพาะหรือกด +1 ที่รายการ', 'error');
+  else feedback('ไม่พบรหัส ' + key + (active ? ' ในออเดอร์นี้' : ' ในใบหยิบ กด “ตั้งค่า” เพื่อเพิ่มบาร์โค้ด'),'error');
+});
+function openBarcode(product) {
+  editing = product;
+  byId('barcodeName').textContent = [product.name, product.variation, product.sku].filter(Boolean).join(' · ');
+  byId('barcode').value = barcodes.get(product.key) || '';
+  byId('shelf').value = shelves.get(product.key) || '';
+  byId('barcodeFeedback').textContent = 'เว้นว่างเพื่อลบค่าเดิมของช่องนั้น';
+  byId('barcodeDialog').showModal();
+  byId('barcode').select();
+}
+byId('barcodeForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const value = byId('barcode').value.trim();
+  const key = barcodeKey(value);
+  if (key && aggregate([...orderLines.values()]).some(p => p.key !== editing.key && productCodes(p)
+    .some(code => code && barcodeKey(code) === key))) {
+    byId('barcodeFeedback').textContent = 'รหัสนี้ตรงกับสินค้าอีกตัว กรุณาตรวจสอบบาร์โค้ด';
+    return;
+  }
+  if (key) barcodes.set(editing.key, value);
+  else barcodes.delete(editing.key);
+  const shelf = byId('shelf').value.trim();
+  if (shelf) shelves.set(editing.key,shelf);
+  else shelves.delete(editing.key);
+  saveCatalog();
+  byId('barcodeDialog').close();
+  render();
+  byId('scan').focus();
+});
+byId('closeBarcode').onclick = () => byId('barcodeDialog').close();
+byId('choose').onclick = () => byId('files').click();
+byId('files').onchange = event => {
+  const files = Array.from(event.target.files);
+  event.target.value = '';
+  void importFiles(files);
+};
+const drop = byId('drop');
+drop.addEventListener('dragover', event => {
+  if (!event.dataTransfer.types.includes('Files')) return;
+  event.preventDefault();
+  if (!busy) drop.classList.add('active');
+});
+drop.addEventListener('dragleave', event => {
+  if (!drop.contains(event.relatedTarget)) drop.classList.remove('active');
+});
+drop.addEventListener('drop', event => {
+  event.preventDefault();
+  drop.classList.remove('active');
+  void importFiles(Array.from(event.dataTransfer.files));
+});
+window.addEventListener('dragover', event => {
+  if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+});
+window.addEventListener('drop', event => {
+  if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+});
+byId('search').oninput = render;
+byId('pickSort').onchange = render;
+byId('orderSearch').oninput = render;
+byId('channelFilter').onchange = render;
+byId('packFilter').onchange = render;
+byId('orderSearch').onkeydown = event => {
+  if (event.key !== 'Enter' || busy) return;
+  const id = byId('orderSearch').value.trim();
+  if (!id) return;
+  const matches = visiblePackingOrders(packingOrders(aggregate())).filter(order => order.id === id);
+  if (matches.length === 1) selectOrder(matches[0]);
+  else feedback(matches.length ? 'พบเลขนี้หลายช่องทาง กรุณาเลือกจากรายการออเดอร์' : 'ไม่พบเลขออเดอร์นี้ในรายการที่แสดง','error');
+};
+for (const [id,mode] of [['pickMode','pick'],['packMode','pack']]) {
+  byId(id).onclick = () => {
+    activeMode = mode;
+    byId('scan').value = '';
+    feedback(mode === 'pick' ? 'ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด' : 'เลือกออเดอร์หรือสแกนเลขออเดอร์ในช่องค้นหา','');
+    render();
+  };
+}
+byId('printPack').onclick = printPacking;
+byId('all').onclick = () => {pendingOnly = false; render();};
+byId('pending').onclick = () => {pendingOnly = true; render();};
+byId('print').onclick = () => {
+  const search = byId('search');
+  const oldSearch = search.value;
+  const oldPending = pendingOnly;
+  search.value = '';
+  pendingOnly = false;
+  render();
+  try {
+    window.print();
+  } finally {
+    search.value = oldSearch;
+    pendingOnly = oldPending;
+    render();
+  }
+};
+byId('resetPackRound').onclick = byId('reset').onclick = () => {
+  if (orderLines.size && !window.confirm('เริ่มรอบใหม่และล้างรายการหยิบปัจจุบัน?')) return;
+  orderLines.clear();
+  picked.clear();
+  packed.clear();
+  activeMode = 'pick';
+  activeOrderKey = '';
+  byId('orderSearch').value = '';
+  byId('channelFilter').value = '';
+  byId('packFilter').value = '';
+  importedFiles.clear();
+  roundSourceFiles.clear();
+  byId('roundSavedNotice').hidden = true;
+  if (!awbBusy) {
+    awbFiles.clear();
+    clearAwbResult();
+    byId('awbStatus').textContent = '';
+  }
+  excludedOrders.clear();
+  includeUnreferenced = true;
+  notices.length = 0;
+  fileCount = 0;
+  pendingOnly = false;
+  byId('search').value = '';
+  byId('sourcePlatform').value = '';
+  byId('scan').value = '';
+  byId('importStatus').textContent = 'เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop';
+  feedback('ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด', '');
+  render();
+  byId('choose').focus();
+};
+function csvCell(value) {
+  if (typeof value === 'number') return String(value);
+  const text = /^(?:\s*[=+\-@]|\d{12,}$|0\d+$)/.test(value) ? "'" + value : value;
+  return '"' + text.replaceAll('"', '""') + '"';
+}
+byId('export').onclick = () => {
+  const content = [['สินค้า','ตัวเลือก','Merchant SKU','SKU ต้นทาง','บาร์โค้ดที่ตั้ง','ตำแหน่งชั้น','ต้องหยิบ','หยิบแล้ว','เลขออเดอร์','ช่องทาง']];
+  for (const p of aggregate()) {
+    const done = picked.get(p.key) || 0;
+    content.push([p.name,p.variation,p.merchant || '',[...new Set([...p.sources.values()].map(row => row.sku).filter(Boolean))].join(' | '),barcodes.get(p.key) || '',shelves.get(p.key) || '',p.qty,done,[...p.orders.keys()].join(' | '),[...p.channels].map(channel => channelNames[channel]).join(' | ')]);
+  }
+  const blob = new Blob(['\ufeff', content.map(row => row.map(csvCell).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = element('a');
+  link.href = url;
+  link.download = 'all-about-pet-picklist.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const rowOrderKeys = row => referencedOrders(row).map(id => JSON.stringify([row.orderScope,id]));
+function batchRows() {
+  return [...orderLines.values()].filter(row => {
+    const keys = rowOrderKeys(row);
+    return keys.length ? keys.every(key => !excludedOrders.has(key)) : includeUnreferenced;
+  });
+}
+function listBatchOrders() {
+  const orders = new Map();
+  for (const row of orderLines.values()) {
+    for (const id of referencedOrders(row)) {
+      const key = JSON.stringify([row.orderScope,id]);
+      orders.set(key,{key,id,channel:row.platform});
+    }
+  }
+  return [...orders.values()].sort((a,b) => collator.compare(channelNames[a.channel],channelNames[b.channel])
+    || collator.compare(a.id,b.id));
+}
+function visibleBatchOrders() {
+  const search = byId('selectionSearch').value.trim();
+  const channel = byId('selectionChannel').value;
+  return listBatchOrders().filter(order => (!channel || order.channel === channel) && order.id.includes(search));
+}
+function connectedBatchOrders(keys) {
+  const connected = new Set(keys);
+  const groups = [...orderLines.values()].filter(row => row.orderIds).map(rowOrderKeys);
+  let size;
+  do {
+    size = connected.size;
+    for (const group of groups) if (group.some(key => connected.has(key))) {
+      for (const key of group) connected.add(key);
+    }
+  } while (connected.size !== size);
+  return connected;
+}
+function setDraftOrders(keys, included) {
+  for (const key of connectedBatchOrders(keys)) {
+    if (included) draftExcluded.delete(key);
+    else draftExcluded.add(key);
+  }
+  renderSelection();
+}
+function renderSelection() {
+  const visible = visibleBatchOrders();
+  byId('selectionList').replaceChildren(...visible.map(order => {
+    const label = element('label',undefined,'checkLine');
+    const checkbox = element('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = !draftExcluded.has(order.key);
+    checkbox.onchange = () => setDraftOrders([order.key],checkbox.checked);
+    label.append(checkbox,element('span',channelNames[order.channel] + ' · ' + order.id));
+    return label;
+  }));
+  const total = listBatchOrders().length;
+  byId('selectionStatus').textContent = 'เลือก ' + fmt.format(total-draftExcluded.size) + ' จาก ' + fmt.format(total) + ' ออเดอร์';
+  byId('noOrderLabel').hidden = ![...orderLines.values()].some(row => !referencedOrders(row).length);
+  const allChecked = visible.every(order => !draftExcluded.has(order.key));
+  byId('selectionToggle').disabled = !visible.length;
+  byId('selectionToggle').textContent = allChecked ? 'ยกเลิกทั้งหมดที่แสดง' : 'เลือกทั้งหมดที่แสดง';
+  byId('selectionToggle').onclick = () => setDraftOrders(visible.map(order => order.key),!allChecked);
+}
+byId('openSelection').onclick = () => {
+  draftExcluded = new Set(excludedOrders);
+  byId('includeUnreferenced').checked = includeUnreferenced;
+  renderSelection();
+  byId('selectionDialog').showModal();
+};
+byId('selectionSearch').oninput = renderSelection;
+byId('selectionChannel').onchange = renderSelection;
+byId('cancelSelection').onclick = () => byId('selectionDialog').close();
+byId('applySelection').onclick = () => {
+  const include = byId('includeUnreferenced').checked;
+  const changed = include !== includeUnreferenced || draftExcluded.size !== excludedOrders.size
+    || [...draftExcluded].some(key => !excludedOrders.has(key));
+  if (changed && [...picked.values()].some(Boolean)) {
+    if (!window.confirm('เปลี่ยนออเดอร์ในรอบนี้และเริ่มนับยอดหยิบใหม่?')) return;
+    picked.clear();
+    feedback('ปรับรอบแล้ว เริ่มนับยอดหยิบใหม่','');
+  }
+  excludedOrders = new Set(draftExcluded);
+  includeUnreferenced = include;
+  byId('selectionDialog').close();
+  render();
+};
+function saveCatalog() {
+  try {
+    localStorage.setItem(catalogKey,JSON.stringify({barcodes:[...barcodes],shelves:[...shelves],merchants:[...merchants]}));
+  } catch {
+    feedback('ใช้ค่าที่ตั้งได้ในรอบนี้ เบราว์เซอร์ไม่อนุญาตให้บันทึกสำหรับรอบถัดไป','error');
+  }
+}
+function openMerchant(product) {
+  merchantEditing = product;
+  byId('merchantName').textContent = product.name;
+  byId('merchantCode').value = product.merchant || '';
+  byId('merchantSources').replaceChildren(...[...product.sources].filter(([,row]) => row.sku)
+    .map(([key,row]) => {
+      const label = element('label',undefined,'checkLine');
+      const checkbox = element('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.value = key;
+      label.append(checkbox,element('span',[channelNames[row.platform],row.sku,row.variation].filter(Boolean).join(' · ')));
+      return label;
+    }));
+  byId('merchantStatus').textContent = 'เลือก SKU ที่จะผูก เว้นรหัสกลางว่างเพื่อยกเลิกการผูก';
+  byId('merchantDialog').showModal();
+  byId('merchantCode').focus();
+}
+byId('cancelMerchant').onclick = () => byId('merchantDialog').close();
+byId('merchantForm').onsubmit = event => {
+  event.preventDefault();
+  const code = byId('merchantCode').value.trim();
+  const keys = [...byId('merchantSources').querySelectorAll(':checked')].map(input => input.value);
+  if (!keys.length) {
+    byId('merchantStatus').textContent = 'เลือก SKU อย่างน้อย 1 รายการ';
+    return;
+  }
+  if (keys.some(key => (merchants.get(key) || '') !== code)) {
+    const hasCounts = [...picked.values()].some(Boolean)
+      || [...packed.values()].some(counts => [...counts.values()].some(Boolean));
+    if (hasCounts && !window.confirm('การผูก SKU จะเปลี่ยนรายการสินค้าในรอบนี้ ต้องการล้างยอดหยิบและยอดตรวจแพ็กเพื่อเริ่มนับใหม่หรือไม่?')) return;
+    const nextKey = code && merchantProductKey(code);
+    if (nextKey && !shelves.has(nextKey) && shelves.has(merchantEditing.key)) {
+      shelves.set(nextKey,shelves.get(merchantEditing.key));
+    }
+    for (const key of keys) {
+      if (code) merchants.set(key,code);
+      else merchants.delete(key);
+    }
+    picked.clear();
+    packed.clear();
+    saveCatalog();
+  }
+  byId('merchantDialog').close();
+  render();
+};
+
+const awbFiles = new Map();
+let awbBusy = false;
+let awbUrl = '';
+function clearAwbResult() {
+  if (awbUrl) URL.revokeObjectURL(awbUrl);
+  awbUrl = '';
+  byId('awbResult').hidden = true;
+}
+function renderAwb() {
+  byId('awbList').replaceChildren(...[...awbFiles].map(([key,{file}]) => {
+    const line = element('div',undefined,'fileLine');
+    const remove = rowButton('เอาออก','เอา ' + file.name + ' ออก',() => {
+      awbFiles.delete(key);
+      clearAwbResult();
+      renderAwb();
+    });
+    remove.disabled = awbBusy;
+    line.append(element('span',file.name),remove);
+    return line;
+  }));
+  byId('awbChoose').disabled = awbBusy;
+  byId('mergeAwb').disabled = awbBusy || !awbFiles.size;
+}
+byId('openAwb').onclick = () => {
+  renderAwb();
+  byId('awbDialog').showModal();
+};
+byId('closeAwb').onclick = () => byId('awbDialog').close();
+byId('awbChoose').onclick = () => byId('awbInput').click();
+async function fileHash(data) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),byte => byte.toString(16).padStart(2,'0')).join('');
+}
+byId('awbInput').onchange = async event => {
+  const files = [...event.target.files];
+  event.target.value = '';
+  if (awbBusy || !files.length) return;
+  awbBusy = true;
+  clearAwbResult();
+  renderAwb();
+  const rejected = [];
+  try {
+    for (const file of files) {
+      try {
+        if (!/\.pdf$/i.test(file.name)) throw new Error('เลือกเฉพาะ PDF');
+        const hash = await fileHash(await file.arrayBuffer());
+        if (!awbFiles.has(hash)) awbFiles.set(hash,{file});
+        else rejected.push(file.name + ' (ไฟล์ซ้ำ)');
+      } catch {
+        rejected.push(file.name + ' (อ่านไฟล์ไม่ได้)');
+      }
+    }
+    byId('awbStatus').textContent = rejected.length ? 'ข้าม ' + rejected.join(', ') : '';
+  } finally {
+    awbBusy = false;
+    renderAwb();
+  }
+};
+byId('mergeAwb').onclick = async () => {
+  if (awbBusy || !awbFiles.size) return;
+  awbBusy = true;
+  clearAwbResult();
+  renderAwb();
+  const status = byId('awbStatus');
+  status.textContent = 'กำลังรวม PDF…';
+  let reading = '';
+  try {
+    const merged = await PDFLib.PDFDocument.create();
+    for (const {file} of awbFiles.values()) {
+      reading = file.name;
+      const pdf = await PDFLib.PDFDocument.load(await file.arrayBuffer(),{updateMetadata:false});
+      const pages = await merged.copyPages(pdf,pdf.getPageIndices());
+      for (const page of pages) merged.addPage(page);
+    }
+    reading = '';
+    const bytes = await merged.save();
+    awbUrl = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    byId('awbOpen').href = awbUrl;
+    byId('awbDownload').href = awbUrl;
+    byId('awbResult').hidden = false;
+    status.textContent = 'รวม ' + fmt.format(awbFiles.size) + ' ไฟล์ · ' + fmt.format(merged.getPageCount()) + ' หน้า';
+  } catch {
+    status.textContent = reading ? 'รวมไม่สำเร็จ กรุณาตรวจไฟล์ ' + reading + ' ว่าเปิดได้และไม่มีรหัสผ่าน' : 'สร้าง PDF รวมไม่สำเร็จ';
+  } finally {
+    awbBusy = false;
+    renderAwb();
+  }
+};
+
+const historyTime = new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{
+  timeZone:'Asia/Bangkok',dateStyle:'long',timeStyle:'medium',hourCycle:'h23'
+});
+let historyDbPromise;
+let activeHistoryRound;
+function openHistoryDb() {
+  if (!historyDbPromise) {
+    historyDbPromise = new Promise((resolve,reject) => {
+      const request = indexedDB.open('all-about-pet-pick-rounds',1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        for (const store of ['index','rounds','files']) db.createObjectStore(store,{keyPath:'id'});
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error('ประวัติถูกเปิดใช้งานในอีกหน้าต่าง'));
+    }).catch(error => {
+      historyDbPromise = undefined;
+      throw error;
+    });
+  }
+  return historyDbPromise;
+}
+async function readHistory(store,key) {
+  const db = await openHistoryDb();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(store,'readonly');
+    const request = key == null ? tx.objectStore(store).getAll() : tx.objectStore(store).get(key);
+    tx.oncomplete = () => resolve(request.result);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+async function writeRound(round,summary,files) {
+  const db = await openHistoryDb();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(['index','rounds','files'],'readwrite');
+    tx.oncomplete = resolve;
+    tx.onabort = () => reject(tx.error);
+    tx.objectStore('index').add(summary);
+    tx.objectStore('rounds').add(round);
+    const store = tx.objectStore('files');
+    for (const file of files) {
+      const existing = store.getKey(file.id);
+      existing.onsuccess = () => {
+        if (existing.result === undefined) store.add(file);
+      };
+    }
+  });
+}
+function currentRoundSnapshot() {
+  const lines = batchRows();
+  const products = aggregate(lines).map(product => ({
+    name:product.name, pdfName:product.pdfName, photo:product.photo, sku:product.merchant || product.sku,
+    variation:product.variation, shelf:shelves.get(product.key) || '',
+    qty:product.qty, done:picked.get(product.key) || 0
+  })).sort((a,b) => Number(!a.shelf)-Number(!b.shelf) || collator.compare(a.shelf,b.shelf) || collator.compare(a.name,b.name));
+  const wanted = products.reduce((sum,item) => sum+item.qty,0);
+  const done = products.reduce((sum,item) => sum+item.done,0);
+  const orders = new Set(lines.flatMap(rowOrderKeys)).size;
+  const sourceIds = [...new Set(lines.map(line => line.sourceHash))];
+  const files = sourceIds.map(id => roundSourceFiles.get(id)).filter(Boolean)
+    .map(({id,file}) => ({id,name:file.name}));
+  const name = files.length ? files[0].name + (files.length > 1 ? ' และอีก ' + fmt.format(files.length-1) + ' ไฟล์' : '') : 'รอบหยิบสินค้า';
+  return {id:crypto.randomUUID(),time:Date.now(),name,products,
+    wanted,done,orders,files,complete:done === wanted};
+}
+function roundDescription(round) {
+  return (round.complete ? 'หยิบครบแล้ว' : 'ยังหยิบไม่ครบ') + ' · ' + fmt.format(round.orders) + ' ออเดอร์ · '
+    + fmt.format(round.productCount ?? round.products.length) + ' รายการ · ' + fmt.format(round.done) + '/' + fmt.format(round.wanted) + ' ชิ้น';
+}
+async function showHistory() {
+  activeHistoryRound = undefined;
+  byId('historyDetail').hidden = true;
+  byId('historyList').hidden = false;
+  byId('historyStatus').textContent = 'กำลังเปิดประวัติ…';
+  byId('historyList').replaceChildren();
+  try {
+    const entries = await readHistory('index');
+    entries.sort((a,b) => b.time-a.time);
+    byId('historyStatus').textContent = entries.length ? '' : 'ยังไม่มีรอบที่บันทึก';
+    byId('historyList').replaceChildren(...entries.map(entry => {
+      const button = element('button',undefined,'historyEntry');
+      button.type = 'button';
+      button.append(element('strong',entry.name),element('span',historyTime.format(entry.time)),element('span',roundDescription(entry)));
+      button.onclick = () => showSavedRound(entry.id);
+      return button;
+    }));
+  } catch {
+    byId('historyStatus').textContent = 'เปิดประวัติไม่ได้ เบราว์เซอร์นี้อาจปิดการจัดเก็บข้อมูลสำหรับไฟล์ HTML';
+  }
+}
+async function showSavedRound(id) {
+  byId('historyStatus').textContent = 'กำลังเปิดรอบ…';
+  try {
+    const round = await readHistory('rounds',id);
+    if (!round) throw new Error('ไม่พบรอบ');
+    activeHistoryRound = round;
+    byId('historyList').hidden = true;
+    byId('historyDetail').hidden = false;
+    byId('historyStatus').textContent = '';
+    byId('historyRoundName').textContent = round.name;
+    byId('historyRoundInfo').textContent = historyTime.format(round.time) + ' · ' + roundDescription(round);
+    byId('historyProducts').replaceChildren(...round.products.map(item => {
+      const line = element('div',undefined,'historyProduct');
+      const title = element('div');
+      title.append(renderProductName(item),element('small',[item.variation,item.sku,item.shelf && 'ชั้น ' + item.shelf].filter(Boolean).join(' · ')));
+      line.append(productWithPhoto(item,title),element('span',fmt.format(item.done) + ' / ' + fmt.format(item.qty),'historyProductCount'));
+      return line;
+    }));
+    byId('historyFiles').replaceChildren(...round.files.map(file => {
+      const row = element('div',undefined,'fileLine');
+      const button = rowButton('ดาวน์โหลด','ดาวน์โหลด ' + file.name,async () => {
+        button.disabled = true;
+        try {
+          const original = await readHistory('files',file.id);
+          if (!original) throw new Error('ไม่พบต้นทาง');
+          downloadLocalBlob(original.file,file.name);
+        } catch {
+          byId('historyStatus').textContent = 'เปิดไฟล์ต้นทางไม่ได้';
+        } finally {
+          button.disabled = false;
+        }
+      });
+      row.append(element('span',file.name),button);
+      return row;
+    }));
+    if (!round.files.length) byId('historyFiles').append(element('p','ไม่มีไฟล์ต้นทางที่แนบไว้'));
+  } catch {
+    byId('historyStatus').textContent = 'เปิดรอบที่บันทึกไม่ได้';
+  }
+}
+function downloadLocalBlob(blob,name) {
+  const url = URL.createObjectURL(blob);
+  const link = element('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),10000);
+}
+byId('saveRound').onclick = () => {
+  const draft = currentRoundSnapshot();
+  if (!draft.products.length) return;
+  byId('saveRoundSummary').textContent = roundDescription(draft);
+  byId('saveRoundStatus').textContent = '';
+  byId('roundSourceName').textContent = draft.name;
+  byId('saveRoundDialog').showModal();
+};
+byId('cancelSaveRound').onclick = () => byId('saveRoundDialog').close();
+byId('saveRoundForm').onsubmit = async event => {
+  event.preventDefault();
+  const button = byId('commitRound');
+  if (button.disabled || busy) return;
+  const round = currentRoundSnapshot();
+  if (!round.products.length) return;
+  button.disabled = true;
+  byId('cancelSaveRound').disabled = true;
+  byId('saveRoundStatus').textContent = 'กำลังบันทึก…';
+  try {
+    const {products,...metadata} = round;
+    await writeRound(round,{...metadata,productCount:products.length},round.files.map(file => roundSourceFiles.get(file.id)));
+    byId('saveRoundDialog').close();
+    byId('historyDialog').showModal();
+    await showSavedRound(round.id);
+    const notice = byId('roundSavedNotice');
+    notice.textContent = 'บันทึก “' + round.name + '” แล้ว · ' + historyTime.format(round.time);
+    notice.hidden = false;
+  } catch (error) {
+    byId('saveRoundStatus').textContent = error?.name === 'QuotaExceededError'
+      ? 'พื้นที่จัดเก็บของเบราว์เซอร์เต็ม ใช้ปุ่มพิมพ์ใบสรุปรอบเพื่อบันทึก PDF ได้'
+      : 'บันทึกไม่ได้ เบราว์เซอร์นี้อาจปิดการจัดเก็บข้อมูลสำหรับไฟล์ HTML';
+  } finally {
+    button.disabled = false;
+    byId('cancelSaveRound').disabled = false;
+  }
+};
+byId('openHistory').onclick = () => {
+  byId('historyDialog').showModal();
+  void showHistory();
+};
+byId('closeHistory').onclick = () => byId('historyDialog').close();
+byId('backHistory').onclick = showHistory;
+byId('saveRoundDialog').addEventListener('cancel',event => {
+  if (byId('commitRound').disabled) event.preventDefault();
+});
+async function makeRoundPdf(round) {
+  const pdf = await PDFLib.PDFDocument.create();
+  pdf.setTitle(round.name);
+  pdf.setAuthor('All About Pet');
+  pdf.setCreationDate(new Date(round.time));
+  const width = 595;
+  const height = 842;
+  const canvas = document.createElement('canvas');
+  canvas.width = width*2;
+  canvas.height = height*2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const fontFamily = '"Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif';
+  const font = (size,weight = 400) => {ctx.font = weight + ' ' + size + 'px ' + fontFamily;};
+  const graphemes = new Intl.Segmenter('th',{granularity:'grapheme'});
+  const words = new Intl.Segmenter('th',{granularity:'word'});
+  function wrap(text,maxWidth) {
+    const lines = [];
+    let line = '';
+    for (const {segment} of words.segment(text)) {
+      const parts = ctx.measureText(segment).width > maxWidth
+        ? [...graphemes.segment(segment)].map(item => item.segment)
+        : [segment];
+      for (const part of parts) {
+        if (line && ctx.measureText(line+part).width > maxWidth) {
+          lines.push(line.trim());
+          line = '';
+        }
+        line += line || part.trim() ? part : '';
+      }
+    }
+    if (line.trim()) lines.push(line.trim());
+    return lines;
+  }
+  async function flush() {
+    font(10);
+    ctx.fillStyle = '#40564a';
+    ctx.fillText('All About Pet  ·  ' + fmt.format(pdf.getPageCount()+1),34,815);
+    const image = await pdf.embedPng(canvas.toDataURL('image/png'));
+    pdf.addPage([width,height]).drawImage(image,{x:0,y:0,width,height});
+  }
+  function header() {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,width,height);
+    ctx.fillStyle = '#103c2a';
+    font(12,700);
+    ctx.fillText('ALL ABOUT PET  /  ใบสรุปรอบหยิบ',34,43);
+    font(20,700);
+    const title = wrap(round.name,527);
+    title.forEach((line,i) => ctx.fillText(line,34,71+i*24));
+    let y = 71+title.length*24;
+    font(11);
+    for (const label of [historyTime.format(round.time) + ' (เวลาไทย)',roundDescription(round)]) {
+      ctx.fillText(label,34,y);
+      y += 17;
+    }
+    ctx.fillText('ไฟล์ใบหยิบต้นทาง ' + fmt.format(round.files.length) + ' ไฟล์',34,y);
+    y += 19;
+    ctx.fillStyle = '#e8f1ea';
+    ctx.fillRect(34,y,527,25);
+    ctx.fillStyle = '#15382a';
+    font(11,700);
+    for (const [label,x] of [['สินค้า / SKU',44],['ตำแหน่งชั้น',365],['ต้องหยิบ',452],['หยิบแล้ว',512]]) {
+      ctx.fillText(label,x,y+17);
+    }
+    return y+25;
+  }
+  try {
+    let y = header();
+    for (const item of round.products) {
+      const photo = item.photo ? new Image() : undefined;
+      let photoWidth = 0;
+      let photoHeight = 0;
+      if (photo) {
+        photo.src = item.photo;
+        try {
+          await photo.decode();
+          const size = Math.min(108/photo.naturalWidth,105/photo.naturalHeight);
+          photoWidth = photo.naturalWidth*size;
+          photoHeight = photo.naturalHeight*size;
+        } catch {}
+      }
+      const textX = photoWidth ? 163 : 44;
+      const textWidth = 349-textX;
+      font(11,700);
+      const names = wrap(item.name,textWidth);
+      const image = item.pdfName ? new Image() : undefined;
+      let imageHeight = 0;
+      let imageWidth = 0;
+      if (image) {
+        image.src = item.pdfName.url;
+        try {
+          await image.decode();
+          imageWidth = Math.min(textWidth,item.pdfName.width*.68);
+          imageHeight = imageWidth*image.naturalHeight/image.naturalWidth;
+          if (imageHeight > 135) {
+            imageWidth *= 135/imageHeight;
+            imageHeight = 135;
+          }
+        } catch {}
+      }
+      font(10);
+      const skuLines = wrap([item.variation,item.sku].filter(Boolean).join(' · '),textWidth);
+      const shelf = wrap(item.shelf || '—',76);
+      const nameHeight = imageHeight || names.length*15;
+      const rowHeight = Math.max(40,photoHeight+14,nameHeight + skuLines.length*13 + 15,shelf.length*14+17);
+      if (y+rowHeight > 786) {
+        await flush();
+        y = header();
+      }
+      ctx.fillStyle = '#d7e2d9';
+      ctx.fillRect(34,y+rowHeight-1,527,1);
+      ctx.fillStyle = '#152922';
+      if (photoHeight) ctx.drawImage(photo,44+(108-photoWidth)/2,y+7,photoWidth,photoHeight);
+      if (imageHeight) ctx.drawImage(image,textX,y+6,imageWidth,imageHeight);
+      else {
+        font(11,700);
+        names.forEach((line,i) => ctx.fillText(line,textX,y+16+i*15));
+      }
+      font(10);
+      skuLines.forEach((line,i) => ctx.fillText(line,textX,y+nameHeight+14+i*13));
+      shelf.forEach((line,i) => ctx.fillText(line,365,y+18+i*14));
+      font(13,700);
+      ctx.textAlign = 'center';
+      ctx.fillText(fmt.format(item.qty),472,y+21);
+      ctx.fillText(fmt.format(item.done),530,y+21);
+      ctx.textAlign = 'left';
+      y += rowHeight;
+    }
+    await flush();
+    return new Blob([await pdf.save()],{type:'application/pdf'});
+  } finally {
+    canvas.width = canvas.height = 0;
+  }
+}
+byId('downloadRound').onclick = async () => {
+  const round = activeHistoryRound;
+  const button = byId('downloadRound');
+  if (!round || button.disabled) return;
+  button.disabled = true;
+  byId('historyStatus').textContent = 'กำลังสร้าง PDF…';
+  try {
+    const date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'medium'})
+      .format(round.time).replace(/[: ]/g,'-');
+    downloadLocalBlob(await makeRoundPdf(round),'All-About-Pet-Pick-Round-' + date + '.pdf');
+    if (activeHistoryRound === round) byId('historyStatus').textContent = 'สร้าง PDF แล้ว';
+  } catch {
+    if (activeHistoryRound === round) byId('historyStatus').textContent = 'สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง';
+  } finally {
+    button.disabled = false;
+  }
+};
+
+loadCatalog();
+render();
+
+</script>
+</body></html>
