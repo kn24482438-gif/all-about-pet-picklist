@@ -18,7 +18,7 @@ export function createB2(env,fetcher=fetch){
   let accountPromise, uploadPromise;
   const authenticate=async()=>{
     if(!env.B2_KEY_ID||!env.B2_APPLICATION_KEY||!env.B2_BUCKET_NAME)throw storageError();
-    const response=await fetcher(BASE,{headers:{Authorization:'Basic '+btoa(env.B2_KEY_ID+':'+env.B2_APPLICATION_KEY)},redirect:'error'});
+    const response=await fetcher(BASE,{headers:{Authorization:'Basic '+btoa(env.B2_KEY_ID+':'+env.B2_APPLICATION_KEY)},redirect:'manual'});
     const data=await checkedJson(response);
     const info=data.apiInfo?.storageApi,allowed=info?.allowed,targets=allowed?.buckets;
     if(!info||!Array.isArray(targets)||targets.length!==1||targets[0].name!==env.B2_BUCKET_NAME||allowed.namePrefix&&!ROOT.startsWith(allowed.namePrefix)
@@ -29,7 +29,7 @@ export function createB2(env,fetcher=fetch){
   const account=()=>accountPromise??=authenticate();
   async function api(action,params){
     const a=await account();
-    return checkedJson(await fetcher(a.apiUrl+'/b2api/v4/'+action,{method:'POST',headers:{Authorization:a.token,'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'error'}));
+    return checkedJson(await fetcher(a.apiUrl+'/b2api/v4/'+action,{method:'POST',headers:{Authorization:a.token,'Content-Type':'application/json'},body:JSON.stringify(params),redirect:'manual'}));
   }
   async function uploadUrl(){
     const a=await account();
@@ -60,13 +60,13 @@ export function createB2(env,fetcher=fetch){
       const response=await fetcher(up.uploadUrl,{method:'POST',headers:{
         Authorization:up.authorizationToken,'X-Bz-File-Name':encodedName(name),
         'X-Bz-Content-Sha1':sha1,'Content-Type':key.endsWith('.json')?'application/json':'application/pdf',
-        'Content-Length':String(body.byteLength)},body,redirect:'error'});
+        'Content-Length':String(body.byteLength)},body,redirect:'manual'});
       if(!response.ok){uploadPromise=null;throw storageError();}
       await response.json();
     },
     async get(key){
       const name=assertKey(key),a=await account();
-      const response=await fetcher(a.downloadUrl+'/file/'+encodeURIComponent(env.B2_BUCKET_NAME)+'/'+encodedName(name),{headers:{Authorization:a.token},redirect:'error'});
+      const response=await fetcher(a.downloadUrl+'/file/'+encodeURIComponent(env.B2_BUCKET_NAME)+'/'+encodedName(name),{headers:{Authorization:a.token},redirect:'manual'});
       if(response.status===404)return null;
       if(!response.ok)throw storageError();
       return {body:response.body,json:()=>response.json()};
