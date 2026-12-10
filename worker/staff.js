@@ -45,7 +45,7 @@ function unlockStaff(user) {
     } catch(error) {status(error.message);}
   };
   render();
-  void refreshQueue();
+  void checkQueue();
 }
 function lockStaff(text='') {
   staffUser=null;
