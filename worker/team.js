@@ -85,7 +85,13 @@ async function sendToPicking() {
   try {
     const result = await teamApi('/api/rounds',{method:'POST',body:form});
     awaitingNewRound = true;
-    if (await openTeamRound(result.id)) {
+    // PDF images are already on this device. Reuse the exact submitted snapshot after commit.
+    let committed;
+    if (result.round && result.files && result.state && result.events) {
+      const {desk,manifest} = JSON.parse(form.get('payload'));
+      committed = {round:result.round,state:result.state,events:result.events,data:{desk,manifest,files:result.files}};
+    }
+    if (await openTeamRound(result.id,committed)) {
       status('ส่งงานให้หยิบแล้ว คนอื่นเห็นรอบนี้ในคิวรอหยิบ');
     } else {
       status('บันทึกรอบแล้ว เปิดได้จากคิวรอหยิบ');
@@ -108,13 +114,13 @@ function loadDesk(desk) {
     mapCopy(target,desk[name] || []);
   }
 }
-async function openTeamRound(id) {
+async function openTeamRound(id,committed) {
   if (busy || changing) return;
   const sequence = ++screenSequence;
   roundLoading = true;
   status('กำลังเปิดรอบ…');
   try {
-    const result = await teamApi(roundUrl(id));
+    const result = committed || await teamApi(roundUrl(id));
     if (sequence !== screenSequence) return;
     if (!teamRound) draft = saveCurrentDraft();
     teamRound = result;
@@ -173,9 +179,10 @@ async function refreshQueue() {
   try {
     const result = await teamApi('/api/rounds');
     if (sequence !== queueSequence) return;
+    const changed = JSON.stringify(queueRows) !== JSON.stringify(result.rounds);
     queueRows = result.rounds;
     trackQueue(queueRows);
-    if (!teamRound) renderTeam();
+    if (!teamRound && changed) renderTeam();
   } catch (error) {
     if (!teamRound && sequence === queueSequence) status(error.message);
   }
@@ -328,7 +335,26 @@ render = function() {
 window.addEventListener('drop',event => {
   if (teamRound || !canCreate()) {event.preventDefault();event.stopImmediatePropagation();}
 },true);
+let queueTimer;
+let queueCheckRunning = false;
+async function checkQueue() {
+  clearTimeout(queueTimer);
+  if (queueCheckRunning || !staffUser || document.hidden) return;
+  queueCheckRunning = true;
+  try {
+    await refreshQueue();
+  } finally {
+    queueCheckRunning = false;
+    if (staffUser && !document.hidden) queueTimer = setTimeout(checkQueue, staffUser.role === 'importer' ? 4000 : 1200);
+  }
+}
+setInterval(()=>{if (staffUser && teamRound && !document.hidden) void pollRound();},4000);
+document.addEventListener('visibilitychange',()=>{
+  clearTimeout(queueTimer);
+  if (!document.hidden && staffUser) {
+    void checkQueue();
+    if (teamRound) void pollRound();
+  }
+});
 render();
 void initStaff();
-setInterval(()=>{if (staffUser && !document.hidden) {if (teamRound) void pollRound(); void refreshQueue();}},4000);
-document.addEventListener('visibilitychange',()=>{if (staffUser && !document.hidden) {if (teamRound) void pollRound(); void refreshQueue();}});
