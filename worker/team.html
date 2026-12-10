@@ -2,6 +2,31 @@
 #team{padding:17px 20px;margin-bottom:14px}.team-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.team-head h2{margin:0;font-size:23px}.team-tabs,.team-actions,.team-files{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.team-queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;margin-top:10px}.team-job{background:#f8fbf8;display:block;text-align:left;padding:10px 12px;white-space:normal;min-height:78px;overflow-wrap:anywhere}.team-job strong,.team-job span{display:block}.team-job span{font-size:13px;color:#405d50}.stage{display:inline-block;background:#e0efe5;color:#164c35;border-radius:14px;padding:3px 9px;font-weight:750;font-size:13px}.team-file{white-space:normal;overflow-wrap:anywhere;text-decoration:none}.online-round .controls>div:first-child,.online-round #openSelection,.online-round #reset,.online-round #resetPackRound,.online-round #openAwb,.online-round #saveRound,.online-round #openHistory,.online-round .merchantButton,.online-round #messages{display:none!important}.online-round .controls{grid-template-columns:minmax(0,1fr)}.online-round .team-hide-settings{display:none!important}.team-muted{font-size:14px;color:#405d50;margin:7px 0}.team-review{color:#8b411a}.team-events{margin-top:8px;color:#405d50;font-size:14px}.team-events p{margin:5px 0}.team-job:focus-visible{outline-offset:1px}
 @media(max-width:700px){#team{padding:13px}.team-actions .btn,.team-tabs .btn,.team-file{min-height:44px}.team-tabs .btn{flex:1}.team-head h2{font-size:20px}}
 @media print{#team{display:none!important}}
+
+@media screen{
+  #team{padding:16px;margin-bottom:12px}
+  #team .team-head{gap:8px;align-items:flex-start}
+  #team .team-head h2{font-size:20px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+  #team .team-tabs,#team .team-actions,#team .team-files{gap:6px;margin-top:10px;align-items:center}
+  #team .team-tabs .btn{flex:0 1 auto;min-width:100px}
+  #team .team-queue{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+  #team .team-job{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:98px;padding:12px;white-space:normal}
+  #team .team-job strong{font-size:15px;width:100%;line-height:1.45}
+  #team .team-job span{font-weight:500;font-size:12px}
+  #team .team-job .new-label{width:auto;margin:0}
+  #team .team-file{width:auto;max-width:100%;min-height:36px;padding:7px 9px;font-size:13px;justify-content:flex-start}
+  #team .team-events{margin-top:10px}
+  #teamStatus{margin:10px 0 0;padding:0}
+  #teamStatus:empty{display:none}
+}
+@media screen and (max-width:700px){
+  #team{padding:12px}
+  #team .team-head h2{font-size:18px}
+  #team .team-tabs .btn{min-width:0;flex:0 1 auto;padding:8px 11px}
+  #team .team-actions .btn{white-space:normal;min-height:44px;text-align:center}
+  #team .team-file{min-height:44px}
+  #team .team-job{min-height:86px}
+}
 </style>
 <style>
 .staff-locked main,.staff-locked .hero{display:none!important}
