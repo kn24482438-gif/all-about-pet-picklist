@@ -164,6 +164,7 @@ async function openTeamRound(id,committed) {
     if (!teamRound) draft = saveCurrentDraft();
     teamRound = result;
     newTaskIds.delete(id);
+    updateQueueNotice();
     loadDesk({...result.data.desk,lines:result.data.desk.lines.map((row,i)=>[String(i),row])});
     excludedOrders = new Set();
     includeUnreferenced = true;
@@ -197,7 +198,7 @@ async function openTeamRound(id,committed) {
     if (sequence === screenSequence) roundLoading = false;
   }
 }
-function leaveRound() {
+function leaveRound(options={}) {
   if (changing || progressInFlight || syncBlocked) return;
   ++screenSequence;
   roundLoading = false;
@@ -211,9 +212,19 @@ function leaveRound() {
     ({excludedOrders,includeUnreferenced,activeMode,activeOrderKey} = draft);
   }
   draft = null;
-  status('');
+  status(options.message || '');
   render();
   void refreshQueue();
+}
+function finishRoundView(round) {
+  // The server has committed the phase change. Remove it from the working queue immediately.
+  ++queueSequence;
+  queueRows = [round,...queueRows.filter(row=>row.id!==round.id)];
+  newTaskIds.delete(round.id);
+  trackQueue(queueRows);
+  queuePhase = 'packing';
+  leaveRound({message:'✓ บันทึกแพ็กเสร็จแล้ว · รอบนี้อยู่ในประวัติ (แพ็กเสร็จ)'});
+  byId('team').scrollIntoView({block:'start'});
 }
 async function refreshQueue() {
   if (!staffUser) return;
@@ -248,6 +259,7 @@ async function flushProgress() {
   const batch = pendingProgress.slice(0,advance===0 ? 1 : advance>0 ? Math.min(advance,64) : 64);
   const actions = batch.map(entry=>entry.action);
   progressInFlight = true;
+  let completedRound;
   try {
     const result = await teamApi(roundUrl(id)+'/progress',{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(actions.length===1?actions[0]:{type:'batch',actions})});
@@ -258,8 +270,8 @@ async function flushProgress() {
     if (changing) status('กำลังบันทึก '+changing+' รายการ…');
     else {
       if (last.action.type==='advance') {
-        status(result.round.phase==='packing'?'ส่งงานให้แพ็กแล้ว':'บันทึกว่าแพ็กเสร็จแล้ว');
-        void refreshQueue();
+        if (result.round.phase==='done') completedRound = result.round;
+        else {status('ส่งงานให้แพ็กแล้ว');void refreshQueue();}
       } else status('บันทึกยอดล่าสุดแล้ว');
       if (last.feedbackMessage) feedback(last.feedbackMessage,'ok');
     }
@@ -273,15 +285,20 @@ async function flushProgress() {
     try {
       const result = await teamApi(roundUrl(id)+'/progress');
       syncBlocked = false;
+      const alreadyCompleted = result.round.phase==='done' && teamRound.round.phase==='packing';
       applyProgress(result);
-      status('โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจยอดก่อนทำต่อ · '+error.message);
-      feedback('กรุณาตรวจยอดล่าสุดก่อนทำต่อ','error');
+      if (alreadyCompleted) completedRound = result.round;
+      else {
+        status('โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจยอดก่อนทำต่อ · '+error.message);
+        feedback('กรุณาตรวจยอดล่าสุดก่อนทำต่อ','error');
+      }
     } catch {
       status('เชื่อมต่อไม่ได้ · รอโหลดข้อมูลล่าสุดก่อนบันทึกต่อ');
     }
   } finally {
     progressInFlight = false;
-    if (pendingProgress.length) progressTimer = setTimeout(flushProgress,0);
+    if (completedRound && teamRound?.round.id === id) finishRoundView(completedRound);
+    else if (pendingProgress.length) progressTimer = setTimeout(flushProgress,0);
   }
 }
 window.addEventListener('beforeunload',event=>{
@@ -294,6 +311,9 @@ async function pollRound() {
     const result = await teamApi(roundUrl(id)+'/progress');
     if (teamRound?.round.id !== id || changing || progressInFlight || result.round.revision < teamRound.round.revision) return;
     if (result.round.filesExpiredAt && !teamRound.round.filesExpiredAt) {await openTeamRound(id);return;}
+    if (result.round.phase==='done' && teamRound.round.phase==='packing') {
+      syncBlocked=false;applyProgress(result);finishRoundView(result.round);return;
+    }
     if (syncBlocked) {syncBlocked=false;applyProgress(result);status('โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจยอดก่อนทำต่อ');}
     else if (result.round.revision !== teamRound.round.revision) applyProgress(result);
     else if (result.events?.length !== teamRound.events?.length) {
@@ -315,7 +335,7 @@ function renderTeam() {
   if (!teamRound) {
     const tabs = element('div',undefined,'team-tabs');
     for (const phase of tabsForRole()) {
-      const label = queueTitles[phase];
+      const label = phase === 'done' ? 'ประวัติ (แพ็กเสร็จ)' : queueTitles[phase];
       const count = queueRows.filter(row=>row.phase===phase).length;
       const button = teamButton(label+' '+fmt.format(count),()=>{queuePhase=phase;renderTeam();},phase===queuePhase?'selected':'');
       button.setAttribute('aria-pressed',String(queuePhase===phase));
@@ -346,9 +366,10 @@ function renderTeam() {
   const caption = element('p',fmt.format(round.orders)+' ออเดอร์ · หยิบ '+fmt.format(progress)+'/'+fmt.format(round.pieces)+' ชิ้น','team-muted');
   const actions = element('div',undefined,'team-actions');
   if (round.phase !== 'done' && canWork(round.phase)) {
-    const label = round.phase === 'picking' ? 'หยิบเสร็จ · ส่งสรุปให้คนแพ็ก' : 'แพ็กเสร็จ';
-    const advance = teamButton(label,()=>enqueueProgress({type:'advance',phase:round.phase}),'primary');
-    advance.disabled = Boolean(changing || syncBlocked);
+    const packing = round.phase === 'packing';
+    const label = packing ? 'ยืนยันแพ็กเสร็จ · บันทึกประวัติ' : 'หยิบเสร็จ · ส่งสรุปให้คนแพ็ก';
+    const advance = teamButton(label,packing ? finishPacking : ()=>enqueueProgress({type:'advance',phase:round.phase}),'primary');
+    advance.disabled = Boolean(changing || syncBlocked || (packing && !packingCompletion().ready));
     actions.append(advance);
   }
   const back = teamButton('กลับไปที่คิว',leaveRound);
@@ -370,6 +391,34 @@ function renderTeam() {
   if (round.phase === 'packing' && canWork('packing') && data.manifest.unallocated) {
     host.append(reviewCheckbox('!unallocated','ตรวจรายการที่ PDF ไม่มีเลขออเดอร์ครบแล้ว'));
   }
+}
+function packingCompletion() {
+  const manifest = teamRound.data.manifest;
+  const state = projectedProgress();
+  const orders = manifest.orders;
+  const complete = orders.filter(order=>order.review ? state.review.includes(order.key) :
+    order.items.every(([key,qty])=>state.pack[order.key]?.[key] === qty)).length;
+  const unallocatedReady = !manifest.unallocated || state.review.includes('!unallocated');
+  return {complete,total:orders.length,ready:complete === orders.length && unallocatedReady,unallocatedReady};
+}
+function finishPacking() {
+  if (teamRound?.round.phase !== 'packing' || !canWork('packing') || changing || syncBlocked || !packingCompletion().ready) return;
+  enqueueProgress({type:'advance',phase:'packing'});
+}
+function renderPackFinish() {
+  const host = byId('packFinish');
+  const show = teamRound?.round.phase === 'packing' && canWork('packing') && activeMode==='pack';
+  host.hidden = !show;
+  if (!show) {host.replaceChildren();return;}
+  const progress = packingCompletion();
+  const note = element('div',undefined,'pack-finish-note');
+  note.append(element('strong', 'ตรวจครบ '+fmt.format(progress.complete)+' / '+fmt.format(progress.total)+' ออเดอร์'),
+    element('small',changing ? 'กำลังบันทึกยอดล่าสุด…' : syncBlocked ? 'กำลังตรวจสอบข้อมูลล่าสุด' :
+      progress.ready ? 'พร้อมบันทึกประวัติและออกจากคิว' :
+      !progress.unallocatedReady ? 'ตรวจรายการที่ไม่มีเลขออเดอร์ให้ครบก่อน' : 'ตรวจสินค้าทุกออเดอร์ให้ครบก่อนยืนยัน'));
+  const button = teamButton('✓ ยืนยันแพ็กเสร็จ · บันทึกประวัติ',finishPacking,'primary');
+  button.disabled = Boolean(changing || syncBlocked || !progress.ready);
+  host.replaceChildren(note,button);
 }
 function reviewCheckbox(key,label) {
   const wrap = element('label',undefined,'checkLine team-review');
@@ -422,6 +471,7 @@ render = function() {
     }
   }
   renderTeam();
+  renderPackFinish();
 };
 window.addEventListener('drop',event => {
   if (teamRound || !canCreate()) {event.preventDefault();event.stopImmediatePropagation();}
