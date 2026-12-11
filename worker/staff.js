@@ -169,12 +169,18 @@ function trackQueue(rows) {
     const fresh=[...ids].filter(id=>!queueSeen.has(id));
     if(fresh.length) {
       fresh.forEach(id=>newTaskIds.add(id));
-      byId('notifyMessage').textContent='มีรอบงานใหม่ '+fresh.length+' รอบในคิว'+queueTitles[phase];
       playAlert();
     }
   } else ids.forEach(id=>newTaskIds.add(id));
   queueSeen=ids;
   newTaskIds=new Set([...newTaskIds].filter(id=>ids.has(id)));
+  updateQueueNotice();
   byId('queueBadge').textContent=fmt.format(ids.size);
   byId('queueBadge').hidden=!ids.size;
+}
+
+function updateQueueNotice() {
+  const phase = workQueue();
+  const count = queueRows.filter(row=>row.phase===phase && newTaskIds.has(row.id)).length;
+  byId('notifyMessage').textContent=count ? 'มีรอบงานใหม่ '+fmt.format(count)+' รอบในคิว'+queueTitles[phase] : '';
 }
