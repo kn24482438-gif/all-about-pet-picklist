@@ -234,6 +234,14 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .brand{font-size:12px}
 }
 
+@media screen {
+  .pack-finish{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 16px;background:#f3faf5;border-top:1px solid #b8d7c4;border-radius:0 0 13px 13px;box-shadow:0 -3px 12px #193d2410}
+  .pack-finish-note{min-width:0;color:#18583b}
+  .pack-finish-note strong,.pack-finish-note small{display:block}
+  .pack-finish-note small{font-size:12px;color:var(--muted)}
+  .pack-finish .btn{min-height:44px;white-space:normal;text-align:center}
+}
+@media screen and (max-width:700px){.pack-finish{padding:10px 12px;gap:7px}.pack-finish-note{flex:1 1 100%}.pack-finish .btn{flex:0 1 auto}}
 </style>
 </head>
 <body>
@@ -263,6 +271,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
  <div class="listhead"><h2 id="packHeading">ตรวจแพ็กตามออเดอร์</h2><div class="tools"><button id="printPack" class="btn" disabled>พิมพ์ใบแพ็ก</button><button id="resetPackRound" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
  <div class="filters"><input id="orderSearch" class="search" type="search" placeholder="ค้นหาหรือสแกนเลขออเดอร์" aria-label="ค้นหาเลขออเดอร์"><select id="channelFilter" class="filterSelect" aria-label="กรองช่องทางออเดอร์"><option value="">ทุกช่องทาง</option><option value="shopee">Shopee</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="unknown">ไม่ระบุช่องทาง</option></select><select id="packFilter" class="filterSelect" aria-label="กรองสถานะแพ็ก"><option value="">ทุกสถานะ</option><option value="pending">ยังตรวจไม่ครบ</option><option value="done">ตรวจครบแล้ว</option><option value="review">ต้องเทียบ PDF</option></select></div>
  <div class="packGrid"><div id="orderQueue" class="orderQueue" aria-label="รายการออเดอร์"></div><div id="packDetail" class="packDetail"></div></div>
+ <div id="packFinish" class="pack-finish liveOnly" hidden></div>
  <div id="packPrint" class="printOnly" hidden></div>
 </section>
 <footer>ระบบจำการตั้งค่าและรอบที่กดบันทึกในเบราว์เซอร์นี้</footer>
