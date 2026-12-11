@@ -242,6 +242,13 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .pack-finish .btn{min-height:44px;white-space:normal;text-align:center}
 }
 @media screen and (max-width:700px){.pack-finish{padding:10px 12px;gap:7px}.pack-finish-note{flex:1 1 100%}.pack-finish .btn{flex:0 1 auto}}
+@media screen {
+  .completion-warning{max-width:430px;width:calc(100% - 32px);padding:22px}
+  .completion-warning .warning-symbol{display:grid;place-items:center;background:#fff0cf;border:1px solid #ead09b;color:#936015;border-radius:50%;height:45px;width:45px;font-weight:850;font-size:26px;margin-bottom:12px}
+  .completion-warning h2{font-size:21px;line-height:1.4}
+  .completion-warning p{white-space:pre-line;font-size:15px}
+  .completion-warning .btn{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -276,6 +283,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 </section>
 <footer>ระบบจำการตั้งค่าและรอบที่กดบันทึกในเบราว์เซอร์นี้</footer>
 </main>
+<dialog id="completionWarning" class="completion-warning" aria-labelledby="completionWarningTitle" aria-describedby="completionWarningText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="completionWarningTitle"></h2><p id="completionWarningText"></p><form method="dialog" class="dialog-actions"><button type="submit" class="btn primary">กลับไปตรวจสอบ</button></form></dialog>
 <dialog id="barcodeDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ตั้งค่าการหยิบสินค้า</h2><p id="barcodeName"></p><form id="barcodeForm"><label for="barcode">รหัสบนแพ็กสินค้า</label><input id="barcode" autocomplete="off" spellcheck="false" placeholder="สแกนบาร์โค้ดในช่องนี้"><label for="shelf">ตำแหน่งชั้น</label><input id="shelf" maxlength="60" placeholder="เช่น A-03"><p id="barcodeFeedback" class="status" role="status"></p><div class="dialog-actions"><button id="closeBarcode" type="button" class="btn">ยกเลิก</button><button class="btn primary">บันทึก</button></div></form></dialog>
 <dialog id="selectionDialog" aria-labelledby="selectionTitle" class="wideDialog">
  <h2 id="selectionTitle">เลือกออเดอร์เข้ารอบหยิบ</h2>
@@ -1444,8 +1452,20 @@ function markPacked(order,item,delta) {
   render();
 }
 
+function showCompletionWarning(title,message) {
+  byId('completionWarningTitle').textContent=title;
+  byId('completionWarningText').textContent=message;
+  const dialog=byId('completionWarning');
+  if (!dialog.open) dialog.showModal();
+}
+function validatePackItem(order,item,checked) {
+  const count=packed.get(order.key)?.get(item.key)||0;
+  if (!checked || count===item.qty) return true;
+  showCompletionWarning('ยังตรวจสินค้าไม่ครบ','กรุณาตรวจสอบสินค้าก่อนบันทึกตรวจครบ\nตรวจแล้ว '+fmt.format(count)+' / '+fmt.format(item.qty)+' ชิ้น');
+  return false;
+}
 function confirmPacked(order,item,checked) {
-  if (busy || order.review.size || (checked && packed.get(order.key)?.get(item.key) !== item.qty)) return;
+  if (busy || order.review.size || !validatePackItem(order,item,checked)) return;
   const key = packConfirmKey(order,item);
   if (checked) packConfirmed.add(key);
   else packConfirmed.delete(key);
@@ -1489,7 +1509,7 @@ function orderTable(order, print = false) {
         () => confirmPacked(order,item,!confirmed));
       confirm.classList.add('pack-confirm-button');
       confirm.setAttribute('aria-pressed',String(confirmed));
-      confirm.disabled = done !== item.qty;
+      confirm.disabled = busy;
       controls.append(confirm);
       row.append(controls);
     }
