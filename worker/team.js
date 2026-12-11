@@ -326,7 +326,7 @@ function renderTeam() {
   const host = byId('team');
   if (!staffUser) return;
   const heading = element('div',undefined,'team-head');
-  const title = element('h2',teamRound ? (teamRound.round.trial?'[ทดลอง] ':'')+teamRound.round.name : ({picker:'คิวงานหยิบสินค้า',packer:'คิวงานแพ็กสินค้า',importer:'รอบงานที่นำเข้า',admin:'รอบงานของทีม'})[staffUser.role]);
+  const title = element('h2',teamRound ? (teamRound.round.trial?'[ข้อมูลเดิม] ':'')+teamRound.round.name : ({picker:'คิวงานหยิบสินค้า',packer:'คิวงานแพ็กสินค้า',importer:'รอบงานที่นำเข้า',admin:'รอบงานของทีม'})[staffUser.role]);
   heading.append(title);
   if (teamRound) heading.append(element('span',queueTitles[teamRound.round.phase],'stage'));
   const line = element('p',message,'status');
@@ -348,7 +348,7 @@ function renderTeam() {
         button.classList.add('job-new');
         button.append(element('span','งานใหม่','new-label'));
       }
-      button.append(element('strong',(row.trial?'[ทดลอง] ':'')+row.name),element('span',fmt.format(row.orders)+' ออเดอร์ · '+fmt.format(row.pieces)+' ชิ้น'),
+      button.append(element('strong',(row.trial?'[ข้อมูลเดิม] ':'')+row.name),element('span',fmt.format(row.orders)+' ออเดอร์ · '+fmt.format(row.pieces)+' ชิ้น'),
         element('span',workTime.format(row.updatedAt)+(row.filesExpiredAt?' · ไฟล์หมดอายุ':'')));
       rows.append(button);
     }
