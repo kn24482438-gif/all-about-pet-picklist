@@ -290,8 +290,8 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 <section class="hero"><div class="frame"><span class="pill">Shopee · Lazada · TikTok Shop</span><h1>ใบหยิบสินค้า</h1><p>รวมออเดอร์เป็นยอดหยิบต่อสินค้า แล้วสแกนเช็กทีละชิ้น</p></div></section>
 <main class="frame">
 <section class="controls" aria-label="นำเข้าและสแกน">
- <div class="card control"><div id="drop" class="drop"><span class="icon-tile" aria-hidden="true">PDF</span><div class="intro"><strong>นำเข้าใบหยิบสินค้า</strong><small>ลาก PDF มาวาง หรือเลือกหลายไฟล์พร้อมกัน</small></div><button id="choose" class="btn primary">เลือก PDF</button><input id="files" type="file" accept=".pdf,application/pdf" multiple hidden></div><label class="source" for="sourcePlatform">ช่องทางเมื่อเอกสารไม่ระบุ <select id="sourcePlatform"><option value="">ตรวจจากเนื้อหา PDF</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="shopee">Shopee</option></select></label><div id="importStatus" class="status" role="status">เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop</div></div>
- <div class="card control"><label id="scanLabel" class="scanlabel" for="scan">สแกนบาร์โค้ดสินค้า</label><form id="scanForm" class="scan-form"><input id="scan" type="text" placeholder="สแกนหรือพิมพ์รหัสแล้วกด Enter" autocomplete="off" spellcheck="false" disabled><button id="scanButton" class="btn primary" disabled>นับ +1</button></form><div id="scanStatus" class="status" role="status">ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด</div></div>
+ <div class="card control"><div id="drop" class="drop"><span class="icon-tile" aria-hidden="true">PDF</span><div class="intro"><strong>นำเข้าใบหยิบสินค้า</strong><small>ลาก PDF มาวาง หรือเลือกหลายไฟล์พร้อมกัน</small></div><button id="choose" class="btn primary action-file-upload tone-blue">เลือก PDF</button><input id="files" type="file" accept=".pdf,application/pdf" multiple hidden></div><label class="source" for="sourcePlatform">ช่องทางเมื่อเอกสารไม่ระบุ <select id="sourcePlatform"><option value="">ตรวจจากเนื้อหา PDF</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="shopee">Shopee</option></select></label><div id="importStatus" class="status" role="status">เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop</div></div>
+ <div class="card control"><label id="scanLabel" class="scanlabel" for="scan">สแกนบาร์โค้ดสินค้า</label><form id="scanForm" class="scan-form"><input id="scan" type="text" placeholder="สแกนหรือพิมพ์รหัสแล้วกด Enter" autocomplete="off" spellcheck="false" disabled><button id="scanButton" class="btn primary action-scan tone-blue" disabled>นับ +1</button></form><div id="scanStatus" class="status" role="status">ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด</div></div>
 </section>
 <details id="messages" class="messages" hidden open><summary id="messageTitle"></summary><ul id="messageItems"></ul></details>
 <section class="metrics" aria-label="ยอดรวม">
@@ -299,17 +299,17 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
  <div class="card metric"><strong id="productCount">0</strong><span>รายการสินค้า</span></div>
  <div class="card metric"><strong id="pieceCount">0</strong><span>จำนวนตามใบหยิบ</span></div>
 </section>
-<div class="roundTools"><div class="workflow" role="group" aria-label="ขั้นตอนจัดสินค้า"><button id="pickMode" type="button" class="btn selected" aria-pressed="true">หยิบรวมตาม SKU</button><button id="packMode" type="button" class="btn" aria-pressed="false">ตรวจแพ็กตามออเดอร์</button></div><div class="tools"><button id="openSelection" class="btn" type="button" disabled>เลือกออเดอร์เข้ารอบ</button><button id="openAwb" class="btn" type="button">รวมใบปะหน้าพัสดุ</button><button id="saveRound" class="btn primary" type="button" disabled>บันทึกรอบ</button><button id="openHistory" class="btn" type="button">ประวัติรอบ</button></div></div>
+<div class="roundTools"><div class="workflow" role="group" aria-label="ขั้นตอนจัดสินค้า"><button id="pickMode" type="button" class="btn selected action-pick" aria-pressed="true">หยิบรวมตาม SKU</button><button id="packMode" type="button" class="btn action-pack" aria-pressed="false">ตรวจแพ็กตามออเดอร์</button></div><div class="tools"><button id="openSelection" class="btn action-selection tone-utility" type="button" disabled>เลือกออเดอร์เข้ารอบ</button><button id="openAwb" class="btn action-file tone-utility" type="button">รวมใบปะหน้าพัสดุ</button><button id="saveRound" class="btn primary action-save" type="button" disabled>บันทึกรอบ</button><button id="openHistory" class="btn action-history tone-utility" type="button">ประวัติรอบ</button></div></div>
 <p id="roundSavedNotice" class="status liveOnly" role="status" hidden></p>
 <section id="pickPanel" class="card" aria-labelledby="listHeading">
- <div class="listhead"><h2 id="listHeading">รายการหยิบรวม</h2><div class="tools"><button id="export" class="btn" disabled>โหลด CSV</button><button id="print" class="btn" disabled>พิมพ์ใบสรุปรอบ</button><button id="reset" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
- <div class="filters"><input id="search" class="search" type="search" placeholder="ค้นหาชื่อ, SKU หรือเลขออเดอร์" aria-label="ค้นหารายการ"><button id="all" class="btn selected" aria-pressed="true">ทั้งหมด</button><button id="pending" class="btn" aria-pressed="false">ยังหยิบไม่ครบ</button><select id="pickSort" class="filterSelect" aria-label="เรียงรายการหยิบ"><option value="name">เรียงตามชื่อ</option><option value="sku">เรียงตาม SKU</option><option value="qty">เรียงตามจำนวนที่ต้องหยิบ</option></select></div>
+ <div class="listhead"><h2 id="listHeading">รายการหยิบรวม</h2><div class="tools"><button id="export" class="btn action-export tone-utility" disabled>โหลด CSV</button><button id="print" class="btn action-print tone-utility" disabled>พิมพ์ใบสรุปรอบ</button><button id="reset" class="btn action-reset tone-danger" disabled>เริ่มรอบใหม่</button></div></div>
+ <div class="filters"><input id="search" class="search" type="search" placeholder="ค้นหาชื่อ, SKU หรือเลขออเดอร์" aria-label="ค้นหารายการ"><button id="all" class="btn selected filter-chip" aria-pressed="true">ทั้งหมด</button><button id="pending" class="btn filter-chip" aria-pressed="false">ยังหยิบไม่ครบ</button><select id="pickSort" class="filterSelect" aria-label="เรียงรายการหยิบ"><option value="name">เรียงตามชื่อ</option><option value="sku">เรียงตาม SKU</option><option value="qty">เรียงตามจำนวนที่ต้องหยิบ</option></select></div>
  <p id="pickPrintMeta" class="printOnly printMeta"></p>
  <div class="scroll" id="resultTable" hidden><table><thead><tr><th scope="col">สินค้า</th><th scope="col">SKU / Merchant SKU</th><th scope="col" class="number">ต้องหยิบ</th><th scope="col" class="number">หยิบแล้ว</th><th scope="col" class="number liveOnly">ปรับจำนวน</th></tr></thead><tbody id="rows"></tbody></table></div>
  <div id="empty" class="empty"><span class="icon-tile" aria-hidden="true">☰</span><strong id="emptyTitle">ยังไม่มีรายการสินค้า</strong><span id="emptyHint">เมื่อเลือก PDF แล้ว รายการหยิบรวมจะแสดงตรงนี้</span></div>
 </section>
 <section id="packPanel" class="card" aria-labelledby="packHeading" hidden>
- <div class="listhead"><h2 id="packHeading">ตรวจแพ็กตามออเดอร์</h2><div class="tools"><button id="printPack" class="btn" disabled>พิมพ์ใบแพ็ก</button><button id="resetPackRound" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
+ <div class="listhead"><h2 id="packHeading">ตรวจแพ็กตามออเดอร์</h2><div class="tools"><button id="printPack" class="btn action-print tone-utility" disabled>พิมพ์ใบแพ็ก</button><button id="resetPackRound" class="btn action-reset tone-danger" disabled>เริ่มรอบใหม่</button></div></div>
  <div class="filters"><input id="orderSearch" class="search" type="search" placeholder="ค้นหาหรือสแกนเลขออเดอร์" aria-label="ค้นหาเลขออเดอร์"><select id="channelFilter" class="filterSelect" aria-label="กรองช่องทางออเดอร์"><option value="">ทุกช่องทาง</option><option value="shopee">Shopee</option><option value="lazada">Lazada</option><option value="tiktok">TikTok Shop</option><option value="unknown">ไม่ระบุช่องทาง</option></select><select id="packFilter" class="filterSelect" aria-label="กรองสถานะแพ็ก"><option value="">ทุกสถานะ</option><option value="pending">ยังตรวจไม่ครบ</option><option value="done">ตรวจครบแล้ว</option><option value="review">ต้องเทียบ PDF</option></select></div>
  <div class="packGrid"><div id="orderQueue" class="orderQueue" aria-label="รายการออเดอร์"></div><div id="packDetail" class="packDetail"></div></div>
  <div id="packFinish" class="pack-finish liveOnly" hidden></div>
@@ -1605,8 +1605,12 @@ function packingCard(order) {
   section.dataset.orderKey=order.key;
   const head=element('div',undefined,'pack-order-heading');
   const title=element('div');
-  title.append(element('h3',order.id),element('p',channelNames[order.channel]+(order.source?' · '+order.source:'')+
-    ' · '+packOrderLabel(order)+' · ตรวจแล้ว '+fmt.format(order.checked)+'/'+fmt.format(order.total)+' ชิ้น'));
+  const meta=element('div',undefined,'pack-order-meta');
+  const channel=element('span',channelNames[order.channel],'channel-tag');channel.dataset.channel=order.channel;
+  const statusTag=element('span',packOrderLabel(order),'order-status-tag');statusTag.dataset.status=order.status;
+  meta.append(channel,statusTag,element('span','ตรวจ '+fmt.format(order.checked)+'/'+fmt.format(order.total)+' ชิ้น','pack-count-label'));
+  title.append(element('h3',order.id),meta);
+  if (order.source) title.append(element('small',order.source));
   head.append(title);
   if (!order.review.size) {
     const scanButton=rowButton('เลือกสแกน','เลือกออเดอร์เพื่อสแกน '+order.id,()=>selectOrder(order,{jump:false,scan:true}));
@@ -1645,7 +1649,11 @@ function renderPacking(orders,active) {
     button.setAttribute('aria-pressed',String(order.key===active?.key));
     button.children[0].textContent=order.id;
     button.children[1].textContent=channelNames[order.channel];
+    button.children[1].className='channel-tag';
+    button.children[1].dataset.channel=order.channel;
     button.children[2].textContent=packOrderLabel(order);
+    button.children[2].className='order-status-tag';
+    button.children[2].dataset.status=order.status;
     button.onclick=()=>selectOrder(order);
     nav.push(button);
     const card=packingCard(order);
