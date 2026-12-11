@@ -154,6 +154,12 @@ assert.equal((await post({type:'review',order:'!unallocated',checked:true})).sta
 assert.equal((await post({type:'advance',phase:'packing'})).status,200);
 assert.equal((await state()).events.length,3);
 assert.equal((await state()).round.phase,'done');
+const finishedQueue=(await (await call('/api/rounds',{user:'packer'})).json()).rounds;
+assert.equal(finishedQueue.filter(round=>round.phase==='packing').length,0);
+assert.equal(finishedQueue.filter(round=>round.phase==='done' && round.id===id).length,1);
+const completion=(await state('packer')).events.find(event=>event.phase==='done');
+assert.equal(completion.actor,'packer');
+assert.ok(Number.isFinite(completion.time));
 assert.equal(await (await call(path+'/files/0',{user:'packer'})).text(),pdf);
 assert.equal((await call(path+'/files/1')).status,401);
 const member=adminList.staff.find(item=>item.login==='picker');
