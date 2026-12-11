@@ -13,7 +13,6 @@ let syncBlocked = false;
 let changing = 0;
 let screenSequence = 0;
 let queueSequence = 0;
-let awaitingNewRound = false;
 let roundLoading = false;
 
 async function teamApi(url,options) {
@@ -101,10 +100,11 @@ function snapshotDesk(lines) {
   return {lines,merchants:[...merchants],shelves:[...shelves],barcodes:[...barcodes]};
 }
 async function sendToPicking() {
-  if (!canCreate() || sending || busy || teamRound) return;
+  if (!canCreate() || sending || busy || awbBusy || roundLoading || teamRound) return;
   const lines = batchRows();
   if (!lines.length) return;
-  if (notices.length && !window.confirm('รอบนี้มีข้อความแจ้งเตือนจากการอ่าน PDF โปรดตรวจว่ารายการครบก่อนส่งงาน ต้องการส่งรอบนี้ต่อหรือไม่?')) return;
+  if (notices.length && !await askActionConfirmation('ตรวจสอบใบหยิบก่อนส่ง','รอบนี้มีข้อความแจ้งเตือนจากการอ่าน PDF โปรดตรวจว่ารายการครบแล้วก่อนส่งงาน','ส่งงานต่อ')) return;
+  if (sending || busy || awbBusy || roundLoading || teamRound) return;
   sending = true;
   render();
   status('กำลังส่งรอบให้คนหยิบ…');
@@ -123,23 +123,22 @@ async function sendToPicking() {
   }
   try {
     const result = await teamApi('/api/rounds',{method:'POST',body:form});
-    awaitingNewRound = true;
-    // PDF images are already on this device. Reuse the exact submitted snapshot after commit.
-    let committed;
-    if (result.round && result.files && result.state && result.events) {
-      const {desk,manifest} = JSON.parse(form.get('payload'));
-      committed = {round:result.round,state:result.state,events:result.events,data:{desk,manifest,files:result.files}};
-    }
-    if (await openTeamRound(result.id,committed)) {
-      status('ส่งงานให้หยิบแล้ว คนอื่นเห็นรอบนี้ในคิวรอหยิบ');
-    } else {
-      status('บันทึกรอบแล้ว เปิดได้จากคิวรอหยิบ');
-    }
+    // Only clear the local PDF and draft after the server confirms the new round.
+    ++screenSequence;
+    ++queueSequence;
+    clearLocalRound();
+    if (result.round) queueRows=[result.round,...queueRows.filter(row=>row.id!==result.id)];
+    queuePhase='picking';
+    trackQueue(queueRows);
+    status('✓ ส่งงานให้คนหยิบแล้ว · พร้อมนำเข้าใบหยิบรอบใหม่');
+    showActionToast('ส่งงานให้คนหยิบสำเร็จ','ใบหยิบถูกบันทึกในคิวรอหยิบแล้ว สามารถนำเข้ารอบใหม่ได้');
     void refreshQueue();
   } catch (error) {
     status(error.message);
+    showCompletionWarning('ส่งงานไม่สำเร็จ',error.message+'\nไฟล์และรายการเดิมยังอยู่ กรุณาตรวจสอบแล้วลองใหม่');
   } finally {
     sending = false;
+    for (const id of ['files','openAwb','openHistory']) byId(id).disabled=false;
     render();
   }
 }
@@ -154,7 +153,7 @@ function loadDesk(desk) {
   }
 }
 async function openTeamRound(id,committed) {
-  if (busy || changing || progressInFlight || syncBlocked) return;
+  if (sending || busy || changing || progressInFlight || syncBlocked) return;
   const sequence = ++screenSequence;
   roundLoading = true;
   status('กำลังเปิดรอบ…');
@@ -173,23 +172,6 @@ async function openTeamRound(id,committed) {
     for (const input of ['search','orderSearch','channelFilter','packFilter','scan']) byId(input).value = '';
     pendingOnly = false;
     applyProgress(result);
-    if (awaitingNewRound && draft) {
-      draft.lines = [];
-      draft.picked = [];
-      draft.packed = [];
-      draft.packConfirmed = [];
-      draft.excludedOrders = new Set();
-      draft.activeMode = 'pick';
-      draft.activeOrderKey = '';
-      importedFiles.clear();
-      roundSourceFiles.clear();
-      awbFiles.clear();
-      notices.length = 0;
-      fileCount = 0;
-      clearAwbResult();
-      byId('importStatus').textContent = 'เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop';
-    }
-    awaitingNewRound = false;
     status('');
     return true;
   } catch (error) {
@@ -216,14 +198,16 @@ function leaveRound(options={}) {
   render();
   void refreshQueue();
 }
-function finishRoundView(round) {
-  // The server has committed the phase change. Remove it from the working queue immediately.
+function finishRoundView(round,fromPhase='packing') {
+  // Only called after a committed phase change. Remove from that role's working queue.
   ++queueSequence;
   queueRows = [round,...queueRows.filter(row=>row.id!==round.id)];
   newTaskIds.delete(round.id);
   trackQueue(queueRows);
-  queuePhase = 'packing';
-  leaveRound({message:'✓ บันทึกแพ็กเสร็จแล้ว · รอบนี้อยู่ในประวัติ (แพ็กเสร็จ)'});
+  queuePhase = fromPhase;
+  const picking=fromPhase==='picking';
+  leaveRound({message:picking?'✓ ส่งงานให้คนแพ็กแล้ว · รอบนี้ออกจากคิวรอหยิบ':'✓ บันทึกแพ็กเสร็จแล้ว · รอบนี้อยู่ในประวัติ (แพ็กเสร็จ)'});
+  showActionToast(picking?'ส่งงานให้คนแพ็กสำเร็จ':'บันทึกแพ็กเสร็จแล้ว',picking?'เปิดรอบถัดไปจากคิวรอหยิบได้เลย':'รอบงานถูกย้ายไปประวัติแล้ว');
   byId('team').scrollIntoView({block:'start'});
 }
 async function refreshQueue() {
@@ -260,6 +244,7 @@ async function flushProgress() {
   const actions = batch.map(entry=>entry.action);
   progressInFlight = true;
   let completedRound;
+  const fromPhase=teamRound.round.phase;
   try {
     const result = await teamApi(roundUrl(id)+'/progress',{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(actions.length===1?actions[0]:{type:'batch',actions})});
@@ -270,8 +255,7 @@ async function flushProgress() {
     if (changing) status('กำลังบันทึก '+changing+' รายการ…');
     else {
       if (last.action.type==='advance') {
-        if (result.round.phase==='done') completedRound = result.round;
-        else {status('ส่งงานให้แพ็กแล้ว');void refreshQueue();}
+        if (result.round.phase!==fromPhase) completedRound=result.round;
       } else status('บันทึกยอดล่าสุดแล้ว');
       if (last.feedbackMessage) feedback(last.feedbackMessage,'ok');
     }
@@ -285,7 +269,7 @@ async function flushProgress() {
     try {
       const result = await teamApi(roundUrl(id)+'/progress');
       syncBlocked = false;
-      const alreadyCompleted = result.round.phase==='done' && teamRound.round.phase==='packing';
+      const alreadyCompleted = result.round.phase!==fromPhase && (actions.some(action=>action.type==='advance') || canWork(fromPhase));
       applyProgress(result);
       if (alreadyCompleted) completedRound = result.round;
       else {
@@ -294,19 +278,21 @@ async function flushProgress() {
         if (actions.some(action=>action.type==='advance' && action.phase===teamRound.round.phase)) {
           const phase=teamRound.round.phase;
           if ((phase==='picking' && !pickingCompletion().ready) || (phase==='packing' && !packingCompletion().ready)) warnIncompleteRound(phase);
+          else showCompletionWarning(phase==='picking'?'ส่งงานไม่สำเร็จ':'บันทึกแพ็กไม่สำเร็จ',error.message+'\nรอบงานยังอยู่ในคิว กรุณาตรวจสอบแล้วลองใหม่');
         }
       }
     } catch {
       status('เชื่อมต่อไม่ได้ · รอโหลดข้อมูลล่าสุดก่อนบันทึกต่อ');
+      if (actions.some(action=>action.type==='advance')) showCompletionWarning('ยังยืนยันผลการส่งงานไม่ได้','กรุณารอระบบโหลดข้อมูลล่าสุดก่อนทำงานต่อ เพื่อป้องกันการส่งงานซ้ำ');
     }
   } finally {
     progressInFlight = false;
-    if (completedRound && teamRound?.round.id === id) finishRoundView(completedRound);
+    if (completedRound && teamRound?.round.id === id) finishRoundView(completedRound,fromPhase);
     else if (pendingProgress.length) progressTimer = setTimeout(flushProgress,0);
   }
 }
 window.addEventListener('beforeunload',event=>{
-  if (changing || syncBlocked) {event.preventDefault();event.returnValue='';}
+  if (sending || changing || syncBlocked) {event.preventDefault();event.returnValue='';}
 });
 async function pollRound() {
   const id = teamRound?.round.id;
@@ -315,8 +301,9 @@ async function pollRound() {
     const result = await teamApi(roundUrl(id)+'/progress');
     if (teamRound?.round.id !== id || changing || progressInFlight || result.round.revision < teamRound.round.revision) return;
     if (result.round.filesExpiredAt && !teamRound.round.filesExpiredAt) {await openTeamRound(id);return;}
-    if (result.round.phase==='done' && teamRound.round.phase==='packing') {
-      syncBlocked=false;applyProgress(result);finishRoundView(result.round);return;
+    const fromPhase=teamRound.round.phase;
+    if (result.round.phase!==fromPhase && canWork(fromPhase) && (fromPhase==='picking'||fromPhase==='packing')) {
+      syncBlocked=false;applyProgress(result);finishRoundView(result.round,fromPhase);return;
     }
     if (syncBlocked) {syncBlocked=false;applyProgress(result);status('โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจยอดก่อนทำต่อ');}
     else if (result.round.revision !== teamRound.round.revision) applyProgress(result);
@@ -348,6 +335,7 @@ function renderTeam() {
     const rows = element('div',undefined,'team-queue');
     for (const row of queueRows.filter(row=>row.phase===queuePhase)) {
       const button = teamButton('',()=>openTeamRound(row.id),'team-job');
+      button.disabled=sending;
       if (newTaskIds.has(row.id)) {
         button.classList.add('job-new');
         button.append(element('span','งานใหม่','new-label'));
@@ -486,6 +474,7 @@ render = function() {
   if (staffUser?.role==='picker' || staffUser?.role==='importer') activeMode='pick';
   if (staffUser?.role==='packer') activeMode='pack';
   originalRender();
+  if (sending) for (const id of ['choose','files','sourcePlatform','openSelection','reset','resetPackRound','openAwb','saveRound','openHistory']) byId(id).disabled=true;
   document.body.classList.toggle('staff-queue-only',Boolean(staffUser && !canCreate() && !teamRound));
   document.body.classList.toggle('online-round',Boolean(teamRound));
   if (teamRound) {
@@ -502,7 +491,7 @@ render = function() {
   renderPackFinish();
 };
 window.addEventListener('drop',event => {
-  if (teamRound || !canCreate()) {event.preventDefault();event.stopImmediatePropagation();}
+  if (sending || teamRound || !canCreate()) {event.preventDefault();event.stopImmediatePropagation();}
 },true);
 let queueTimer;
 let queueCheckRunning = false;
