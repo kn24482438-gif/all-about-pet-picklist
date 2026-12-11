@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
 import {purgeCompleted} from '../dist/cloudflare/index.js';
+import page from '../dist/cloudflare/page.js';
+import {Script} from 'node:vm';
+// A syntax error in a bundled inline script can leave all browser controls inert.
+for (const match of page.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new Script(match[1]);
 const db=new DatabaseSync(':memory:');
 db.exec(await readFile(new URL('../migrations/0001_picklist.sql',import.meta.url),'utf8'));
 db.exec(await readFile(new URL('../migrations/0002_b2_reservations.sql',import.meta.url),'utf8'));
