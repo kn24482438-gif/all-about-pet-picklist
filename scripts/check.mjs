@@ -169,29 +169,21 @@ assert.equal((await call('/api/auth/login',{body:{login:'picker',password}})).st
 assert.equal((await call('/api/auth/logout',{user:'packer',body:{}})).status,200);
 assert.equal((await call('/api/rounds',{user:'packer'})).status,401);
 console.log('Verified unlimited trial signup with immediate session, existing pending-account login, workspace isolation, role authorization, stage handoff, file access, revoked sessions and logout.');
-// Production cutover: previously unverified sessions cannot access the shared work queue.
-env.PICKLIST_REQUIRE_TEAM_CODE=true;
-env.PICKLIST_TEAM_CODE='Synthetic-team-code-123';
+// Open staff registration: new users use the real queue and existing accounts retain their credentials.
+env.PICKLIST_OPEN_STAFF=true;
 assert.equal((await (await call('/api/auth/me',{user:'prep'})).json()).user,null);
 assert.equal((await call('/api/rounds',{user:'prep'})).status,401);
-assert.equal((await call('/api/auth/login',{body:{login:'prep',password}})).status,403);
-assert.equal((await call('/api/auth/login',{body:{login:'prep',password,teamCode:'incorrect'}})).status,403);
-assert.equal((await call('/api/auth/signup',{body:{login:'new-staff',name:'New Staff',role:'picker',password}})).status,403);
-assert.equal((await call('/api/auth/signup',{body:{login:'new-staff',name:'New Staff',role:'picker',password,teamCode:'incorrect'}})).status,403);
-const promoted=await call('/api/auth/login',{body:{login:'prep',password,teamCode:env.PICKLIST_TEAM_CODE}});
+const promoted=await call('/api/auth/login',{body:{login:'prep',password}});
 assert.equal(promoted.status,200);
 assert.equal((await promoted.json()).user.trial,false);
 sessions.prep=promoted.headers.get('set-cookie').split(';')[0];
-assert.equal((await call('/api/auth/login',{body:{login:'prep',password}})).status,200);
 assert.equal((await call(path,{user:'prep'})).status,404);
 assert.equal((await call('/api/rounds',{user:'prep'})).status,200);
-const registered=await call('/api/auth/signup',{body:{login:'new-staff',name:'New Staff',role:'picker',password,teamCode:env.PICKLIST_TEAM_CODE}});
+const registered=await call('/api/auth/signup',{body:{login:'new-staff',name:'New Staff',role:'picker',password}});
 assert.equal(registered.status,201);
 assert.equal((await registered.json()).user.trial,false);
 sessions['new-staff']=registered.headers.get('set-cookie').split(';')[0];
 assert.equal((await call('/api/rounds',{user:'new-staff'})).status,200);
 assert.equal((await call(path,{user:'new-staff'})).status,404);
-assert.equal((await call('/api/auth/login',{body:{login:'picker',password,teamCode:env.PICKLIST_TEAM_CODE}})).status,403);
-delete env.PICKLIST_TEAM_CODE;
-assert.equal((await call('/api/auth/signup',{body:{login:'unconfigured',name:'New Staff',role:'picker',password}})).status,503);
-console.log('Verified production team code, legacy account activation, blocked unverified sessions, protected historical data, and closed signup if code missing.');
+assert.equal((await call('/api/auth/login',{body:{login:'picker',password}})).status,403);
+console.log('Verified open registration, activation of existing staff and legacy data isolation.');
