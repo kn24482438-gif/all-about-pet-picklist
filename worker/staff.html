@@ -7,12 +7,11 @@
    <label id="staffNameField" hidden>ชื่อพนักงาน<input id="employeeName" maxlength="80" autocomplete="name"></label>
    <label>ชื่อผู้ใช้<input id="employeeLogin" required minlength="3" maxlength="80" autocomplete="username" placeholder="ชื่อผู้ใช้ภาษาอังกฤษ"></label>
    <div class="password-field"><label for="employeePassword">รหัสผ่าน</label><div class="password-wrap"><input id="employeePassword" type="password" required minlength="8" maxlength="128" autocomplete="current-password"><button id="togglePassword" type="button" class="password-eye" aria-label="แสดงรหัสผ่าน" aria-pressed="false" title="แสดงรหัสผ่าน"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18" hidden/></svg></button></div></div>
-   <label id="staffTeamCodeField">รหัสเข้าทีมร้าน<input id="employeeTeamCode" type="password" maxlength="128" autocomplete="off" placeholder="สำหรับสมัครใหม่หรือยืนยันบัญชีครั้งแรก"><small id="teamCodeHint">บัญชีที่ยืนยันแล้วสามารถเว้นว่างได้</small></label>
    <label id="staffRoleField" hidden>ตำแหน่ง<select id="employeeRole"><option value="importer">คนนำเข้าใบสินค้า</option><option value="picker">คนหยิบสินค้า</option><option value="packer">คนแพ็กสินค้า</option></select></label>
    <button id="staffSubmit" type="submit" class="btn primary">เข้าสู่ระบบ</button>
   </form>
   <p id="authMessage" class="status" role="alert" aria-live="assertive"></p>
-  <p class="team-muted">สำหรับพนักงาน All About Pet · ขอรหัสเข้าทีมจากผู้ดูแลร้าน</p>
+  <p class="team-muted">สำหรับพนักงาน All About Pet · สมัครแล้วเข้าใช้งานได้ทันที</p>
   <button id="switchAuth" class="btn" type="button">สมัครบัญชีพนักงาน</button>
   <p class="team-muted">เจ้าของร้านเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านที่ตั้งไว้โดยเฉพาะ</p>
  </div>
