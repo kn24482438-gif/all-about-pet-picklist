@@ -17,7 +17,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 @media(max-width:840px){.frame{width:calc(100% - 30px)}.controls{grid-template-columns:1fr}.scroll table{min-width:760px}}
 @media(max-width:530px){.frame{width:calc(100% - 20px)}.hero{padding-top:23px}.top-note{font-size:12px}.metrics{grid-template-columns:1fr 1fr;gap:7px}.metric{padding:10px}.control{padding:12px}.drop{flex-wrap:wrap}.listhead{align-items:flex-start;flex-direction:column}}
 @media print{body{background:#fff;color:#000}.frame{width:100%!important}header,.controls,.listhead .tools,.filters,.row-actions,.top-note,footer,dialog{display:none!important}.hero{background:#fff;color:#000;padding:0}.hero p{color:#000}main.frame{margin:0}.card{box-shadow:none}.scroll{overflow:visible}.scroll table{min-width:0}.details{display:none}tr{break-inside:avoid}}
-.workflow{display:flex;gap:8px;align-items:center;padding:7px;margin-bottom:13px;width:max-content;max-width:100%;background:#e6eee8;border:1px solid var(--line);border-radius:11px}.workflow .btn{border-color:transparent;background:transparent}.workflow .selected{background:white;color:#12583f;box-shadow:0 1px 4px #183c2d15}.filterSelect{font:inherit;font-size:14px;color:#183c2d;background:#fff;border:1px solid #aac0b2;border-radius:8px;padding:7px 10px;max-width:100%}.location{font-weight:750;color:#1d4a36}.channels{margin-top:4px}.packGrid{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.55fr);border-top:1px solid var(--line);min-height:300px}.orderQueue{border-right:1px solid var(--line);max-height:650px;overflow:auto}.orderCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:white;color:#152922;padding:11px 14px}.orderCard:hover,.orderCard[aria-pressed=true]{background:#eaf4ed}.orderCard strong{grid-column:1/-1;overflow-wrap:anywhere}.orderCard small{font-size:13px;color:var(--muted)}.packDetail{min-width:0;padding:14px 16px}.packDetail h3{margin:0;overflow-wrap:anywhere}.packDetail p{margin:4px 0 12px;color:var(--muted);font-size:14px}.packDetail table{min-width:430px}.packDetail .status[data-kind=error],.packReview{color:#8b411a}.packDetail .packReview{background:#fff5e7;border:1px solid #eed8aa;border-radius:8px;padding:8px 10px}.packNoOrder{padding:22px 14px;color:var(--muted);margin:0}.printOnly{display:none}.sheetItem{margin:14px 0}.sheetItem h3{margin:4px 0}.sheetItem table{font-size:13px}.sheetItem td,.sheetItem th{padding:5px 8px}.printOrderId{overflow-wrap:anywhere}dialog [for=shelf]{display:block;margin-top:10px}
+.workflow{display:flex;gap:8px;align-items:center;padding:7px;margin-bottom:13px;width:max-content;max-width:100%;background:#e6eee8;border:1px solid var(--line);border-radius:11px}.workflow .btn{border-color:transparent;background:transparent}.workflow .selected{background:white;color:#12583f;box-shadow:0 1px 4px #183c2d15}.filterSelect{font:inherit;font-size:14px;color:#183c2d;background:#fff;border:1px solid #aac0b2;border-radius:8px;padding:7px 10px;max-width:100%}.channels{margin-top:4px}.packGrid{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.55fr);border-top:1px solid var(--line);min-height:300px}.orderQueue{border-right:1px solid var(--line);max-height:650px;overflow:auto}.orderCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:white;color:#152922;padding:11px 14px}.orderCard:hover,.orderCard[aria-pressed=true]{background:#eaf4ed}.orderCard strong{grid-column:1/-1;overflow-wrap:anywhere}.orderCard small{font-size:13px;color:var(--muted)}.packDetail{min-width:0;padding:14px 16px}.packDetail h3{margin:0;overflow-wrap:anywhere}.packDetail p{margin:4px 0 12px;color:var(--muted);font-size:14px}.packDetail table{min-width:430px}.packDetail .status[data-kind=error],.packReview{color:#8b411a}.packDetail .packReview{background:#fff5e7;border:1px solid #eed8aa;border-radius:8px;padding:8px 10px}.packNoOrder{padding:22px 14px;color:var(--muted);margin:0}.printOnly{display:none}.sheetItem{margin:14px 0}.sheetItem h3{margin:4px 0}.sheetItem table{font-size:13px}.sheetItem td,.sheetItem th{padding:5px 8px}.printOrderId{overflow-wrap:anywhere}
 @media(max-width:680px){.packGrid{grid-template-columns:1fr}.orderQueue{max-height:310px;border-right:0;border-bottom:1px solid var(--line)}.packDetail{padding:12px}.workflow{width:100%}.workflow button{flex:1}.packOrderCol{min-width:0}}
 @page{size:A4;margin:12mm}
 @media print{.workflow,.packGrid,.liveOnly,.hero .pill,.hero p{display:none!important}.printOnly:not([hidden]){display:block}.sheetItem{break-inside:avoid}.listhead{padding:5px 0}.scroll td,.scroll th{padding:5px 7px}.scroll th:last-child.liveOnly,.scroll td.liveOnly{display:none!important}.hero h1{font-size:22px;margin:0}.metrics{margin:6px 0}.metric{padding:5px 8px}.metric strong{font-size:18px}.printMeta{margin:5px 0 8px;font-size:12px}.card{border-radius:0}.sheetItem .scroll{overflow:visible}}
@@ -43,7 +43,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   #resultTable tr,#packDetail tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;gap:8px}
   #resultTable td,#packDetail td{min-width:0;border:0;padding:0;text-align:left;background:transparent;white-space:normal;overflow-wrap:anywhere}
   #resultTable td:first-child,#resultTable td:last-child,#packDetail td:first-child,#packDetail td.packActions{grid-column:1/-1}
-  #packDetail td:nth-child(2){grid-column:1/-1}
+  #packDetail td:nth-child(2){grid-column:auto}
   #resultTable .done,#packDetail .done{background:#eaf7ed}
   td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-family:inherit;font-size:12px;font-weight:650;line-height:1.4}
   #resultTable .row-actions,#packDetail .row-actions{display:grid;grid-template-columns:minmax(44px,.7fr) minmax(75px,1.3fr) minmax(60px,1fr) minmax(60px,1fr);gap:5px;border-top:1px solid var(--line);padding-top:7px}
@@ -114,9 +114,8 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .scroll{max-width:100%}
   #resultTable table{min-width:0;table-layout:fixed}
   #resultTable th:nth-child(2){width:19%}
-  #resultTable th:nth-child(3){width:10%}
-  #resultTable th:nth-child(4),#resultTable th:nth-child(5){width:76px}
-  #resultTable th:nth-child(6){width:142px}
+  #resultTable th:nth-child(3),#resultTable th:nth-child(4){width:76px}
+  #resultTable th:nth-child(5){width:142px}
   #resultTable td,#resultTable th{padding:10px}
   #resultTable td:first-child,#resultTable th:first-child{padding-left:16px}
   #resultTable td:last-child,#resultTable th:last-child{padding-right:16px}
@@ -138,9 +137,8 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .packDetail h3{font-size:19px;line-height:1.4}
   .packDetail p{margin:5px 0 12px}
   #packDetail table{min-width:0;table-layout:fixed}
-  #packDetail th:nth-child(2){width:70px}
-  #packDetail th:nth-child(3),#packDetail th:nth-child(4){width:65px}
-  #packDetail th:nth-child(5){width:144px}
+  #packDetail th:nth-child(2),#packDetail th:nth-child(3){width:72px}
+  #packDetail th:nth-child(4){width:144px}
   #packDetail th,#packDetail td{padding:10px 8px}
   #packDetail th:first-child,#packDetail td:first-child{padding-left:12px}
   #packDetail th:last-child,#packDetail td:last-child{padding-right:12px}
@@ -159,7 +157,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   #packDetail table{display:block;width:100%;min-width:0}
   #packDetail thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #packDetail tbody{display:grid;gap:9px;background:#f2f6f3;padding:8px;border-radius:10px}
-  #packDetail tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;background:white;border:1px solid var(--line);border-radius:9px;padding:12px}
+  #packDetail tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:white;border:1px solid var(--line);border-radius:9px;padding:12px}
   #packDetail td,#packDetail td:first-child,#packDetail td:last-child{min-width:0;border:0;padding:0;white-space:normal;background:transparent;text-align:left;overflow-wrap:anywhere}
   #packDetail td:first-child,#packDetail td.packActions{grid-column:1/-1}
   #packDetail td:nth-child(2){grid-column:auto}
@@ -177,7 +175,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   #resultTable tbody{display:grid;gap:9px;background:#f2f6f3;padding:9px}
   #resultTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}
   #resultTable td,#resultTable td:first-child,#resultTable td:last-child{min-width:0;border:0;padding:0;white-space:normal;background:transparent;text-align:left;overflow-wrap:anywhere}
-  #resultTable td:first-child,#resultTable td:last-child{grid-column:1/-1}
+  #resultTable td:first-child,#resultTable td:nth-child(2),#resultTable td:last-child{grid-column:1/-1}
   #resultTable td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:3px}
   #resultTable .done{background:#eaf7ed}
   #resultTable .row-actions{justify-content:flex-start;border-top:1px solid var(--line);padding-top:9px}
@@ -298,9 +296,9 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 <p id="roundSavedNotice" class="status liveOnly" role="status" hidden></p>
 <section id="pickPanel" class="card" aria-labelledby="listHeading">
  <div class="listhead"><h2 id="listHeading">รายการหยิบรวม</h2><div class="tools"><button id="export" class="btn" disabled>โหลด CSV</button><button id="print" class="btn" disabled>พิมพ์ใบสรุปรอบ</button><button id="reset" class="btn" disabled>เริ่มรอบใหม่</button></div></div>
- <div class="filters"><input id="search" class="search" type="search" placeholder="ค้นหาชื่อ, SKU หรือเลขออเดอร์" aria-label="ค้นหารายการ"><button id="all" class="btn selected" aria-pressed="true">ทั้งหมด</button><button id="pending" class="btn" aria-pressed="false">ยังหยิบไม่ครบ</button><select id="pickSort" class="filterSelect" aria-label="เรียงรายการหยิบ"><option value="shelf">เรียงตามตำแหน่งชั้น</option><option value="name">เรียงตามชื่อ</option><option value="sku">เรียงตาม SKU</option><option value="qty">เรียงตามจำนวนที่ต้องหยิบ</option></select></div>
+ <div class="filters"><input id="search" class="search" type="search" placeholder="ค้นหาชื่อ, SKU หรือเลขออเดอร์" aria-label="ค้นหารายการ"><button id="all" class="btn selected" aria-pressed="true">ทั้งหมด</button><button id="pending" class="btn" aria-pressed="false">ยังหยิบไม่ครบ</button><select id="pickSort" class="filterSelect" aria-label="เรียงรายการหยิบ"><option value="name">เรียงตามชื่อ</option><option value="sku">เรียงตาม SKU</option><option value="qty">เรียงตามจำนวนที่ต้องหยิบ</option></select></div>
  <p id="pickPrintMeta" class="printOnly printMeta"></p>
- <div class="scroll" id="resultTable" hidden><table><thead><tr><th scope="col">สินค้า</th><th scope="col">SKU / Merchant SKU</th><th scope="col">ตำแหน่งชั้น</th><th scope="col" class="number">ต้องหยิบ</th><th scope="col" class="number">หยิบแล้ว</th><th scope="col" class="number liveOnly">ปรับจำนวน</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="scroll" id="resultTable" hidden><table><thead><tr><th scope="col">สินค้า</th><th scope="col">SKU / Merchant SKU</th><th scope="col" class="number">ต้องหยิบ</th><th scope="col" class="number">หยิบแล้ว</th><th scope="col" class="number liveOnly">ปรับจำนวน</th></tr></thead><tbody id="rows"></tbody></table></div>
  <div id="empty" class="empty"><span class="icon-tile" aria-hidden="true">☰</span><strong id="emptyTitle">ยังไม่มีรายการสินค้า</strong><span id="emptyHint">เมื่อเลือก PDF แล้ว รายการหยิบรวมจะแสดงตรงนี้</span></div>
 </section>
 <section id="packPanel" class="card" aria-labelledby="packHeading" hidden>
@@ -315,7 +313,7 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 <div id="actionToast" class="action-toast" role="status" aria-live="polite" hidden><strong id="actionToastTitle"></strong><span id="actionToastText"></span><button id="closeActionToast" type="button" aria-label="ปิดข้อความแจ้งเตือน">×</button></div>
 <dialog id="actionConfirmation" class="completion-warning" aria-labelledby="actionConfirmationTitle" aria-describedby="actionConfirmationText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="actionConfirmationTitle"></h2><p id="actionConfirmationText"></p><form method="dialog" class="dialog-actions"><button type="submit" value="cancel" class="btn" autofocus>ยกเลิก</button><button id="actionConfirmationSubmit" type="submit" value="confirm" class="btn primary">ยืนยัน</button></form></dialog>
 <dialog id="completionWarning" class="completion-warning" aria-labelledby="completionWarningTitle" aria-describedby="completionWarningText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="completionWarningTitle"></h2><p id="completionWarningText"></p><form method="dialog" class="dialog-actions"><button type="submit" class="btn primary">กลับไปตรวจสอบ</button></form></dialog>
-<dialog id="barcodeDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ตั้งค่าการหยิบสินค้า</h2><p id="barcodeName"></p><form id="barcodeForm"><label for="barcode">รหัสบนแพ็กสินค้า</label><input id="barcode" autocomplete="off" spellcheck="false" placeholder="สแกนบาร์โค้ดในช่องนี้"><label for="shelf">ตำแหน่งชั้น</label><input id="shelf" maxlength="60" placeholder="เช่น A-03"><p id="barcodeFeedback" class="status" role="status"></p><div class="dialog-actions"><button id="closeBarcode" type="button" class="btn">ยกเลิก</button><button class="btn primary">บันทึก</button></div></form></dialog>
+<dialog id="barcodeDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ตั้งค่าการหยิบสินค้า</h2><p id="barcodeName"></p><form id="barcodeForm"><label for="barcode">รหัสบนแพ็กสินค้า</label><input id="barcode" autocomplete="off" spellcheck="false" placeholder="สแกนบาร์โค้ดในช่องนี้"><p id="barcodeFeedback" class="status" role="status"></p><div class="dialog-actions"><button id="closeBarcode" type="button" class="btn">ยกเลิก</button><button class="btn primary">บันทึก</button></div></form></dialog>
 <dialog id="selectionDialog" aria-labelledby="selectionTitle" class="wideDialog">
  <h2 id="selectionTitle">เลือกออเดอร์เข้ารอบหยิบ</h2>
  <p>เลือกจาก PDF ที่นำเข้าแล้ว ออเดอร์ที่ PDF รวมจำนวนไว้จะถูกเลือกพร้อมกัน</p>
@@ -573,7 +571,6 @@ const packed = new Map();
 const packConfirmed = new Set();
 const packConfirmKey = (order,item) => JSON.stringify([order.key,item.key]);
 const barcodes = new Map();
-const shelves = new Map();
 const merchants = new Map();
 let merchantEditing;
 let excludedOrders = new Set();
@@ -1135,7 +1132,7 @@ function loadCatalog() {
     for (const [key,code] of Array.isArray(catalog.merchants) ? catalog.merchants : []) {
       if (typeof key === 'string' && typeof code === 'string' && code) merchants.set(key,code);
     }
-    for (const [entries,target] of [[catalog.barcodes,barcodes],[catalog.shelves,shelves]]) {
+    for (const [entries,target] of [[catalog.barcodes,barcodes]]) {
       if (!Array.isArray(entries)) continue;
       const migrations = [];
       for (const entry of entries) {
@@ -1416,7 +1413,7 @@ function renderRow(product) {
   plus.classList.add('qty-plus');
   minus.disabled = count === 0;
   plus.disabled = count >= qty;
-  buttons.append(minus, plus, rowButton('ตั้งค่า', 'ตั้งบาร์โค้ดและตำแหน่งชั้น ' + name, () => openBarcode(product)));
+  buttons.append(minus, plus, rowButton('ตั้งค่า', 'ตั้งบาร์โค้ด ' + name, () => openBarcode(product)));
   if ([...product.sources.values()].some(row => row.sku)) {
     const link = rowButton('ผูก SKU','ผูก Merchant SKU ' + name,() => openMerchant(product));
     link.classList.add('merchantButton');
@@ -1424,9 +1421,9 @@ function renderRow(product) {
   }
   actions.append(buttons);
   titleCell.append(productWithPhoto(product,title));
-  row.append(titleCell, code, element('td',shelves.get(key) || '—','location'), element('td', fmt.format(qty), 'number needed'),
+  row.append(titleCell, code, element('td', fmt.format(qty), 'number needed'),
     element('td', fmt.format(count), 'number'), actions);
-  for (const [index,label] of ['SKU / Merchant SKU','ตำแหน่งชั้น','ต้องหยิบ','หยิบแล้ว'].entries()) {
+  for (const [index,label] of ['SKU / Merchant SKU','ต้องหยิบ','หยิบแล้ว'].entries()) {
     row.children[index+1].dataset.label = label;
   }
   return row;
@@ -1529,7 +1526,7 @@ function confirmPacked(order,item,checked) {
 function orderTable(order, print = false) {
   const table = element('table');
   const header = element('tr');
-  for (const label of ['สินค้า / SKU','ตำแหน่งชั้น','ต้องแพ็ก','ตรวจแล้ว',...(print || order.review.size ? [] : ['ตรวจสินค้า'])]) {
+  for (const label of ['สินค้า / SKU','ต้องแพ็ก','ตรวจแล้ว',...(print || order.review.size ? [] : ['ตรวจสินค้า'])]) {
     const th = element('th',label);
     th.scope = 'col';
     header.append(th);
@@ -1545,7 +1542,7 @@ function orderTable(order, print = false) {
     const itemName = element('div');
     itemName.append(renderProductName(item),element('small',[item.variation,item.merchant || item.sku].filter(Boolean).join(' · ')));
     name.append(productWithPhoto(item,itemName));
-    row.append(name,element('td',shelves.get(item.key) || '—'),element('td',fmt.format(item.qty),'number needed'),
+    row.append(name,element('td',fmt.format(item.qty),'number needed'),
       element('td',fmt.format(done),'number'));
     if (!print && !order.review.size) {
       const controls = element('td',undefined,'packActions');
@@ -1570,7 +1567,7 @@ function orderTable(order, print = false) {
       controls.append(confirm);
       row.append(controls);
     }
-    for (const [index,label] of ['ตำแหน่งชั้น','ต้องแพ็ก','ตรวจแล้ว'].entries()) {
+    for (const [index,label] of ['ต้องแพ็ก','ตรวจแล้ว'].entries()) {
       row.children[index+1].dataset.label = label;
     }
     tbody.append(row);
@@ -1615,7 +1612,7 @@ function packingCardValues(order) {
     ...[...order.review.entries()].flat()];
   for (const item of order.items.values()) {
     values.push(item.key,item.qty,item.name,item.variation,item.merchant,item.sku,item.photo,item.pdfName,
-      shelves.get(item.key),packed.get(order.key)?.get(item.key)||0,packConfirmed.has(packConfirmKey(order,item)));
+      packed.get(order.key)?.get(item.key)||0,packConfirmed.has(packConfirmKey(order,item)));
   }
   return values;
 }
@@ -1752,15 +1749,10 @@ function render() {
   }
   const query = normalized(byId('search').value);
   const visible = products.filter(p => (!pendingOnly || (picked.get(p.key)||0) < p.qty)
-    && normalized([p.name,p.variation,...productCodes(p),shelves.get(p.key),...p.orders.keys()].join(' ')).includes(query));
+    && normalized([p.name,p.variation,...productCodes(p),...p.orders.keys()].join(' ')).includes(query));
   const sort = byId('pickSort').value;
   if (sort === 'sku') visible.sort((a,b) => collator.compare(a.merchant || a.sku,b.merchant || b.sku));
   if (sort === 'qty') visible.sort((a,b) => b.qty-a.qty);
-  if (sort === 'shelf') visible.sort((a,b) => {
-    const sa = shelves.get(a.key);
-    const sb = shelves.get(b.key);
-    return Number(!sa)-Number(!sb) || collator.compare(sa || '',sb || '');
-  });
   byId('print').disabled = busy || !products.length;
   byId('pickPrintMeta').textContent = 'All About Pet · ' + fmt.format(visible.length) + ' รายการ · ต้องหยิบ '
     + fmt.format(visible.reduce((sum,p) => sum + p.qty,0)) + ' ชิ้น · '
@@ -1812,7 +1804,6 @@ function openBarcode(product) {
   editing = product;
   byId('barcodeName').textContent = [product.name, product.variation, product.sku].filter(Boolean).join(' · ');
   byId('barcode').value = barcodes.get(product.key) || '';
-  byId('shelf').value = shelves.get(product.key) || '';
   byId('barcodeFeedback').textContent = 'เว้นว่างเพื่อลบค่าเดิมของช่องนั้น';
   byId('barcodeDialog').showModal();
   byId('barcode').select();
@@ -1828,9 +1819,6 @@ byId('barcodeForm').addEventListener('submit', event => {
   }
   if (key) barcodes.set(editing.key, value);
   else barcodes.delete(editing.key);
-  const shelf = byId('shelf').value.trim();
-  if (shelf) shelves.set(editing.key,shelf);
-  else shelves.delete(editing.key);
   saveCatalog();
   byId('barcodeDialog').close();
   render();
@@ -1947,10 +1935,10 @@ function csvCell(value) {
   return '"' + text.replaceAll('"', '""') + '"';
 }
 byId('export').onclick = () => {
-  const content = [['สินค้า','ตัวเลือก','Merchant SKU','SKU ต้นทาง','บาร์โค้ดที่ตั้ง','ตำแหน่งชั้น','ต้องหยิบ','หยิบแล้ว','เลขออเดอร์','ช่องทาง']];
+  const content = [['สินค้า','ตัวเลือก','Merchant SKU','SKU ต้นทาง','บาร์โค้ดที่ตั้ง','ต้องหยิบ','หยิบแล้ว','เลขออเดอร์','ช่องทาง']];
   for (const p of aggregate()) {
     const done = picked.get(p.key) || 0;
-    content.push([p.name,p.variation,p.merchant || '',[...new Set([...p.sources.values()].map(row => row.sku).filter(Boolean))].join(' | '),barcodes.get(p.key) || '',shelves.get(p.key) || '',p.qty,done,[...p.orders.keys()].join(' | '),[...p.channels].map(channel => channelNames[channel]).join(' | ')]);
+    content.push([p.name,p.variation,p.merchant || '',[...new Set([...p.sources.values()].map(row => row.sku).filter(Boolean))].join(' | '),barcodes.get(p.key) || '',p.qty,done,[...p.orders.keys()].join(' | '),[...p.channels].map(channel => channelNames[channel]).join(' | ')]);
   }
   const blob = new Blob(['\ufeff', content.map(row => row.map(csvCell).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
@@ -2046,7 +2034,7 @@ byId('applySelection').onclick = () => {
 };
 function saveCatalog() {
   try {
-    localStorage.setItem(catalogKey,JSON.stringify({barcodes:[...barcodes],shelves:[...shelves],merchants:[...merchants]}));
+    localStorage.setItem(catalogKey,JSON.stringify({barcodes:[...barcodes],merchants:[...merchants]}));
   } catch {
     feedback('ใช้ค่าที่ตั้งได้ในรอบนี้ เบราว์เซอร์ไม่อนุญาตให้บันทึกสำหรับรอบถัดไป','error');
   }
@@ -2082,10 +2070,6 @@ byId('merchantForm').onsubmit = event => {
     const hasCounts = [...picked.values()].some(Boolean)
       || [...packed.values()].some(counts => [...counts.values()].some(Boolean));
     if (hasCounts && !window.confirm('การผูก SKU จะเปลี่ยนรายการสินค้าในรอบนี้ ต้องการล้างยอดหยิบและยอดตรวจแพ็กเพื่อเริ่มนับใหม่หรือไม่?')) return;
-    const nextKey = code && merchantProductKey(code);
-    if (nextKey && !shelves.has(nextKey) && shelves.has(merchantEditing.key)) {
-      shelves.set(nextKey,shelves.get(merchantEditing.key));
-    }
     for (const key of keys) {
       if (code) merchants.set(key,code);
       else merchants.delete(key);
@@ -2240,9 +2224,9 @@ function currentRoundSnapshot() {
   const lines = batchRows();
   const products = aggregate(lines).map(product => ({
     name:product.name, pdfName:product.pdfName, photo:product.photo, sku:product.merchant || product.sku,
-    variation:product.variation, shelf:shelves.get(product.key) || '',
+    variation:product.variation,
     qty:product.qty, done:picked.get(product.key) || 0
-  })).sort((a,b) => Number(!a.shelf)-Number(!b.shelf) || collator.compare(a.shelf,b.shelf) || collator.compare(a.name,b.name));
+  })).sort((a,b) => collator.compare(a.name,b.name));
   const wanted = products.reduce((sum,item) => sum+item.qty,0);
   const done = products.reduce((sum,item) => sum+item.done,0);
   const orders = new Set(lines.flatMap(rowOrderKeys)).size;
@@ -2292,7 +2276,7 @@ async function showSavedRound(id) {
     byId('historyProducts').replaceChildren(...round.products.map(item => {
       const line = element('div',undefined,'historyProduct');
       const title = element('div');
-      title.append(renderProductName(item),element('small',[item.variation,item.sku,item.shelf && 'ชั้น ' + item.shelf].filter(Boolean).join(' · ')));
+      title.append(renderProductName(item),element('small',[item.variation,item.sku].filter(Boolean).join(' · ')));
       line.append(productWithPhoto(item,title),element('span',fmt.format(item.done) + ' / ' + fmt.format(item.qty),'historyProductCount'));
       return line;
     }));
@@ -2433,7 +2417,7 @@ async function makeRoundPdf(round) {
     ctx.fillRect(34,y,527,25);
     ctx.fillStyle = '#15382a';
     font(11,700);
-    for (const [label,x] of [['สินค้า / SKU',44],['ตำแหน่งชั้น',365],['ต้องหยิบ',452],['หยิบแล้ว',512]]) {
+    for (const [label,x] of [['สินค้า / SKU',44],['ต้องหยิบ',452],['หยิบแล้ว',512]]) {
       ctx.fillText(label,x,y+17);
     }
     return y+25;
@@ -2454,7 +2438,7 @@ async function makeRoundPdf(round) {
         } catch {}
       }
       const textX = photoWidth ? 163 : 44;
-      const textWidth = 349-textX;
+      const textWidth = 436-textX;
       font(11,700);
       const names = wrap(item.name,textWidth);
       const image = item.pdfName ? new Image() : undefined;
@@ -2474,9 +2458,8 @@ async function makeRoundPdf(round) {
       }
       font(10);
       const skuLines = wrap([item.variation,item.sku].filter(Boolean).join(' · '),textWidth);
-      const shelf = wrap(item.shelf || '—',76);
       const nameHeight = imageHeight || names.length*15;
-      const rowHeight = Math.max(40,photoHeight+14,nameHeight + skuLines.length*13 + 15,shelf.length*14+17);
+      const rowHeight = Math.max(40,photoHeight+14,nameHeight + skuLines.length*13 + 15);
       if (y+rowHeight > 786) {
         await flush();
         y = header();
@@ -2492,7 +2475,6 @@ async function makeRoundPdf(round) {
       }
       font(10);
       skuLines.forEach((line,i) => ctx.fillText(line,textX,y+nameHeight+14+i*13));
-      shelf.forEach((line,i) => ctx.fillText(line,365,y+18+i*14));
       font(13,700);
       ctx.textAlign = 'center';
       ctx.fillText(fmt.format(item.qty),472,y+21);
