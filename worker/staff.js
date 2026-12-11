@@ -2,7 +2,11 @@ const roleLabels = {admin:'เจ้าของร้าน',importer:'คน�
 let staffUser = null;
 let registerMode = false;
 let audioContext = null;
-let soundEnabled = false;
+const soundPreferenceKey = 'all-about-pet-picklist-alert-muted';
+let soundEnabled = true;
+try {soundEnabled = localStorage.getItem(soundPreferenceKey) !== '1';} catch {}
+let pendingAlert = false;
+const canAlert = () => ['picker','packer','admin'].includes(staffUser?.role);
 let newTaskIds = new Set();
 let queueSeen = null;
 
@@ -37,7 +41,9 @@ function unlockStaff(user) {
   })[user.role];
   queuePhase=workQueue();
   byId('manageStaff').hidden=user.role!=='admin';
-  byId('toggleSound').hidden=!['picker','packer','admin'].includes(user.role);
+  byId('toggleSound').hidden=!canAlert();
+  updateSoundButton();
+  if (canAlert() && soundEnabled) prepareAlertAudio();
   byId('staffLogout').onclick=async()=>{
     try {
       await teamApi('/api/auth/logout',{method:'POST'});
@@ -49,6 +55,9 @@ function unlockStaff(user) {
 }
 function lockStaff(text='') {
   staffUser=null;
+  pendingAlert=false;
+  queueSeen=null;
+  newTaskIds.clear();
   document.body.classList.add('staff-locked');
   delete document.body.dataset.role;
   document.querySelector('.hero h1').textContent='ใบหยิบสินค้า';
@@ -135,43 +144,82 @@ byId('manageStaff').onclick=()=>{byId('staffAdmin').showModal();void listStaff()
 byId('closeStaffAdmin').onclick=()=>byId('staffAdmin').close();
 
 function playAlert() {
-  if(!audioContext || !soundEnabled || audioContext.state!=='running') return;
-  const now=audioContext.currentTime;
-  for(const [i,hz] of [660,880,1040].entries()) {
-    const oscillator=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-    oscillator.frequency.value=hz;oscillator.type='sine';
-    gain.gain.setValueAtTime(0,now+i*.13);
-    gain.gain.linearRampToValueAtTime(.11,now+i*.13+.025);
-    gain.gain.exponentialRampToValueAtTime(.001,now+i*.13+.18);
-    oscillator.connect(gain);gain.connect(audioContext.destination);
-    oscillator.start(now+i*.13);oscillator.stop(now+i*.13+.2);
-  }
-}
-byId('toggleSound').onclick=async()=>{
-  if(soundEnabled) {
-    soundEnabled=false;byId('toggleSound').textContent='เปิดเสียงแจ้งเตือน';return;
-  }
+  if (!pendingAlert || !canAlert() || !soundEnabled || audioContext?.state !== 'running') return;
+  pendingAlert = false;
   try {
-    const Audio=window.AudioContext || window.webkitAudioContext;
-    audioContext ||= new Audio();
-    await audioContext.resume();
-    soundEnabled=true;
-    byId('toggleSound').textContent='ปิดเสียงแจ้งเตือน';
-    playAlert();
-  } catch {status('เบราว์เซอร์นี้เปิดเสียงแจ้งเตือนไม่ได้');}
+    const now = audioContext.currentTime;
+    for (const [i,hz] of [660,880,1040].entries()) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.frequency.value=hz;oscillator.type='sine';
+      gain.gain.setValueAtTime(0,now+i*.13);
+      gain.gain.linearRampToValueAtTime(.11,now+i*.13+.025);
+      gain.gain.exponentialRampToValueAtTime(.001,now+i*.13+.18);
+      oscillator.connect(gain);gain.connect(audioContext.destination);
+      oscillator.start(now+i*.13);oscillator.stop(now+i*.13+.2);
+    }
+  } catch {pendingAlert = true;}
+}
+function updateSoundButton() {
+  const button = byId('toggleSound');
+  const waiting = soundEnabled && audioContext?.state !== 'running';
+  button.textContent = soundEnabled ? 'ปิดเสียงแจ้งเตือน' : 'เปิดเสียงแจ้งเตือน';
+  button.setAttribute('aria-pressed',String(soundEnabled));
+  button.title = waiting ? 'เสียงเปิดอัตโนมัติแล้ว · หากเบราว์เซอร์ระงับเสียง ให้แตะหรือคลิกหน้าเว็บครั้งหนึ่ง' :
+    soundEnabled ? 'ปิดเสียงแจ้งเตือน' : 'เปิดเสียงแจ้งเตือน';
+}
+function prepareAlertAudio() {
+  if (!soundEnabled || (staffUser && !canAlert())) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audioContext) {
+      audioContext = new Audio();
+      audioContext.addEventListener('statechange',()=>{updateSoundButton();playAlert();});
+    }
+    if (audioContext.state !== 'running') {
+      // Some browsers only permit resume during a real click, touch or keyboard gesture.
+      void audioContext.resume().then(()=>{updateSoundButton();playAlert();}).catch(()=>{});
+    } else playAlert();
+  } catch {}
+  updateSoundButton();
+}
+function requestAlert() {
+  if (!canAlert() || !soundEnabled) return;
+  pendingAlert = true;
+  prepareAlertAudio();
+}
+// Arm audio on the first normal interaction, including the login gesture. No extra sound button press.
+const unlockAudioFromGesture = event => {
+  if (!soundEnabled || event.target?.closest?.('#toggleSound')) return;
+  if (audioContext?.state !== 'running' || pendingAlert) prepareAlertAudio();
+};
+document.addEventListener('pointerdown',unlockAudioFromGesture,{capture:true,passive:true});
+document.addEventListener('keydown',unlockAudioFromGesture,{capture:true,passive:true});
+document.addEventListener('touchend',unlockAudioFromGesture,{capture:true,passive:true});
+byId('toggleSound').onclick=()=>{
+  soundEnabled=!soundEnabled;
+  try {localStorage.setItem(soundPreferenceKey,soundEnabled?'0':'1');} catch {}
+  if (soundEnabled) {
+    pendingAlert = newTaskIds.size > 0;
+    prepareAlertAudio();
+  } else pendingAlert = false;
+  updateSoundButton();
 };
 function trackQueue(rows) {
-  if(!['picker','packer','admin'].includes(staffUser?.role)) return;
+  if(!canAlert()) return;
   const phase=workQueue();
   const ids=new Set(rows.filter(row=>row.phase===phase).map(row=>row.id));
   if(queueSeen) {
     const fresh=[...ids].filter(id=>!queueSeen.has(id));
     if(fresh.length) {
       fresh.forEach(id=>newTaskIds.add(id));
-      playAlert();
+      requestAlert();
     }
-  } else ids.forEach(id=>newTaskIds.add(id));
+  } else {
+    ids.forEach(id=>newTaskIds.add(id));
+    if (ids.size) requestAlert();
+  }
   queueSeen=ids;
   newTaskIds=new Set([...newTaskIds].filter(id=>ids.has(id)));
   updateQueueNotice();
@@ -182,5 +230,6 @@ function trackQueue(rows) {
 function updateQueueNotice() {
   const phase = workQueue();
   const count = queueRows.filter(row=>row.phase===phase && newTaskIds.has(row.id)).length;
+  if (!count) pendingAlert = false;
   byId('notifyMessage').textContent=count ? 'มีรอบงานใหม่ '+fmt.format(count)+' รอบในคิว'+queueTitles[phase] : '';
 }
