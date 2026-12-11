@@ -72,12 +72,9 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 #photoPreview{display:block;width:min(100%,490px);max-height:65vh;height:auto;object-fit:contain;margin:12px auto}
 @media screen and (max-width:700px){.productMedia{display:grid;gap:8px}.productPhoto{width:min(206px,100%);min-height:152px}.productPhoto img{height:150px}}
 @media print{.productMedia{gap:7px}.productPhoto{flex-basis:76px;width:76px;min-height:0;padding:0;border:0}.productPhoto img{height:72px}}
-/* Product confirmation remains distinct from reaching the required quantity. */
+/* Product rows turn green as soon as the required quantity is reached. */
 .packDetail tr.pack-confirmed td{background:#ccebd7}
-.packDetail tr.pack-awaiting-confirm td{background:#fff8df}
-.pack-confirm-button{width:100%;margin-top:6px;min-height:44px;white-space:normal;font-weight:750}
-.pack-confirm-button[aria-pressed=true]{background:#d7f2df;border-color:#65a67b;color:#175c37}
-@media(max-width:680px){#packDetail tr.pack-confirmed{background:#ccebd7;border-color:#65a67b}#packDetail tr.pack-awaiting-confirm{background:#fff8df}#packDetail tr.pack-confirmed td,#packDetail tr.pack-awaiting-confirm td{background:transparent}}
+@media(max-width:680px){#packDetail tr.pack-confirmed{background:#ccebd7;border-color:#65a67b}#packDetail tr.pack-confirmed td{background:transparent}}
 
 /* Consistent, compact workplace controls. Screen-only rules preserve printed picklists. */
 @media screen {
@@ -138,12 +135,11 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .packDetail p{margin:5px 0 12px}
   #packDetail table{min-width:0;table-layout:fixed}
   #packDetail th:nth-child(2),#packDetail th:nth-child(3){width:72px}
-  #packDetail th:nth-child(4){width:144px}
+  #packDetail th:nth-child(4){width:124px}
   #packDetail th,#packDetail td{padding:10px 8px}
   #packDetail th:first-child,#packDetail td:first-child{padding-left:12px}
   #packDetail th:last-child,#packDetail td:last-child{padding-right:12px}
   #packDetail .packActions{text-align:right}
-  #packDetail .pack-confirm-button{width:auto;max-width:100%;min-height:40px;font-size:12px;white-space:normal;line-height:1.35;padding:7px 9px}
   .dialog-actions{flex-wrap:wrap}
   dialog{max-height:calc(100dvh - 24px);overflow:auto}
 }
@@ -163,11 +159,9 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   #packDetail td:nth-child(2){grid-column:auto}
   #packDetail td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:3px}
   #packDetail td.packActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-start;padding-top:9px;border-top:1px solid #dce5df;text-align:left}
-  #packDetail .pack-confirm-button{margin:0;min-height:44px;font-size:13px}
   #packDetail .row-actions{justify-content:flex-start}
   #packDetail tr.pack-confirmed{background:#d2eedc;border-color:#86b99a}
-  #packDetail tr.pack-awaiting-confirm{background:#fff8df;border-color:#eadba9}
-  #packDetail tr.pack-confirmed td,#packDetail tr.pack-awaiting-confirm td{background:transparent}
+  #packDetail tr.pack-confirmed td{background:transparent}
 }
 @media screen and (max-width:950px) {
   #resultTable table{display:block;min-width:0;width:100%}
@@ -568,8 +562,6 @@ const collator = new Intl.Collator('th', {numeric:true});
 const orderLines = new Map();
 const picked = new Map();
 const packed = new Map();
-const packConfirmed = new Set();
-const packConfirmKey = (order,item) => JSON.stringify([order.key,item.key]);
 const barcodes = new Map();
 const merchants = new Map();
 let merchantEditing;
@@ -1452,7 +1444,6 @@ function packingOrders(products) {
   for (const order of orders.values()) {
     const counts = packed.get(order.key);
     order.total = [...order.items.values()].reduce((sum,item) => sum + item.qty,0);
-    order.confirmed = [...order.items.values()].filter(item => counts?.get(item.key) === item.qty && packConfirmed.has(packConfirmKey(order,item))).length;
     order.checked = [...order.items].reduce((sum,[key,item]) => sum + Math.min(item.qty,counts?.get(key) || 0),0);
     order.status = order.review.size ? 'review' : order.checked === order.total ? 'done' : 'pending';
   }
@@ -1461,8 +1452,7 @@ function packingOrders(products) {
 }
 const packLabels = {pending:'ยังตรวจไม่ครบ',done:'ตรวจครบแล้ว',review:'ต้องเทียบ PDF'};
 function packOrderLabel(order) {
-  if (order.status !== 'done' || !order.items.size) return packLabels[order.status];
-  return order.confirmed === order.items.size ? '✓ ยืนยันครบแล้ว' : 'ครบจำนวน · รอบันทึก';
+  return order.status==='done'?'✓ ตรวจครบแล้ว':packLabels[order.status];
 }
 
 function markPacked(order,item,delta) {
@@ -1476,7 +1466,6 @@ function markPacked(order,item,delta) {
   }
   activeOrderKey=order.key;
   counts.set(item.key,count);
-  if (count !== item.qty) packConfirmed.delete(packConfirmKey(order,item));
   feedback(item.name + ' · ตรวจแล้ว ' + fmt.format(count) + '/' + fmt.format(item.qty),'ok');
   render();
 }
@@ -1508,21 +1497,6 @@ function showCompletionWarning(title,message) {
   const dialog=byId('completionWarning');
   if (!dialog.open) dialog.showModal();
 }
-function validatePackItem(order,item,checked) {
-  const count=packed.get(order.key)?.get(item.key)||0;
-  if (!checked || count===item.qty) return true;
-  showCompletionWarning('ยังตรวจสินค้าไม่ครบ','กรุณาตรวจสอบสินค้าก่อนบันทึกตรวจครบ\nตรวจแล้ว '+fmt.format(count)+' / '+fmt.format(item.qty)+' ชิ้น');
-  return false;
-}
-function confirmPacked(order,item,checked) {
-  if (busy || order.review.size || !validatePackItem(order,item,checked)) return;
-  activeOrderKey=order.key;
-  const key = packConfirmKey(order,item);
-  if (checked) packConfirmed.add(key);
-  else packConfirmed.delete(key);
-  render();
-}
-
 function orderTable(order, print = false) {
   const table = element('table');
   const header = element('tr');
@@ -1536,8 +1510,7 @@ function orderTable(order, print = false) {
   const tbody = element('tbody');
   for (const item of order.items.values()) {
     const done = packed.get(order.key)?.get(item.key) || 0;
-    const confirmed = done === item.qty && packConfirmed.has(packConfirmKey(order,item));
-    const row = element('tr',undefined,confirmed ? 'pack-confirmed' : done >= item.qty ? 'pack-awaiting-confirm' : undefined);
+    const row = element('tr',undefined,done === item.qty ? 'pack-confirmed' : undefined);
     const name = element('td');
     const itemName = element('div');
     itemName.append(renderProductName(item),element('small',[item.variation,item.merchant || item.sku].filter(Boolean).join(' · ')));
@@ -1557,14 +1530,6 @@ function orderTable(order, print = false) {
       plus.dataset.quantityDisabled=String(plus.disabled);
       buttons.append(minus,plus);
       controls.append(buttons);
-      const confirm = rowButton(confirmed ? '✓ บันทึกแล้ว · ยกเลิก' : 'บันทึกตรวจครบ',
-        confirmed ? 'ยกเลิกยืนยัน ' + item.name : 'บันทึกตรวจครบ ' + item.name,
-        () => confirmPacked(order,item,!confirmed));
-      confirm.classList.add('pack-confirm-button');
-      confirm.setAttribute('aria-pressed',String(confirmed));
-      confirm.disabled = busy;
-      confirm.dataset.quantityDisabled=String(confirm.disabled);
-      controls.append(confirm);
       row.append(controls);
     }
     for (const [index,label] of ['ต้องแพ็ก','ตรวจแล้ว'].entries()) {
@@ -1608,11 +1573,11 @@ function visiblePackingOrders(orders) {
 }
 
 function packingCardValues(order) {
-  const values=[order.id,order.channel,order.source,order.status,order.checked,order.total,order.confirmed,busy,
+  const values=[order.id,order.channel,order.source,order.status,order.checked,order.total,busy,
     ...[...order.review.entries()].flat()];
   for (const item of order.items.values()) {
     values.push(item.key,item.qty,item.name,item.variation,item.merchant,item.sku,item.photo,item.pdfName,
-      packed.get(order.key)?.get(item.key)||0,packConfirmed.has(packConfirmKey(order,item)));
+      packed.get(order.key)?.get(item.key)||0);
   }
   return values;
 }
@@ -1625,8 +1590,7 @@ function packingCard(order) {
   const head=element('div',undefined,'pack-order-heading');
   const title=element('div');
   title.append(element('h3',order.id),element('p',channelNames[order.channel]+(order.source?' · '+order.source:'')+
-    ' · '+packOrderLabel(order)+' · ตรวจแล้ว '+fmt.format(order.checked)+'/'+fmt.format(order.total)+' ชิ้น'+
-    (order.items.size&&!order.review.size?' · บันทึกตรวจครบ '+fmt.format(order.confirmed)+'/'+fmt.format(order.items.size)+' รายการ':'')));
+    ' · '+packOrderLabel(order)+' · ตรวจแล้ว '+fmt.format(order.checked)+'/'+fmt.format(order.total)+' ชิ้น'));
   head.append(title);
   if (!order.review.size) {
     const scanButton=rowButton('เลือกสแกน','เลือกออเดอร์เพื่อสแกน '+order.id,()=>selectOrder(order,{jump:false,scan:true}));
@@ -1895,7 +1859,6 @@ function clearLocalRound() {
   orderLines.clear();
   picked.clear();
   packed.clear();
-  packConfirmed.clear();
   activeMode = 'pick';
   activeOrderKey = '';
   byId('orderSearch').value = '';
@@ -2076,7 +2039,6 @@ byId('merchantForm').onsubmit = event => {
     }
     picked.clear();
     packed.clear();
-    packConfirmed.clear();
     saveCatalog();
   }
   byId('merchantDialog').close();
