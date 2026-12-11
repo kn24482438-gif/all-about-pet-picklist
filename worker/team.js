@@ -332,7 +332,7 @@ function renderTeam() {
   const heading = element('div',undefined,'team-head');
   const title = element('h2',teamRound ? (teamRound.round.trial?'[ข้อมูลเดิม] ':'')+teamRound.round.name : ({picker:'คิวงานหยิบสินค้า',packer:'คิวงานแพ็กสินค้า',importer:'รอบงานที่นำเข้า',admin:'รอบงานของทีม'})[staffUser.role]);
   heading.append(title);
-  if (teamRound) heading.append(element('span',queueTitles[teamRound.round.phase],'stage'));
+  if (teamRound) {const stage=element('span',queueTitles[teamRound.round.phase],'stage');stage.dataset.phase=teamRound.round.phase;heading.append(stage);}
   const line = element('p',message,'status');
   line.id = 'teamStatus';
   line.setAttribute('role','status');
@@ -341,7 +341,7 @@ function renderTeam() {
     for (const phase of tabsForRole()) {
       const label = phase === 'done' ? 'ประวัติ (แพ็กเสร็จ)' : queueTitles[phase];
       const count = queueRows.filter(row=>row.phase===phase).length;
-      const button = teamButton(label+' '+fmt.format(count),()=>{queuePhase=phase;renderTeam();},phase===queuePhase?'selected':'');
+      const button = teamButton(label+' '+fmt.format(count),()=>{queuePhase=phase;renderTeam();},'queue-tab tab-'+phase+(phase===queuePhase?' selected':''));
       button.setAttribute('aria-pressed',String(queuePhase===phase));
       tabs.append(button);
     }
@@ -349,50 +349,80 @@ function renderTeam() {
     for (const row of queueRows.filter(row=>row.phase===queuePhase)) {
       const button = teamButton('',()=>openTeamRound(row.id),'team-job');
       button.disabled=sending||roundLoading;
+      button.dataset.phase=row.phase;
+      button.classList.add('action-job');
       if (newTaskIds.has(row.id)) {
         button.classList.add('job-new');
         button.append(element('span','งานใหม่','new-label'));
       }
-      button.append(element('strong',(row.trial?'[ข้อมูลเดิม] ':'')+row.name),element('span',fmt.format(row.orders)+' ออเดอร์ · '+fmt.format(row.pieces)+' ชิ้น'),
-        element('span',workTime.format(row.updatedAt)+(row.filesExpiredAt?' · ไฟล์หมดอายุ':'')));
+      button.append(element('strong',(row.trial?'[ข้อมูลเดิม] ':'')+row.name),
+        element('span',fmt.format(row.orders)+' ออเดอร์ · '+fmt.format(row.pieces)+' ชิ้น','job-meta'),
+        element('span',workTime.format(row.updatedAt)+(row.filesExpiredAt?' · ไฟล์หมดอายุ':''),'job-time'));
+      button.append(element('span','เปิดรอบ →','job-open-label'));
       rows.append(button);
     }
-    if (!rows.childElementCount) rows.append(element('p','ยังไม่มีรอบในคิวนี้','team-muted'));
+    if (!rows.childElementCount) rows.append(element('p','ยังไม่มีรอบในคิวนี้','queue-empty'));
     const actions = element('div',undefined,'team-actions');
-    const send = teamButton(sending?'กำลังส่งรอบ…':'ส่งให้หยิบ',sendToPicking,'primary');
+    const send = teamButton(sending?'กำลังส่งรอบ…':'ส่งให้หยิบ',sendToPicking,'primary action-send');
     send.disabled = !batchRows().length || sending || busy || awbBusy || roundLoading;
     if (canCreate()) actions.append(send);
-    actions.append(teamButton('รีเฟรชคิว',refreshQueue));
-    host.replaceChildren(heading,tabs,rows,actions,line);
+    actions.append(teamButton('รีเฟรชคิว',refreshQueue,'action-refresh tone-utility'));
+    heading.append(actions);
+    host.replaceChildren(heading,tabs,rows,line);
     return;
   }
   const {round,data,state,events} = teamRound;
-  const progress = [...picked.values()].reduce((sum,n)=>sum+n,0);
-  const caption = element('p',fmt.format(round.orders)+' ออเดอร์ · หยิบ '+fmt.format(progress)+'/'+fmt.format(round.pieces)+' ชิ้น','team-muted');
+  const pickedTotal = [...picked.values()].reduce((sum,n)=>sum+n,0);
+  const packing = round.phase==='packing';
+  const done = round.phase==='done';
+  const packProgress = packing ? packingCompletion() : null;
+  const progress = done ? round.orders : packing ? packProgress.complete : pickedTotal;
+  const target = done||packing ? round.orders : round.pieces;
+  const caption = element('div',undefined,'round-progress');
+  const progressLabel = element('div',undefined,'round-progress-label');
+  progressLabel.append(element('span',done?'แพ็กเสร็จสิ้น':packing?'ตรวจครบตามออเดอร์':'ความคืบหน้าการหยิบ'),
+    element('strong',fmt.format(progress)+' / '+fmt.format(target)+(packing||done?' ออเดอร์':' ชิ้น')));
+  const meter=element('progress');
+  meter.max=Math.max(1,target);meter.value=Math.min(progress,Math.max(1,target));
+  meter.setAttribute('aria-label',progressLabel.textContent);
+  caption.append(progressLabel,meter);
   const actions = element('div',undefined,'team-actions');
   if (round.phase !== 'done' && canWork(round.phase)) {
     const packing = round.phase === 'packing';
     const label = packing ? 'ยืนยันแพ็กเสร็จ · บันทึกประวัติ' : 'หยิบเสร็จ · ส่งสรุปให้คนแพ็ก';
-    const advance = teamButton(label,packing ? finishPacking : finishPicking,'primary');
+    const advance = teamButton(label,packing ? finishPacking : finishPicking,packing?'primary action-finish':'primary action-send');
     advance.disabled = Boolean(changing || syncBlocked);
     actions.append(advance);
   }
-  const back = teamButton('กลับไปที่คิว',leaveRound);
+  const back = teamButton('กลับไปที่คิว',leaveRound,'action-back tone-secondary');
   back.disabled = Boolean(changing || syncBlocked);
   actions.append(back);
   const files = element('div',undefined,'team-files');
+  const originals=element('details',undefined,'team-documents');
+  const originalLinks=element('div',undefined,'team-files');
+  originals.open=Boolean(host.querySelector('.team-documents')?.open);
   if(round.filesExpiredAt) files.append(element('p','ไฟล์ต้นฉบับและรูปหมดอายุการจัดเก็บแล้ว ยังตรวจสอบประวัติการส่งงานได้','team-muted'));
   for (const file of data.files) {
-    const link = element('a',(file.kind==='awb'?'ใบปะหน้า · ':'ต้นฉบับ · ')+file.name,'btn team-file');
+    const link = element('a',(file.kind==='awb'?'ใบปะหน้า · ':'ต้นฉบับ · ')+file.name,'btn team-file action-file tone-utility');
     link.href = roundUrl(round.id)+'/files/'+file.id;
     link.target = '_blank';
     link.rel = 'noopener';
-    files.append(link);
+    (file.kind==='awb'?files:originalLinks).append(link);
+  }
+  if (originalLinks.childElementCount) {
+    originals.append(element('summary','เอกสารต้นฉบับ ('+fmt.format(originalLinks.childElementCount)+')'),originalLinks);
+    files.append(originals);
   }
   const history = element('details',undefined,'team-events');
+  history.open=Boolean(host.querySelector('.team-events')?.open);
   history.append(element('summary','ประวัติการส่งงาน'));
   for (const event of events || []) history.append(element('p', queueTitles[event.phase]+' · '+workTime.format(event.time)+(event.actor?' · '+event.actor:'')));
-  host.replaceChildren(heading,caption,actions,files,history,line);
+  const controls=element('div',undefined,'round-action-layout');
+  controls.append(caption,actions);
+  const documents=element('div',undefined,'round-document-layout');
+  if (files.childElementCount) documents.append(files);
+  documents.append(history);
+  host.replaceChildren(heading,controls,documents,line);
   if (round.phase === 'packing' && canWork('packing') && data.manifest.unallocated) {
     host.append(reviewCheckbox('!unallocated','ตรวจรายการที่ PDF ไม่มีเลขออเดอร์ครบแล้ว'));
   }
@@ -445,7 +475,7 @@ function renderPackFinish() {
     element('small',changing ? 'กำลังบันทึกยอดล่าสุด…' : syncBlocked ? 'กำลังตรวจสอบข้อมูลล่าสุด' :
       progress.ready ? 'พร้อมบันทึกประวัติและออกจากคิว' :
       !progress.unallocatedReady ? 'ตรวจรายการที่ไม่มีเลขออเดอร์ให้ครบก่อน' : 'ตรวจสินค้าทุกออเดอร์ให้ครบก่อนยืนยัน'));
-  const button = teamButton('✓ ยืนยันแพ็กเสร็จ · บันทึกประวัติ',finishPacking,'primary');
+  const button = teamButton('ยืนยันแพ็กเสร็จ · บันทึกประวัติ',finishPacking,'primary action-finish');
   button.disabled = Boolean(changing || syncBlocked);
   host.replaceChildren(note,button);
 }
