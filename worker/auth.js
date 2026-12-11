@@ -37,6 +37,7 @@ async function authenticatedStaff(request,env) {
   if (!token) return null;
   const staff = await env.DB.prepare('SELECT a.id,a.name,a.role,a.status,a.trial FROM staff_sessions s JOIN staff_accounts a ON s.staff_id=a.id WHERE s.token_hash=? AND s.expires>? AND a.status=?')
     .bind(await digest(token),Date.now(),'active').first();
+  if (env.PICKLIST_REQUIRE_TEAM_CODE && staff?.trial) return null;
   return staff || null;
 }
 async function readSmallJson(request) {
@@ -59,6 +60,13 @@ function clientIp(request) {
 function passwordValid(value) {
   return typeof value==='string' && value.length>=8 && value.length<=128;
 }
+async function verifyTeamCode(request,env,value) {
+  const configured=env.PICKLIST_TEAM_CODE;
+  if (typeof configured!=='string' || configured.length<12) problem(503,'ระบบรหัสเข้าทีมยังตั้งค่าไม่ครบ');
+  if (typeof value==='string' && value.length<=128 && equalDigest(await digest(value.trim()),await digest(configured))) return;
+  await rateLimit(env,'team-code-ip:'+await digest(clientIp(request)),15,5);
+  problem(403,'กรุณากรอกรหัสเข้าทีมของร้านให้ถูกต้อง');
+}
 async function staffSignup(request,env) {
   const body = await readSmallJson(request);
   const name = safeName(body.name).slice(0,80);
@@ -66,13 +74,14 @@ async function staffSignup(request,env) {
   if (name.length<2 || !/^[a-z0-9._@+-]{3,80}$/.test(login) || !passwordValid(body.password) || !staffRoles.has(body.role)) {
     problem(400,'ระบุชื่อผู้ใช้เป็นตัวอักษรอังกฤษหรือตัวเลข 3–80 ตัว และรหัสผ่าน 8–128 ตัว พร้อมตำแหน่ง');
   }
+  if (env.PICKLIST_REQUIRE_TEAM_CODE) await verifyTeamCode(request,env,body.teamCode);
   if (await env.DB.prepare('SELECT id FROM staff_accounts WHERE login=?').bind(login).first()) return loginExisting(request,env,body,true);
   if(login===normalizeLogin(env.PICKLIST_ADMIN_LOGIN)) problem(409,'ชื่อผู้ใช้นี้สงวนไว้สำหรับเจ้าของร้าน');
   const salt = randomHex(16);
   const hash = await passwordDigest(body.password,salt,env);
-  const account = {id:crypto.randomUUID(),login,name,role:body.role,status:'active',trial:1};
+  const account = {id:crypto.randomUUID(),login,name,role:body.role,status:'active',trial:env.PICKLIST_REQUIRE_TEAM_CODE?0:1};
   const result = await env.DB.prepare('INSERT OR IGNORE INTO staff_accounts (id,login,name,role,status,salt,password_hash,created_at,trial) VALUES (?,?,?,?,?,?,?,?,?)')
-    .bind(account.id,login,name,body.role,'active',salt,hash,Date.now(),1).run();
+    .bind(account.id,login,name,body.role,'active',salt,hash,Date.now(),account.trial).run();
   if (!result.meta.changes) return loginExisting(request,env,body,true);
   return establishStaffSession(env,account,201);
 }
@@ -87,7 +96,15 @@ async function loginExisting(request,env,body,fromSignup=false) {
   let account = await env.DB.prepare('SELECT * FROM staff_accounts WHERE login=?').bind(login).first();
   const computed = await passwordDigest(body.password,account?.salt || 'd8efc0975c70e80f248b9b7262d1621e',env);
   if (!account || !equalDigest(computed,account.password_hash)) problem(fromSignup?409:401,fromSignup?'ชื่อผู้ใช้นี้มีบัญชีอยู่แล้ว แต่รหัสผ่านไม่ตรง กรุณาใช้รหัสผ่านเดิม หรือสมัครด้วยชื่อผู้ใช้อื่น':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
-  if (account.status==='pending') {
+  if (account.status==='disabled') problem(403,'บัญชีนี้ถูกปิดการใช้งาน');
+  if (env.PICKLIST_REQUIRE_TEAM_CODE && (account.trial || account.status==='pending')) {
+    await verifyTeamCode(request,env,body.teamCode);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE staff_accounts SET status='active',trial=0 WHERE id=? AND status!='disabled'").bind(account.id),
+      env.DB.prepare('DELETE FROM staff_sessions WHERE staff_id=?').bind(account.id)
+    ]);
+    account=await env.DB.prepare('SELECT * FROM staff_accounts WHERE id=?').bind(account.id).first();
+  } else if (account.status==='pending') {
     await env.DB.prepare("UPDATE staff_accounts SET status='active',trial=1 WHERE id=? AND status='pending'").bind(account.id).run();
     account = await env.DB.prepare('SELECT * FROM staff_accounts WHERE id=?').bind(account.id).first();
   }
