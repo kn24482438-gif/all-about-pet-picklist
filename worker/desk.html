@@ -249,6 +249,14 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .completion-warning p{white-space:pre-line;font-size:15px}
   .completion-warning .btn{min-height:44px}
 }
+@media screen {
+  .action-toast{position:fixed;z-index:50;bottom:18px;right:18px;width:min(390px,calc(100% - 36px));display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:3px 8px;padding:15px 13px 15px 16px;border:1px solid #a9d2b6;border-left:5px solid #167348;border-radius:12px;background:#f2fcf5;color:#164c35;box-shadow:0 6px 22px #0e362a22}
+  .action-toast strong,.action-toast span{grid-column:1;overflow-wrap:anywhere}
+  .action-toast span{font-size:13px;color:#365b45}
+  .action-toast button{grid-column:2;grid-row:1/3;align-self:center;width:34px;height:34px;border:none;background:transparent;color:#3b6550;font-size:22px;border-radius:7px}
+  .action-toast button:hover{background:#dcefe4}
+}
+@media print{.action-toast{display:none!important}}
 </style>
 </head>
 <body>
@@ -283,6 +291,8 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 </section>
 <footer>ระบบจำการตั้งค่าและรอบที่กดบันทึกในเบราว์เซอร์นี้</footer>
 </main>
+<div id="actionToast" class="action-toast" role="status" aria-live="polite" hidden><strong id="actionToastTitle"></strong><span id="actionToastText"></span><button id="closeActionToast" type="button" aria-label="ปิดข้อความแจ้งเตือน">×</button></div>
+<dialog id="actionConfirmation" class="completion-warning" aria-labelledby="actionConfirmationTitle" aria-describedby="actionConfirmationText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="actionConfirmationTitle"></h2><p id="actionConfirmationText"></p><form method="dialog" class="dialog-actions"><button type="submit" value="cancel" class="btn" autofocus>ยกเลิก</button><button id="actionConfirmationSubmit" type="submit" value="confirm" class="btn primary">ยืนยัน</button></form></dialog>
 <dialog id="completionWarning" class="completion-warning" aria-labelledby="completionWarningTitle" aria-describedby="completionWarningText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="completionWarningTitle"></h2><p id="completionWarningText"></p><form method="dialog" class="dialog-actions"><button type="submit" class="btn primary">กลับไปตรวจสอบ</button></form></dialog>
 <dialog id="barcodeDialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ตั้งค่าการหยิบสินค้า</h2><p id="barcodeName"></p><form id="barcodeForm"><label for="barcode">รหัสบนแพ็กสินค้า</label><input id="barcode" autocomplete="off" spellcheck="false" placeholder="สแกนบาร์โค้ดในช่องนี้"><label for="shelf">ตำแหน่งชั้น</label><input id="shelf" maxlength="60" placeholder="เช่น A-03"><p id="barcodeFeedback" class="status" role="status"></p><div class="dialog-actions"><button id="closeBarcode" type="button" class="btn">ยกเลิก</button><button class="btn primary">บันทึก</button></div></form></dialog>
 <dialog id="selectionDialog" aria-labelledby="selectionTitle" class="wideDialog">
@@ -1452,6 +1462,27 @@ function markPacked(order,item,delta) {
   render();
 }
 
+let actionToastTimer;
+function showActionToast(title,message) {
+  clearTimeout(actionToastTimer);
+  byId('actionToastTitle').textContent=title;
+  byId('actionToastText').textContent=message;
+  byId('actionToast').hidden=false;
+  actionToastTimer=setTimeout(()=>{byId('actionToast').hidden=true;},4500);
+}
+byId('closeActionToast').onclick=()=>{clearTimeout(actionToastTimer);byId('actionToast').hidden=true;};
+function askActionConfirmation(title,message,label='ยืนยัน') {
+  const dialog=byId('actionConfirmation');
+  if (dialog.open) return Promise.resolve(false);
+  byId('actionConfirmationTitle').textContent=title;
+  byId('actionConfirmationText').textContent=message;
+  byId('actionConfirmationSubmit').textContent=label;
+  dialog.returnValue='cancel';
+  return new Promise(resolve=>{
+    dialog.addEventListener('close',()=>resolve(dialog.returnValue==='confirm'),{once:true});
+    dialog.showModal();
+  });
+}
 function showCompletionWarning(title,message) {
   byId('completionWarningTitle').textContent=title;
   byId('completionWarningText').textContent=message;
@@ -1779,8 +1810,7 @@ byId('print').onclick = () => {
     render();
   }
 };
-byId('resetPackRound').onclick = byId('reset').onclick = () => {
-  if (orderLines.size && !window.confirm('เริ่มรอบใหม่และล้างรายการหยิบปัจจุบัน?')) return;
+function clearLocalRound() {
   orderLines.clear();
   picked.clear();
   packed.clear();
@@ -1797,6 +1827,8 @@ byId('resetPackRound').onclick = byId('reset').onclick = () => {
     awbFiles.clear();
     clearAwbResult();
     byId('awbStatus').textContent = '';
+    byId('awbInput').value = '';
+    renderAwb();
   }
   excludedOrders.clear();
   includeUnreferenced = true;
@@ -1806,8 +1838,13 @@ byId('resetPackRound').onclick = byId('reset').onclick = () => {
   byId('search').value = '';
   byId('sourcePlatform').value = '';
   byId('scan').value = '';
+  byId('files').value = '';
   byId('importStatus').textContent = 'เลือก PDF ตารางสินค้าจาก Shopee, Lazada หรือ TikTok Shop';
   feedback('ใช้เครื่องยิงที่ทำงานเหมือนคีย์บอร์ด', '');
+}
+byId('resetPackRound').onclick = byId('reset').onclick = async () => {
+  if (orderLines.size && !await askActionConfirmation('เริ่มรอบใหม่','รายการหยิบและยอดนับที่กำลังเปิดจะถูกล้าง ต้องการเริ่มรอบใหม่หรือไม่?','เริ่มรอบใหม่')) return;
+  clearLocalRound();
   render();
   byId('choose').focus();
 };
