@@ -3,10 +3,11 @@ import PAGE from './page.js';
 import {isPdfAsset,pdfAsset} from './pdf-assets.js';
 import {createB2} from './b2-storage.js';
 const DAY=86400000;
+const FILE_RETENTION_DAYS=14;
 const rawDigest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),byte=>byte.toString(16).padStart(2,'0')).join('');
 export async function purgeCompleted(env,now=Date.now()){
   // The deadline is based on completed packing, not upload date; active rounds never expire.
-  const {results}=await env.DB.prepare("SELECT id,files_expired_at FROM rounds WHERE phase='done' AND updated_at<=? AND files_purged_at IS NULL ORDER BY updated_at LIMIT 1").bind(now-90*DAY).all();
+  const {results}=await env.DB.prepare("SELECT id,files_expired_at FROM rounds WHERE phase='done' AND updated_at<=? AND files_purged_at IS NULL ORDER BY updated_at LIMIT 1").bind(now-FILE_RETENTION_DAYS*DAY).all();
   for(const row of results){
     await env.DB.prepare("UPDATE rounds SET files_expired_at=COALESCE(files_expired_at,?) WHERE id=? AND phase='done'").bind(now,row.id).run();
     if(await env.BUCKET.purgeGroup(row.id)) await env.DB.prepare('UPDATE rounds SET files_purged_at=? WHERE id=?').bind(now,row.id).run();
