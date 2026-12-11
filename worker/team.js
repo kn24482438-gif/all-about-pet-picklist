@@ -97,7 +97,7 @@ function roundManifest(lines,products) {
   };
 }
 function snapshotDesk(lines) {
-  return {lines,merchants:[...merchants],shelves:[...shelves],barcodes:[...barcodes]};
+  return {lines,merchants:[...merchants],barcodes:[...barcodes]};
 }
 async function sendToPicking() {
   if (!canCreate() || sending || busy || awbBusy || roundLoading || teamRound) return;
@@ -143,13 +143,13 @@ async function sendToPicking() {
   }
 }
 function saveCurrentDraft() {
-  return {lines:[...orderLines],merchants:[...merchants],shelves:[...shelves],barcodes:[...barcodes],
+  return {lines:[...orderLines],merchants:[...merchants],barcodes:[...barcodes],
     picked:[...picked],packed:[...packed],packConfirmed:[...packConfirmed],excludedOrders,includeUnreferenced,activeMode,activeOrderKey};
 }
 function loadDesk(desk) {
   clearPackingViewCache();
   mapCopy(orderLines,desk.lines);
-  for (const [target,name] of [[merchants,'merchants'],[shelves,'shelves'],[barcodes,'barcodes']]) {
+  for (const [target,name] of [[merchants,'merchants'],[barcodes,'barcodes']]) {
     mapCopy(target,desk[name] || []);
   }
 }
