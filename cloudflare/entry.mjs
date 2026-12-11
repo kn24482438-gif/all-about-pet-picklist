@@ -25,7 +25,7 @@ export default {
     if(isPdfAsset(url.pathname)&&request.method==='GET')return pdfAsset(request,ctx);
     // Same raw pepper derivation as the standalone Render server, for migrated password hashes.
     const raw=bindings.PICKLIST_PASSWORD_PEPPER;
-    const env={...bindings,PICKLIST_REQUIRE_TEAM_CODE:true,BUCKET:createB2(bindings),PICKLIST_PASSWORD_PEPPER:raw&&raw.length>=32?await rawDigest(raw):''};
+    const env={...bindings,PICKLIST_OPEN_STAFF:true,BUCKET:createB2(bindings),PICKLIST_PASSWORD_PEPPER:raw&&raw.length>=32?await rawDigest(raw):''};
     if(url.pathname==='/api/auth/login'&&request.method==='POST'&&request.headers.get('origin')===url.origin&&env.PICKLIST_ADMIN_PASSWORD&&env.PICKLIST_ADMIN_LOGIN){
       const body=await request.clone().json().catch(()=>null);
       if(body?.login===env.PICKLIST_ADMIN_LOGIN){
