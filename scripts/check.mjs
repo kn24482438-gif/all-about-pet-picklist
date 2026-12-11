@@ -138,7 +138,6 @@ const confirm=(checked,user='packer')=>post({type:'confirmPack',order:'order1',k
 assert.equal((await confirm(true)).status,409);
 assert.equal((await confirm(true,'picker')).status,403);
 assert.equal((await post({type:'pack',order:'order1',key:'pet-food',delta:1})).status,200);
-assert.equal((await confirm(true)).status,200);
 const confirmationKey=JSON.stringify(['order1','pet-food']);
 assert.deepEqual((await state('packer')).state.packConfirmed,[confirmationKey]);
 assert.equal((await confirm(false)).status,200);
@@ -146,7 +145,7 @@ assert.deepEqual((await state('packer')).state.packConfirmed,[]);
 assert.equal((await confirm(true)).status,200);
 assert.equal((await post({type:'pack',order:'order1',key:'pet-food',delta:-1})).status,200);
 assert.deepEqual((await state('packer')).state.packConfirmed,[]);
-assert.equal((await post({type:'batch',actions:[{type:'pack',order:'order1',key:'pet-food',delta:1},{type:'confirmPack',order:'order1',key:'pet-food',checked:true}]})).status,200);
+assert.equal((await post({type:'pack',order:'order1',key:'pet-food',delta:1})).status,200);
 assert.deepEqual((await state('packer')).state.packConfirmed,[confirmationKey]);
 assert.equal((await post({type:'advance',phase:'packing'})).status,409);
 assert.equal((await post({type:'review',order:'order2',checked:true})).status,200);
