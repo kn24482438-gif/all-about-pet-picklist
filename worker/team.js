@@ -147,6 +147,7 @@ function saveCurrentDraft() {
     picked:[...picked],packed:[...packed],packConfirmed:[...packConfirmed],excludedOrders,includeUnreferenced,activeMode,activeOrderKey};
 }
 function loadDesk(desk) {
+  clearPackingViewCache();
   mapCopy(orderLines,desk.lines);
   for (const [target,name] of [[merchants,'merchants'],[shelves,'shelves'],[barcodes,'barcodes']]) {
     mapCopy(target,desk[name] || []);
@@ -461,12 +462,14 @@ markPacked = function(order,item,delta) {
   if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size) return;
   const count = (packed.get(order.key)?.get(item.key) || 0) + delta;
   if (count < 0 || count > item.qty) return;
+  activeOrderKey=order.key;
   enqueueProgress({type:'pack',order:order.key,key:item.key,delta},'บันทึกยอดตรวจ '+item.name+' แล้ว');
 };
 const originalConfirmPacked = confirmPacked;
 confirmPacked = function(order,item,checked) {
   if (!teamRound) { if (staffUser?.role==='admin') return originalConfirmPacked(order,item,checked); return; }
   if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size || !validatePackItem(order,item,checked)) return;
+  activeOrderKey=order.key;
   enqueueProgress({type:'confirmPack',order:order.key,key:item.key,checked},checked?'บันทึกตรวจครบ '+item.name+' แล้ว':'ยกเลิกยืนยัน '+item.name);
 };
 const originalRender = render;
@@ -482,9 +485,21 @@ render = function() {
     const canScan = !syncBlocked && !pendingProgress.some(entry=>entry.action.type==='advance') && canWork(phase) && ((phase==='picking' && activeMode==='pick') || (phase==='packing' && activeMode==='pack'));
     if (!canScan) for (const id of ['scan','scanButton']) byId(id).disabled = true;
     if (!canScan) for (const button of document.querySelectorAll('.qty-plus,.qty-minus,.pack-confirm-button')) button.disabled = true;
+    else if (activeMode==='pack') for (const button of document.querySelectorAll('#packDetail .qty-plus,#packDetail .qty-minus,#packDetail .pack-confirm-button')) button.disabled=button.dataset.quantityDisabled==='true';
+    for (const button of document.querySelectorAll('#packDetail .pack-scan-order')) button.disabled=!canScan || busy;
     for (const button of document.querySelectorAll('[aria-label^="ตั้งบาร์โค้ด"]')) button.classList.add('team-hide-settings');
-    if (phase === 'packing' && canWork('packing') && activeMode==='pack' && teamRound.data.manifest.orders.some(o=>o.key===activeOrderKey && o.review)) {
-      byId('packDetail').append(reviewCheckbox(activeOrderKey,'เทียบต้นฉบับและตรวจแพ็กออเดอร์นี้ครบแล้ว'));
+    if (activeMode==='pack') {
+      const verified=new Set(projectedProgress().review);
+      for (const section of document.querySelectorAll('#packDetail .pack-order-section')) {
+        const slot=section.querySelector('.pack-review-slot');
+        if (!slot) continue;
+        if (phase!=='packing' || !canWork('packing')) {slot.replaceChildren();continue;}
+        const key=section.dataset.orderKey;
+        if (!slot.firstElementChild) slot.append(reviewCheckbox(key,'เทียบต้นฉบับและตรวจแพ็กออเดอร์นี้ครบแล้ว'));
+        const input=slot.querySelector('input');
+        input.checked=verified.has(key);
+        input.disabled=syncBlocked||pendingProgress.some(entry=>entry.action.type==='advance');
+      }
     }
   }
   renderTeam();
