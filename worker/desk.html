@@ -270,6 +270,19 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .pack-order-heading{padding:10px}
   .pack-order-heading .pack-scan-order{min-height:44px}
 }
+@media screen {
+  .round-loading-indicator{position:fixed;z-index:60;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));display:flex;gap:14px;align-items:center;padding:16px 18px;background:#f4fbf6;color:#145238;border:1px solid #92c3a4;border-left:5px solid #167348;border-radius:12px;box-shadow:0 5px 18px #153a2926;pointer-events:none}
+  .round-loading-indicator>div{min-width:0}
+  .round-loading-indicator strong,.round-loading-indicator span,.round-loading-indicator small{display:block;overflow-wrap:anywhere}
+  .round-loading-indicator strong{font-size:22px;font-weight:800;line-height:1.3;margin-bottom:4px}
+  #roundLoadingName{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .round-loading-indicator small{font-size:13px;color:#456653;margin-top:3px}
+  .round-loading-spinner{flex:0 0 34px;width:34px;height:34px;border:3px solid #d0e6d6;border-top-color:#167348;border-radius:50%;animation:round-loading-spin .85s linear infinite}
+  @keyframes round-loading-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.round-loading-spinner{animation:none;border-color:#167348 #d0e6d6 #d0e6d6 #d0e6d6}}
+}
+@media screen and (max-width:700px){.round-loading-indicator{top:max(9px,env(safe-area-inset-top));padding:13px 12px;gap:10px}.round-loading-indicator strong{font-size:20px}.round-loading-spinner{flex-basis:29px;width:29px;height:29px}}
+@media print{.round-loading-indicator{display:none!important}}
 </style>
 </head>
 <body>
@@ -304,6 +317,9 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
 </section>
 <footer>ระบบจำการตั้งค่าและรอบที่กดบันทึกในเบราว์เซอร์นี้</footer>
 </main>
+<div id="roundLoadingIndicator" class="round-loading-indicator" role="status" aria-live="polite" hidden>
+  <span class="round-loading-spinner" aria-hidden="true"></span><div><strong>กำลังเปิดรอบงาน…</strong><span id="roundLoadingName"></span><small>กำลังโหลดรายการและรูปสินค้า กรุณารอสักครู่</small></div>
+</div>
 <div id="actionToast" class="action-toast" role="status" aria-live="polite" hidden><strong id="actionToastTitle"></strong><span id="actionToastText"></span><button id="closeActionToast" type="button" aria-label="ปิดข้อความแจ้งเตือน">×</button></div>
 <dialog id="actionConfirmation" class="completion-warning" aria-labelledby="actionConfirmationTitle" aria-describedby="actionConfirmationText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="actionConfirmationTitle"></h2><p id="actionConfirmationText"></p><form method="dialog" class="dialog-actions"><button type="submit" value="cancel" class="btn" autofocus>ยกเลิก</button><button id="actionConfirmationSubmit" type="submit" value="confirm" class="btn primary">ยืนยัน</button></form></dialog>
 <dialog id="completionWarning" class="completion-warning" aria-labelledby="completionWarningTitle" aria-describedby="completionWarningText"><div class="warning-symbol" aria-hidden="true">!</div><h2 id="completionWarningTitle"></h2><p id="completionWarningText"></p><form method="dialog" class="dialog-actions"><button type="submit" class="btn primary">กลับไปตรวจสอบ</button></form></dialog>
