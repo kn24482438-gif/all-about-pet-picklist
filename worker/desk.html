@@ -257,6 +257,27 @@ dialog{width:min(470px,calc(100% - 30px));border:1px solid var(--line);border-ra
   .action-toast button:hover{background:#dcefe4}
 }
 @media print{.action-toast{display:none!important}}
+@media screen {
+  #packDetail{display:grid;align-content:start;gap:16px}
+  .pack-order-section{min-width:0;border:1px solid #dce5df;border-radius:10px;overflow:hidden;background:white;scroll-margin-top:14px}
+  .pack-order-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px;background:#f6f9f7;border-bottom:1px solid #e3eae5}
+  .pack-order-heading>div{flex:1 1 180px;min-width:0}
+  .pack-order-heading h3{font-size:17px;margin:0;overflow-wrap:anywhere}
+  .pack-order-heading p{font-size:13px;margin:4px 0 0}
+  .pack-order-section.pack-order-active{border-color:#78af91;box-shadow:0 0 0 1px #78af9133}
+  .pack-order-active .pack-order-heading{background:#eaf6ee}
+  .pack-scan-order{flex:0 0 auto;font-size:12px;min-height:36px}
+  .pack-scan-order[aria-pressed=true]{background:#d9eee2;border-color:#90bca0;color:#18583b}
+  .pack-order-section .packReview,.pack-review-slot{margin:10px}
+  .pack-order-section .pack-review-slot:empty{display:none}
+  .packGrid .orderQueue{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 55px)}
+}
+@media screen and (max-width:700px){
+  .packGrid .orderQueue{display:none}
+  #packDetail{gap:12px}
+  .pack-order-heading{padding:10px}
+  .pack-order-heading .pack-scan-order{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -1456,6 +1477,7 @@ function markPacked(order,item,delta) {
     feedback('สินค้านี้ครบแล้วในออเดอร์ ' + order.id,'error');
     return;
   }
+  activeOrderKey=order.key;
   counts.set(item.key,count);
   if (count !== item.qty) packConfirmed.delete(packConfirmKey(order,item));
   feedback(item.name + ' · ตรวจแล้ว ' + fmt.format(count) + '/' + fmt.format(item.qty),'ok');
@@ -1497,6 +1519,7 @@ function validatePackItem(order,item,checked) {
 }
 function confirmPacked(order,item,checked) {
   if (busy || order.review.size || !validatePackItem(order,item,checked)) return;
+  activeOrderKey=order.key;
   const key = packConfirmKey(order,item);
   if (checked) packConfirmed.add(key);
   else packConfirmed.delete(key);
@@ -1533,6 +1556,8 @@ function orderTable(order, print = false) {
       plus.classList.add('qty-plus');
       minus.disabled = !done;
       plus.disabled = done >= item.qty;
+      minus.dataset.quantityDisabled=String(minus.disabled);
+      plus.dataset.quantityDisabled=String(plus.disabled);
       buttons.append(minus,plus);
       controls.append(buttons);
       const confirm = rowButton(confirmed ? '✓ บันทึกแล้ว · ยกเลิก' : 'บันทึกตรวจครบ',
@@ -1541,6 +1566,7 @@ function orderTable(order, print = false) {
       confirm.classList.add('pack-confirm-button');
       confirm.setAttribute('aria-pressed',String(confirmed));
       confirm.disabled = busy;
+      confirm.dataset.quantityDisabled=String(confirm.disabled);
       controls.append(confirm);
       row.append(controls);
     }
@@ -1553,12 +1579,27 @@ function orderTable(order, print = false) {
   return table;
 }
 
-function selectOrder(order) {
+const packCardCache = new Map();
+const packNavCache = new Map();
+function clearPackingViewCache() {
+  packCardCache.clear();
+  packNavCache.clear();
+}
+function replaceOrderedChildren(host,nodes) {
+  // Preserve unchanged DOM nodes: updating one item's count must not rebuild the entire list.
+  const keep=new Set(nodes);
+  for (const child of [...host.children]) if (!keep.has(child)) child.remove();
+  for (const [index,node] of nodes.entries()) {
+    if (host.children[index]!==node) host.insertBefore(node,host.children[index]||null);
+  }
+}
+function selectOrder(order,{jump=true,scan=false}={}) {
   activeOrderKey = order.key;
   feedback(order.review.size ? 'ออเดอร์นี้ต้องเทียบจำนวนต่อออเดอร์กับ PDF' : 'พร้อมสแกนสำหรับออเดอร์ ' + order.id,
     order.review.size ? 'error' : '');
   render();
-  if (!order.review.size) byId('scan').focus();
+  if (jump) packCardCache.get(order.key)?.node.scrollIntoView({block:'start'});
+  if (scan && !order.review.size) byId('scan').focus({preventScroll:true});
 }
 
 function visiblePackingOrders(orders) {
@@ -1569,36 +1610,86 @@ function visiblePackingOrders(orders) {
     && (!status || order.status === status));
 }
 
-function renderPacking(orders, active) {
-  const visible = visiblePackingOrders(orders);
-  const queue = byId('orderQueue');
-  queue.replaceChildren(...visible.map(order => {
-    const button = element('button',undefined,'orderCard');
-    button.type = 'button';
-    button.setAttribute('aria-pressed',String(order === active));
-    button.append(element('strong',order.id),element('small',channelNames[order.channel]),
-      element('small', packOrderLabel(order)));
-    button.onclick = () => selectOrder(order);
-    return button;
-  }));
-  if (!visible.length) queue.append(element('p',orders.length ? 'ไม่มีออเดอร์ที่ตรงกับตัวกรอง' : 'ยังไม่มี PDF ที่มีเลขออเดอร์','packNoOrder'));
-  const detail = byId('packDetail');
-  detail.replaceChildren();
-  if (!active) {
-    detail.append(element('p','เลือกออเดอร์ด้านข้าง หรือใส่เลขออเดอร์แล้วกด Enter','packNoOrder'));
-  } else {
-    detail.append(element('h3',active.id),element('p',channelNames[active.channel] + (active.source ? ' · ' + active.source : '')
-      + ' · ' + packOrderLabel(active) + ' · ตรวจแล้ว ' + fmt.format(active.checked) + '/' + fmt.format(active.total) + ' ชิ้น' + (active.items.size && !active.review.size ? ' · บันทึกตรวจครบ '+fmt.format(active.confirmed)+'/'+fmt.format(active.items.size)+' รายการ' : '')));
-    if (active.review.size) {
-      detail.append(element('p','PDF ระบุจำนวนรวมหลายออเดอร์ กรุณาเทียบจำนวนของ ' + [...active.review.values()].join(', ') + ' ก่อนแพ็ก','packReview'));
-    }
-    if (active.items.size) {
-      const scroll = element('div',undefined,'scroll');
-      scroll.append(orderTable(active));
-      detail.append(scroll);
-    }
+function packingCardValues(order) {
+  const values=[order.id,order.channel,order.source,order.status,order.checked,order.total,order.confirmed,busy,
+    ...[...order.review.entries()].flat()];
+  for (const item of order.items.values()) {
+    values.push(item.key,item.qty,item.name,item.variation,item.merchant,item.sku,item.photo,item.pdfName,
+      shelves.get(item.key),packed.get(order.key)?.get(item.key)||0,packConfirmed.has(packConfirmKey(order,item)));
   }
-  byId('printPack').disabled = busy || (!active && !visible.length);
+  return values;
+}
+function packingCard(order) {
+  const values=packingCardValues(order);
+  const prior=packCardCache.get(order.key);
+  if (prior && prior.values.length===values.length && values.every((value,index)=>value===prior.values[index])) return prior.node;
+  const section=element('section',undefined,'pack-order-section');
+  section.dataset.orderKey=order.key;
+  const head=element('div',undefined,'pack-order-heading');
+  const title=element('div');
+  title.append(element('h3',order.id),element('p',channelNames[order.channel]+(order.source?' · '+order.source:'')+
+    ' · '+packOrderLabel(order)+' · ตรวจแล้ว '+fmt.format(order.checked)+'/'+fmt.format(order.total)+' ชิ้น'+
+    (order.items.size&&!order.review.size?' · บันทึกตรวจครบ '+fmt.format(order.confirmed)+'/'+fmt.format(order.items.size)+' รายการ':'')));
+  head.append(title);
+  if (!order.review.size) {
+    const scanButton=rowButton('เลือกสแกน','เลือกออเดอร์เพื่อสแกน '+order.id,()=>selectOrder(order,{jump:false,scan:true}));
+    scanButton.classList.add('pack-scan-order');
+    head.append(scanButton);
+  }
+  section.append(head);
+  if (order.review.size) {
+    section.append(element('p','PDF ระบุจำนวนรวมหลายออเดอร์ กรุณาเทียบจำนวนของ '+[...order.review.values()].join(', ')+' ก่อนแพ็ก','packReview'));
+    section.append(element('div',undefined,'pack-review-slot'));
+  }
+  if (order.items.size) {
+    const scroll=element('div',undefined,'scroll');
+    scroll.append(orderTable(order));
+    section.append(scroll);
+  }
+  packCardCache.set(order.key,{values,node:section});
+  return section;
+}
+
+function renderPacking(orders,active) {
+  const visible=visiblePackingOrders(orders);
+  const liveKeys=new Set(orders.map(order=>order.key));
+  for (const key of packCardCache.keys()) if (!liveKeys.has(key)) packCardCache.delete(key);
+  for (const key of packNavCache.keys()) if (!liveKeys.has(key)) packNavCache.delete(key);
+  const queue=byId('orderQueue'),detail=byId('packDetail');
+  const nav=[],cards=[];
+  for (const order of visible) {
+    let button=packNavCache.get(order.key);
+    if (!button) {
+      button=element('button',undefined,'orderCard');
+      button.type='button';
+      button.append(element('strong'),element('small'),element('small'));
+      packNavCache.set(order.key,button);
+    }
+    button.setAttribute('aria-pressed',String(order.key===active?.key));
+    button.children[0].textContent=order.id;
+    button.children[1].textContent=channelNames[order.channel];
+    button.children[2].textContent=packOrderLabel(order);
+    button.onclick=()=>selectOrder(order);
+    nav.push(button);
+    const card=packingCard(order);
+    const selected=order.key===active?.key;
+    card.classList.toggle('pack-order-active',selected);
+    const scanButton=card.querySelector('.pack-scan-order');
+    if (scanButton) {
+      scanButton.textContent=selected?'กำลังสแกน':'เลือกสแกน';
+      scanButton.setAttribute('aria-pressed',String(selected));
+      scanButton.disabled=busy;
+    }
+    cards.push(card);
+  }
+  if (!visible.length) {
+    const message=orders.length?'ไม่มีออเดอร์ที่ตรงกับตัวกรอง':'ยังไม่มี PDF ที่มีเลขออเดอร์';
+    nav.push(element('p',message,'packNoOrder'));
+    cards.push(element('p',message,'packNoOrder'));
+  }
+  replaceOrderedChildren(queue,nav);
+  replaceOrderedChildren(detail,cards);
+  byId('printPack').disabled=busy||(!active&&!visible.length);
 }
 
 function printPacking() {
@@ -1633,6 +1724,7 @@ function render() {
   byId('sourcePlatform').disabled = busy;
   const picking = activeMode === 'pick';
   const orders = picking ? [] : packingOrders(products);
+  if (!picking && activeOrderKey && !visiblePackingOrders(orders).some(order=>order.key===activeOrderKey)) activeOrderKey='';
   const active = orders.find(order => order.key === activeOrderKey);
   byId('pickPanel').hidden = !picking;
   byId('packPanel').hidden = picking;
@@ -1781,7 +1873,7 @@ byId('orderSearch').onkeydown = event => {
   const id = byId('orderSearch').value.trim();
   if (!id) return;
   const matches = visiblePackingOrders(packingOrders(aggregate())).filter(order => order.id === id);
-  if (matches.length === 1) selectOrder(matches[0]);
+  if (matches.length === 1) selectOrder(matches[0],{jump:true,scan:true});
   else feedback(matches.length ? 'พบเลขนี้หลายช่องทาง กรุณาเลือกจากรายการออเดอร์' : 'ไม่พบเลขออเดอร์นี้ในรายการที่แสดง','error');
 };
 for (const [id,mode] of [['pickMode','pick'],['packMode','pack']]) {
@@ -1811,6 +1903,7 @@ byId('print').onclick = () => {
   }
 };
 function clearLocalRound() {
+  clearPackingViewCache();
   orderLines.clear();
   picked.clear();
   packed.clear();
