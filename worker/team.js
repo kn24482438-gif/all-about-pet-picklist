@@ -142,10 +142,32 @@ function loadDesk(desk) {
     mapCopy(target,desk[name] || []);
   }
 }
+function showRoundLoading(id) {
+  roundLoading=true;
+  const name=queueRows.find(row=>row.id===id)?.name || teamRound?.round.name || '';
+  byId('roundLoadingName').textContent=name;
+  byId('roundLoadingIndicator').hidden=false;
+  byId('team').setAttribute('aria-busy','true');
+  for (const button of document.querySelectorAll('#team .team-job')) button.disabled=true;
+  if (!teamRound && canCreate()) {
+    const send=byId('team').querySelector('.team-actions .primary');
+    if (send) send.disabled=true;
+  }
+}
+function hideRoundLoading() {
+  roundLoading=false;
+  byId('roundLoadingIndicator').hidden=true;
+  byId('team').removeAttribute('aria-busy');
+  for (const button of document.querySelectorAll('#team .team-job')) button.disabled=sending;
+  if (!teamRound && staffUser && canCreate()) {
+    const send=byId('team').querySelector('.team-actions .primary');
+    if (send) send.disabled=!batchRows().length||sending||busy||awbBusy;
+  }
+}
 async function openTeamRound(id,committed) {
-  if (sending || busy || changing || progressInFlight || syncBlocked) return;
+  if (roundLoading || sending || busy || changing || progressInFlight || syncBlocked) return;
   const sequence = ++screenSequence;
-  roundLoading = true;
+  showRoundLoading(id);
   status('กำลังเปิดรอบ…');
   try {
     const result = committed || await teamApi(roundUrl(id));
@@ -165,15 +187,18 @@ async function openTeamRound(id,committed) {
     status('');
     return true;
   } catch (error) {
-    if (sequence === screenSequence) status(error.message);
+    if (sequence === screenSequence) {
+      status(error.message);
+      if (staffUser) showCompletionWarning('เปิดรอบงานไม่สำเร็จ',error.message+'\nกรุณาลองเปิดรอบอีกครั้ง');
+    }
   } finally {
-    if (sequence === screenSequence) roundLoading = false;
+    if (sequence === screenSequence) hideRoundLoading();
   }
 }
 function leaveRound(options={}) {
   if (changing || progressInFlight || syncBlocked) return;
   ++screenSequence;
-  roundLoading = false;
+  hideRoundLoading();
   teamRound = null;
   if (draft) {
     loadDesk(draft);
@@ -323,7 +348,7 @@ function renderTeam() {
     const rows = element('div',undefined,'team-queue');
     for (const row of queueRows.filter(row=>row.phase===queuePhase)) {
       const button = teamButton('',()=>openTeamRound(row.id),'team-job');
-      button.disabled=sending;
+      button.disabled=sending||roundLoading;
       if (newTaskIds.has(row.id)) {
         button.classList.add('job-new');
         button.append(element('span','งานใหม่','new-label'));
@@ -335,7 +360,7 @@ function renderTeam() {
     if (!rows.childElementCount) rows.append(element('p','ยังไม่มีรอบในคิวนี้','team-muted'));
     const actions = element('div',undefined,'team-actions');
     const send = teamButton(sending?'กำลังส่งรอบ…':'ส่งให้หยิบ',sendToPicking,'primary');
-    send.disabled = !batchRows().length || sending || busy || awbBusy;
+    send.disabled = !batchRows().length || sending || busy || awbBusy || roundLoading;
     if (canCreate()) actions.append(send);
     actions.append(teamButton('รีเฟรชคิว',refreshQueue));
     host.replaceChildren(heading,tabs,rows,actions,line);
