@@ -235,7 +235,7 @@ export default {
       if (action === 'progress') return reply({round:summary(row),state,events:await eventRows(env,id)});
       if (row.files_expired_at) {
         if(action?.startsWith('files/')) problem(410,'ไฟล์นี้หมดอายุการจัดเก็บแล้ว');
-        return reply({round:summary(row),state,data:{desk:{lines:[],merchants:[],shelves:[],barcodes:[]},files:[],manifest:{pick:[],orders:[],unallocated:false}},events:await eventRows(env,id)});
+        return reply({round:summary(row),state,data:{desk:{lines:[],merchants:[],barcodes:[]},files:[],manifest:{pick:[],orders:[],unallocated:false}},events:await eventRows(env,id)});
       }
       const data = await getRoundData(env,id);
       if (action?.startsWith('files/')) {
