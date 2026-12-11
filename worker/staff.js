@@ -124,7 +124,7 @@ async function listStaff() {
     host.replaceChildren();
     for(const user of staff) {
       const card=element('article',undefined,'staff-member');
-      card.append(element('strong',user.name),element('small',user.login+' · '+({pending:'เปิดใช้เมื่อเข้าสู่ระบบ',active:'ใช้งานได้',disabled:'ปิดการใช้งาน'})[user.status]+));
+      card.append(element('strong',user.name),element('small',user.login+' · '+({pending:'เปิดใช้เมื่อเข้าสู่ระบบ',active:'ใช้งานได้',disabled:'ปิดการใช้งาน'})[user.status]));
       const row=element('div',undefined,'team-actions');
       const select=element('select');
       select.setAttribute('aria-label','ตำแหน่ง '+user.name);
