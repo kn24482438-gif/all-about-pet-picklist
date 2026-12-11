@@ -291,6 +291,10 @@ async function flushProgress() {
       else {
         status('โหลดข้อมูลล่าสุดแล้ว กรุณาตรวจยอดก่อนทำต่อ · '+error.message);
         feedback('กรุณาตรวจยอดล่าสุดก่อนทำต่อ','error');
+        if (actions.some(action=>action.type==='advance' && action.phase===teamRound.round.phase)) {
+          const phase=teamRound.round.phase;
+          if ((phase==='picking' && !pickingCompletion().ready) || (phase==='packing' && !packingCompletion().ready)) warnIncompleteRound(phase);
+        }
       }
     } catch {
       status('เชื่อมต่อไม่ได้ · รอโหลดข้อมูลล่าสุดก่อนบันทึกต่อ');
@@ -368,8 +372,8 @@ function renderTeam() {
   if (round.phase !== 'done' && canWork(round.phase)) {
     const packing = round.phase === 'packing';
     const label = packing ? 'ยืนยันแพ็กเสร็จ · บันทึกประวัติ' : 'หยิบเสร็จ · ส่งสรุปให้คนแพ็ก';
-    const advance = teamButton(label,packing ? finishPacking : ()=>enqueueProgress({type:'advance',phase:round.phase}),'primary');
-    advance.disabled = Boolean(changing || syncBlocked || (packing && !packingCompletion().ready));
+    const advance = teamButton(label,packing ? finishPacking : finishPicking,'primary');
+    advance.disabled = Boolean(changing || syncBlocked);
     actions.append(advance);
   }
   const back = teamButton('กลับไปที่คิว',leaveRound);
@@ -401,8 +405,32 @@ function packingCompletion() {
   const unallocatedReady = !manifest.unallocated || state.review.includes('!unallocated');
   return {complete,total:orders.length,ready:complete === orders.length && unallocatedReady,unallocatedReady};
 }
+function pickingCompletion() {
+  const targets=teamRound.data.manifest.pick;
+  const counts=projectedProgress().pick;
+  const incomplete=targets.filter(([key,qty])=>(counts[key]||0)!==qty);
+  const remaining=incomplete.reduce((sum,[key,qty])=>sum+Math.max(0,qty-(counts[key]||0)),0);
+  return {ready:incomplete.length===0,remaining,items:incomplete.length};
+}
+function warnIncompleteRound(phase) {
+  if (phase==='picking') {
+    const progress=pickingCompletion();
+    showCompletionWarning('ยังติ๊กหยิบสินค้าไม่ครบ','โปรดตรวจสอบยอดหยิบให้ครบก่อนส่งให้คนแพ็ก\nยังขาด '+fmt.format(progress.remaining)+' ชิ้น จาก '+fmt.format(progress.items)+' รายการ');
+  } else {
+    const progress=packingCompletion();
+    const details='ตรวจครบ '+fmt.format(progress.complete)+' / '+fmt.format(progress.total)+' ออเดอร์';
+    showCompletionWarning('ยังตรวจแพ็กสินค้าไม่ครบ','โปรดตรวจสอบสินค้าทุกออเดอร์ก่อนบันทึกประวัติ\n'+details+
+      (progress.unallocatedReady?'':'\nยังมีรายการที่ต้องตรวจเทียบ PDF'));
+  }
+}
+function finishPicking() {
+  if (teamRound?.round.phase !== 'picking' || !canWork('picking') || changing || syncBlocked) return;
+  if (!pickingCompletion().ready) {warnIncompleteRound('picking');return;}
+  enqueueProgress({type:'advance',phase:'picking'});
+}
 function finishPacking() {
-  if (teamRound?.round.phase !== 'packing' || !canWork('packing') || changing || syncBlocked || !packingCompletion().ready) return;
+  if (teamRound?.round.phase !== 'packing' || !canWork('packing') || changing || syncBlocked) return;
+  if (!packingCompletion().ready) {warnIncompleteRound('packing');return;}
   enqueueProgress({type:'advance',phase:'packing'});
 }
 function renderPackFinish() {
@@ -417,7 +445,7 @@ function renderPackFinish() {
       progress.ready ? 'พร้อมบันทึกประวัติและออกจากคิว' :
       !progress.unallocatedReady ? 'ตรวจรายการที่ไม่มีเลขออเดอร์ให้ครบก่อน' : 'ตรวจสินค้าทุกออเดอร์ให้ครบก่อนยืนยัน'));
   const button = teamButton('✓ ยืนยันแพ็กเสร็จ · บันทึกประวัติ',finishPacking,'primary');
-  button.disabled = Boolean(changing || syncBlocked || !progress.ready);
+  button.disabled = Boolean(changing || syncBlocked);
   host.replaceChildren(note,button);
 }
 function reviewCheckbox(key,label) {
@@ -450,7 +478,7 @@ markPacked = function(order,item,delta) {
 const originalConfirmPacked = confirmPacked;
 confirmPacked = function(order,item,checked) {
   if (!teamRound) { if (staffUser?.role==='admin') return originalConfirmPacked(order,item,checked); return; }
-  if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size) return;
+  if (teamRound.round.phase !== 'packing' || !canWork('packing') || order.review.size || !validatePackItem(order,item,checked)) return;
   enqueueProgress({type:'confirmPack',order:order.key,key:item.key,checked},checked?'บันทึกตรวจครบ '+item.name+' แล้ว':'ยกเลิกยืนยัน '+item.name);
 };
 const originalRender = render;
