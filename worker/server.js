@@ -142,10 +142,12 @@ async function mutateRound(env,id,user,body) {
         if (!has(state.pack,body.order)) state.pack[body.order] = {};
         const targets = targetMap(order.items);
         adjustCount(state.pack[body.order],targets,body.key,body.delta);
-        if (state.pack[body.order][body.key] !== targets[body.key]) {
-          const key = JSON.stringify([body.order,body.key]);
-          state.packConfirmed = (state.packConfirmed || []).filter(value => value !== key);
-        }
+        // Quantity completion itself is confirmation; old clients may still read this field.
+        const key = JSON.stringify([body.order,body.key]);
+        const confirmed = new Set(state.packConfirmed || []);
+        if (state.pack[body.order][body.key] === targets[body.key]) confirmed.add(key);
+        else confirmed.delete(key);
+        state.packConfirmed = [...confirmed];
       } else if (body.type === 'confirmPack' && phase === 'packing') {
         const order = orders.get(body.order);
         if (!order || order.review || typeof body.key !== 'string' || typeof body.checked !== 'boolean') problem(400,'รายการยืนยันไม่ถูกต้อง');
