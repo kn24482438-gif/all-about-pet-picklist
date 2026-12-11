@@ -7,7 +7,7 @@ db.exec(await readFile(new URL('../migrations/0001_picklist.sql',import.meta.url
 db.exec(await readFile(new URL('../migrations/0002_b2_reservations.sql',import.meta.url),'utf8'));
 const day=86400000,now=Date.now();
 const insert=db.prepare("INSERT INTO rounds(id,name,phase,revision,state,products,orders,pieces,created_by,created_at,updated_at,trial) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
-for(const [id,phase,age] of [['a','done',91],['b','done',89],['c','packing',200],['d','picking',200]])insert.run(id,id,phase,0,'{}',1,1,1,'test',now-age*day,now-age*day,1);
+for(const [id,phase,age] of [['a','done',14],['b','done',14-1/day],['c','packing',200],['d','picking',200]])insert.run(id,id,phase,0,'{}',1,1,1,'test',now-age*day,now-age*day,1);
 const keys=new Set(['a/round.json','a/files/0','a/files/1','b/round.json','c/round.json','d/round.json']);
 const env={DB:{prepare(sql){const q=db.prepare(sql);const make=(a=[])=>({bind:(...b)=>make(b),all:async()=>({results:q.all(...a)}),run:async()=>({meta:q.run(...a)}),first:async()=>q.get(...a)});return make();}},BUCKET:{async purgeGroup(id){for(const key of keys)if(key.startsWith(id+'/'))keys.delete(key);return true;}}};
 assert.equal(await purgeCompleted(env,now),1);
@@ -15,4 +15,4 @@ assert.equal(await purgeCompleted(env,now),0);
 assert.deepEqual([...keys],['b/round.json','c/round.json','d/round.json']);
 assert.equal(db.prepare('SELECT files_expired_at FROM rounds WHERE id=?').get('a').files_expired_at,now);
 assert.equal(db.prepare('SELECT count(*) AS count FROM rounds').get().count,4);
-console.log('Verified 90-day completed-round file expiration, active-round protection, preserved history and retry idempotence.');
+console.log('Verified 14-day completed-round file expiration, active-round protection, preserved history and retry idempotence.');
