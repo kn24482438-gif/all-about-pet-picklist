@@ -30,7 +30,7 @@ function unlockStaff(user) {
   document.body.dataset.role=user.role;
   byId('staffAuth').hidden=true;
   byId('staffToolbar').hidden=false;
-  byId('staffIdentity').textContent=user.name+' · '+roleLabels[user.role]+(user.trial?' · โหมดทดลอง':'');
+  byId('staffIdentity').textContent=user.name+' · '+roleLabels[user.role];
   byId('trialNotice').hidden=!user.trial;
   document.querySelector('.hero h1').textContent= roleLabels[user.role];
   document.querySelector('.hero p').textContent=({
@@ -75,26 +75,41 @@ async function initStaff() {
 function authMode(registration) {
   registerMode=registration;
   byId('staffFormTitle').textContent=registration?'สมัครบัญชีพนักงาน':'เข้าสู่ระบบพนักงาน';
-  byId('staffFormHint').textContent=registration?'เลือกตำแหน่งงาน สมัครแล้วใช้งานได้ทันทีในคิวทดลองร่วมกัน':'เข้าสู่ระบบเพื่อเปิดหน้าทำงานตามตำแหน่งของคุณ';
+  byId('staffFormHint').textContent=registration?'เลือกตำแหน่งและกรอกรหัสเข้าทีมเพื่อสมัครบัญชีพนักงาน':'เข้าสู่ระบบเพื่อเปิดหน้าทำงานตามตำแหน่งของคุณ';
   byId('staffNameField').hidden=byId('staffRoleField').hidden=!registration;
   byId('employeeName').required=registration;
   byId('employeePassword').autocomplete=registration?'new-password':'current-password';
+  byId('employeeTeamCode').required=registration;
+  byId('teamCodeHint').textContent=registration?'ขอรหัสเข้าทีมจากผู้ดูแลร้าน':'บัญชีที่ยืนยันแล้วสามารถเว้นว่างได้';
+  setPasswordVisible(false);
   byId('staffSubmit').textContent=registration?'สมัครและเข้าใช้งาน':'เข้าสู่ระบบ';
   byId('switchAuth').textContent=registration?'กลับไปเข้าสู่ระบบ':'สมัครบัญชีพนักงาน';
   byId('authMessage').textContent='';
 }
+function setPasswordVisible(visible) {
+  byId('employeePassword').type=visible?'text':'password';
+  const button=byId('togglePassword');
+  const label=visible?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน';
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',String(visible));
+  button.title=label;
+  button.querySelector('.eye-slash').toggleAttribute('hidden',!visible);
+}
+byId('togglePassword').onclick=()=>setPasswordVisible(byId('employeePassword').type==='password');
 byId('switchAuth').onclick=()=>authMode(!registerMode);
 byId('staffAuthForm').onsubmit=async event=>{
   event.preventDefault();
   const button=byId('staffSubmit');
   button.disabled=true;
   const registration=registerMode;
-  const body={login:byId('employeeLogin').value,password:byId('employeePassword').value};
+  const body={login:byId('employeeLogin').value,password:byId('employeePassword').value,teamCode:byId('employeeTeamCode').value};
   if(registration) Object.assign(body,{name:byId('employeeName').value,role:byId('employeeRole').value});
   try {
     const result=await teamApi('/api/auth/'+(registration?'signup':'login'),{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     byId('employeePassword').value='';
+    byId('employeeTeamCode').value='';
+    setPasswordVisible(false);
     if (!result.user) throw new Error('ไม่พบข้อมูลบัญชี กรุณาลองใหม่');
     const verified=await teamApi('/api/auth/me');
     if (!verified.user) throw new Error('เบราว์เซอร์ไม่บันทึกคุกกี้เข้าสู่ระบบ กรุณาอนุญาตคุกกี้ของเว็บไซต์นี้แล้วลองอีกครั้ง');
@@ -112,7 +127,7 @@ async function listStaff() {
     host.replaceChildren();
     for(const user of staff) {
       const card=element('article',undefined,'staff-member');
-      card.append(element('strong',user.name),element('small',user.login+' · '+({pending:'เปิดใช้เมื่อเข้าสู่ระบบ',active:'ใช้งานได้',disabled:'ปิดการใช้งาน'})[user.status]+(user.trial?' · ทดลอง':' · งานจริง')));
+      card.append(element('strong',user.name),element('small',user.login+' · '+({pending:'เปิดใช้เมื่อเข้าสู่ระบบ',active:'ใช้งานได้',disabled:'ปิดการใช้งาน'})[user.status]+(user.trial?' · ยังไม่ยืนยัน':' · พนักงานร้าน')));
       const row=element('div',undefined,'team-actions');
       const select=element('select');
       select.setAttribute('aria-label','ตำแหน่ง '+user.name);
@@ -122,7 +137,7 @@ async function listStaff() {
       }
       select.value=user.role;
       const workspace=element('select');workspace.setAttribute('aria-label','พื้นที่ทำงาน '+user.name);
-      for(const [value,label] of [['1','โหมดทดลอง'],['0','พนักงานงานจริง']]) {const option=element('option',label);option.value=value;workspace.append(option);}
+      for(const [value,label] of [['1','ยังไม่ยืนยัน'],['0','พนักงานร้าน']]) {const option=element('option',label);option.value=value;workspace.append(option);}
       workspace.value=user.trial?'1':'0';
       const save=async statusValue=>{
         if(user.trial && workspace.value==='0' && !confirm('ยืนยันว่าบัญชีนี้เป็นพนักงานร้านและอนุญาตให้เข้าถึงเอกสารงานจริง?'))return;
