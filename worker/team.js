@@ -480,21 +480,24 @@ let queueTimer;
 let queueCheckRunning = false;
 async function checkQueue() {
   clearTimeout(queueTimer);
-  if (queueCheckRunning || !staffUser || document.hidden) return;
+  if (queueCheckRunning || !staffUser || (document.hidden && !canAlert())) return;
   queueCheckRunning = true;
   try {
     await refreshQueue();
   } finally {
     queueCheckRunning = false;
-    if (staffUser && !document.hidden) queueTimer = setTimeout(checkQueue, staffUser.role === 'importer' ? 4000 : 1200);
+    if (staffUser && (!document.hidden || canAlert())) queueTimer = setTimeout(checkQueue, document.hidden ? 6000 : staffUser.role === 'importer' ? 4000 : 1200);
   }
 }
 setInterval(()=>{if (staffUser && teamRound && !document.hidden) void pollRound();},4000);
 document.addEventListener('visibilitychange',()=>{
   clearTimeout(queueTimer);
-  if (!document.hidden && staffUser) {
+  if (staffUser && (!document.hidden || canAlert())) {
     void checkQueue();
-    if (teamRound) void pollRound();
+    if (!document.hidden) {
+      if (canAlert() && soundEnabled) prepareAlertAudio();
+      if (teamRound) void pollRound();
+    }
   }
 });
 render();
